@@ -53,6 +53,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=str(ROOT / "optional_gate/weights/best_gate.pt"))
     ap.add_argument("--split", default="test", choices=["train", "val", "test"])
+    ap.add_argument("--dataset-dir", default="data/gate_dataset")
     ap.add_argument("--conf", type=float, default=0.55)
     ap.add_argument("--iou-match", type=float, default=0.5)
     ap.add_argument("--nms-iou", type=float, default=0.6)
@@ -65,7 +66,7 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
 
     from ultralytics import YOLO
-    ds = ROOT / "data" / "gate_dataset"
+    ds = ROOT / args.dataset_dir
     image_paths = sorted(glob.glob(str(ds / "images" / args.split / "*.jpg")))
     meta = {}
     for line in (ROOT / "data/meta_gate/frames.jsonl").read_text().splitlines():
@@ -280,6 +281,7 @@ def main():
     allstats = res["depth_angle_all_matched"]
     md = [f"# 门框检测、测距与方位角评估（{args.split}）", "",
           f"- 模型：`{args.model}`",
+          f"- 数据集目录：`{args.dataset_dir}`" + ("（CLAHE 增强图像）" if "enhanced" in args.dataset_dir else ""),
           f"- 置信度阈值：{args.conf}；IoU 匹配阈值：{args.iou_match}；NMS IoU：{args.nms_iou}（class-agnostic NMS）；输入尺寸：{args.imgsz}",
           f"- 贴边截断门框预测过滤：{partial_filtered} 个（与数据标注口径一致：截断门框不参与检测/测距）",
           f"- 相机内参：fx={FX:.2f}, fy={FY:.2f}, cx={CX:.1f}, cy={CY:.1f}",

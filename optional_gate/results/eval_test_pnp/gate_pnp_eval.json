@@ -1,0 +1,221 @@
+{
+  "model": "optional_gate/weights/best_gate_pose.pt",
+  "split": "test",
+  "conf_threshold": 0.6,
+  "iou_match_threshold": 0.5,
+  "nms_iou": 0.6,
+  "agnostic_nms": true,
+  "imgsz": 640,
+  "cameras": {
+    "fx": 762.7222992602944,
+    "fy": 762.7222992602944,
+    "cx": 640.0,
+    "cy": 360.0
+  },
+  "images": 268,
+  "gt_boxes": 490,
+  "predictions": 492,
+  "tp": 488,
+  "fp": 4,
+  "missed": 2,
+  "precision": 0.9919,
+  "recall": 0.9959,
+  "partial_border_predictions_filtered": 6,
+  "by_source": {
+    "test_01": {
+      "images": 60,
+      "gt": 180,
+      "tp": 180,
+      "fp": 0,
+      "missed": 0
+    },
+    "test_02": {
+      "images": 60,
+      "gt": 165,
+      "tp": 164,
+      "fp": 0,
+      "missed": 1
+    },
+    "test_03": {
+      "images": 48,
+      "gt": 85,
+      "tp": 85,
+      "fp": 2,
+      "missed": 0
+    },
+    "test_04": {
+      "images": 60,
+      "gt": 60,
+      "tp": 59,
+      "fp": 2,
+      "missed": 1
+    },
+    "test_05": {
+      "images": 40,
+      "gt": 0,
+      "tp": 0,
+      "fp": 0,
+      "missed": 0
+    }
+  },
+  "pnp_near_frontal": {
+    "n": 144,
+    "pnp_ok": 144,
+    "pnp_rel_z": {
+      "n": 144,
+      "mean_abs": 0.0062,
+      "median_abs": 0.0054,
+      "p90_abs": 0.014,
+      "max_abs": 0.0218,
+      "mean": -0.0048
+    },
+    "pnp_abs_z": {
+      "n": 144,
+      "mean_abs": 0.0297,
+      "median_abs": 0.0229,
+      "p90_abs": 0.0605,
+      "max_abs": 0.1418,
+      "mean": -0.023
+    },
+    "pnp_theta": {
+      "n": 144,
+      "mean_abs": 0.1504,
+      "median_abs": 0.0899,
+      "p90_abs": 0.3647,
+      "max_abs": 0.7149,
+      "mean": -0.0307
+    },
+    "bbox_rel_z": {
+      "n": 144,
+      "mean_abs": 0.0126,
+      "median_abs": 0.0103,
+      "p90_abs": 0.0241,
+      "max_abs": 0.0386,
+      "mean": -0.012
+    },
+    "bbox_theta": {
+      "n": 144,
+      "mean_abs": 0.0787,
+      "median_abs": 0.0477,
+      "p90_abs": 0.1719,
+      "max_abs": 0.9055,
+      "mean": 0.0294
+    },
+    "kp_mean_err_px": {
+      "n": 144,
+      "mean_abs": 1.972,
+      "median_abs": 1.77,
+      "p90_abs": 2.868,
+      "max_abs": 5.53,
+      "mean": 1.972
+    }
+  },
+  "pnp_oblique": {
+    "n": 344,
+    "pnp_ok": 344,
+    "pnp_rel_z": {
+      "n": 344,
+      "mean_abs": 0.0106,
+      "median_abs": 0.0092,
+      "p90_abs": 0.0211,
+      "max_abs": 0.0508,
+      "mean": -0.0048
+    },
+    "pnp_abs_z": {
+      "n": 344,
+      "mean_abs": 0.063,
+      "median_abs": 0.0564,
+      "p90_abs": 0.13,
+      "max_abs": 0.3257,
+      "mean": -0.0345
+    },
+    "pnp_theta": {
+      "n": 344,
+      "mean_abs": 0.0889,
+      "median_abs": 0.0625,
+      "p90_abs": 0.1677,
+      "max_abs": 0.8726,
+      "mean": 0.0221
+    },
+    "bbox_rel_z": {
+      "n": 344,
+      "mean_abs": 0.1291,
+      "median_abs": 0.1008,
+      "p90_abs": 0.2802,
+      "max_abs": 0.3951,
+      "mean": 0.061
+    },
+    "bbox_theta": {
+      "n": 344,
+      "mean_abs": 0.4004,
+      "median_abs": 0.329,
+      "p90_abs": 0.7601,
+      "max_abs": 2.2097,
+      "mean": -0.1068
+    },
+    "kp_mean_err_px": {
+      "n": 344,
+      "mean_abs": 2.4994,
+      "median_abs": 2.38,
+      "p90_abs": 3.481,
+      "max_abs": 8.99,
+      "mean": 2.4994
+    }
+  },
+  "pnp_all": {
+    "n": 488,
+    "pnp_ok": 488,
+    "pnp_rel_z": {
+      "n": 488,
+      "mean_abs": 0.0093,
+      "median_abs": 0.0076,
+      "p90_abs": 0.0189,
+      "max_abs": 0.0508,
+      "mean": -0.0048
+    },
+    "pnp_abs_z": {
+      "n": 488,
+      "mean_abs": 0.0532,
+      "median_abs": 0.0384,
+      "p90_abs": 0.1201,
+      "max_abs": 0.3257,
+      "mean": -0.0311
+    },
+    "pnp_theta": {
+      "n": 488,
+      "mean_abs": 0.107,
+      "median_abs": 0.0678,
+      "p90_abs": 0.2659,
+      "max_abs": 0.8726,
+      "mean": 0.0065
+    },
+    "bbox_rel_z": {
+      "n": 488,
+      "mean_abs": 0.0947,
+      "median_abs": 0.0687,
+      "p90_abs": 0.2341,
+      "max_abs": 0.3951,
+      "mean": 0.0395
+    },
+    "bbox_theta": {
+      "n": 488,
+      "mean_abs": 0.3055,
+      "median_abs": 0.246,
+      "p90_abs": 0.6933,
+      "max_abs": 2.2097,
+      "mean": -0.0666
+    },
+    "kp_mean_err_px": {
+      "n": 488,
+      "mean_abs": 2.3438,
+      "median_abs": 2.24,
+      "p90_abs": 3.376,
+      "max_abs": 8.99,
+      "mean": 2.3438
+    }
+  },
+  "errors": {
+    "missed": 2,
+    "false_positive": 4
+  }
+}

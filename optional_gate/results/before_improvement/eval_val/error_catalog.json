@@ -1,0 +1,531 @@
+{
+  "missed": [
+    {
+      "image": "data/gate_dataset/images/val/val_02_0020.jpg",
+      "xyxy": [
+        0.3,
+        190.1,
+        401.2,
+        504.7
+      ],
+      "depth_z": 3.2955,
+      "frontal_deg": 30.963
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0015.jpg",
+      "xyxy": [
+        836.9,
+        315.4,
+        1034.3,
+        466.6
+      ],
+      "depth_z": 6.2166,
+      "frontal_deg": 12.642
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0016.jpg",
+      "xyxy": [
+        835.8,
+        315.5,
+        1032.5,
+        466.3
+      ],
+      "depth_z": 6.2336,
+      "frontal_deg": 12.566
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0017.jpg",
+      "xyxy": [
+        831.6,
+        316.0,
+        1025.9,
+        465.3
+      ],
+      "depth_z": 6.293,
+      "frontal_deg": 12.23
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0018.jpg",
+      "xyxy": [
+        824.3,
+        316.6,
+        1014.7,
+        463.4
+      ],
+      "depth_z": 6.387,
+      "frontal_deg": 11.502
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0019.jpg",
+      "xyxy": [
+        822.0,
+        316.8,
+        1011.3,
+        462.9
+      ],
+      "depth_z": 6.4149,
+      "frontal_deg": 11.246
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0020.jpg",
+      "xyxy": [
+        814.5,
+        317.1,
+        1000.3,
+        461.0
+      ],
+      "depth_z": 6.5005,
+      "frontal_deg": 10.355
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0022.jpg",
+      "xyxy": [
+        799.9,
+        317.3,
+        979.4,
+        457.2
+      ],
+      "depth_z": 6.6527,
+      "frontal_deg": 8.405
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0023.jpg",
+      "xyxy": [
+        795.9,
+        317.2,
+        973.8,
+        456.2
+      ],
+      "depth_z": 6.6921,
+      "frontal_deg": 7.825
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0024.jpg",
+      "xyxy": [
+        785.7,
+        316.9,
+        959.8,
+        453.5
+      ],
+      "depth_z": 6.7852,
+      "frontal_deg": 6.319
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0025.jpg",
+      "xyxy": [
+        781.3,
+        316.6,
+        953.8,
+        452.3
+      ],
+      "depth_z": 6.8238,
+      "frontal_deg": 5.637
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0026.jpg",
+      "xyxy": [
+        772.3,
+        316.0,
+        941.8,
+        449.8
+      ],
+      "depth_z": 6.8974,
+      "frontal_deg": 4.228
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0028.jpg",
+      "xyxy": [
+        756.6,
+        314.4,
+        921.3,
+        445.3
+      ],
+      "depth_z": 7.0129,
+      "frontal_deg": 1.704
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0029.jpg",
+      "xyxy": [
+        747.4,
+        313.1,
+        909.5,
+        442.6
+      ],
+      "depth_z": 7.0717,
+      "frontal_deg": 0.655
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0031.jpg",
+      "xyxy": [
+        732.7,
+        310.1,
+        891.0,
+        438.7
+      ],
+      "depth_z": 7.1517,
+      "frontal_deg": 2.684
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0032.jpg",
+      "xyxy": [
+        728.6,
+        309.1,
+        885.9,
+        437.6
+      ],
+      "depth_z": 7.1705,
+      "frontal_deg": 3.409
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0033.jpg",
+      "xyxy": [
+        718.6,
+        306.5,
+        873.8,
+        434.7
+      ],
+      "depth_z": 7.2089,
+      "frontal_deg": 5.208
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0034.jpg",
+      "xyxy": [
+        713.5,
+        305.0,
+        867.7,
+        433.1
+      ],
+      "depth_z": 7.224,
+      "frontal_deg": 6.143
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0035.jpg",
+      "xyxy": [
+        706.8,
+        302.8,
+        859.8,
+        431.0
+      ],
+      "depth_z": 7.2388,
+      "frontal_deg": 7.39
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0036.jpg",
+      "xyxy": [
+        701.1,
+        300.7,
+        853.1,
+        429.0
+      ],
+      "depth_z": 7.246,
+      "frontal_deg": 8.486
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0037.jpg",
+      "xyxy": [
+        698.2,
+        299.6,
+        849.8,
+        428.0
+      ],
+      "depth_z": 7.2474,
+      "frontal_deg": 9.038
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0038.jpg",
+      "xyxy": [
+        690.0,
+        295.9,
+        840.7,
+        424.7
+      ],
+      "depth_z": 7.2412,
+      "frontal_deg": 10.62
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0039.jpg",
+      "xyxy": [
+        687.6,
+        294.6,
+        838.0,
+        423.7
+      ],
+      "depth_z": 7.2356,
+      "frontal_deg": 11.101
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0040.jpg",
+      "xyxy": [
+        682.7,
+        291.7,
+        832.9,
+        421.3
+      ],
+      "depth_z": 7.2172,
+      "frontal_deg": 12.078
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0041.jpg",
+      "xyxy": [
+        679.2,
+        289.1,
+        829.3,
+        419.3
+      ],
+      "depth_z": 7.195,
+      "frontal_deg": 12.8
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0042.jpg",
+      "xyxy": [
+        677.2,
+        287.3,
+        827.3,
+        418.0
+      ],
+      "depth_z": 7.1757,
+      "frontal_deg": 13.249
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0043.jpg",
+      "xyxy": [
+        675.2,
+        285.1,
+        825.5,
+        416.4
+      ],
+      "depth_z": 7.1496,
+      "frontal_deg": 13.695
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0044.jpg",
+      "xyxy": [
+        673.3,
+        282.2,
+        824.1,
+        414.3
+      ],
+      "depth_z": 7.1097,
+      "frontal_deg": 14.153
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0045.jpg",
+      "xyxy": [
+        672.3,
+        278.6,
+        824.1,
+        411.9
+      ],
+      "depth_z": 7.0525,
+      "frontal_deg": 14.496
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0046.jpg",
+      "xyxy": [
+        672.4,
+        277.2,
+        824.5,
+        411.1
+      ],
+      "depth_z": 7.0294,
+      "frontal_deg": 14.56
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0047.jpg",
+      "xyxy": [
+        672.9,
+        274.9,
+        825.9,
+        409.6
+      ],
+      "depth_z": 6.9861,
+      "frontal_deg": 14.586
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0048.jpg",
+      "xyxy": [
+        674.5,
+        272.1,
+        828.9,
+        407.9
+      ],
+      "depth_z": 6.9272,
+      "frontal_deg": 14.462
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0049.jpg",
+      "xyxy": [
+        677.4,
+        269.2,
+        833.5,
+        406.3
+      ],
+      "depth_z": 6.8606,
+      "frontal_deg": 14.141
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0050.jpg",
+      "xyxy": [
+        679.3,
+        267.8,
+        836.4,
+        405.6
+      ],
+      "depth_z": 6.8262,
+      "frontal_deg": 13.91
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0051.jpg",
+      "xyxy": [
+        683.9,
+        265.2,
+        843.0,
+        404.3
+      ],
+      "depth_z": 6.756,
+      "frontal_deg": 13.322
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0052.jpg",
+      "xyxy": [
+        686.6,
+        264.0,
+        846.9,
+        403.7
+      ],
+      "depth_z": 6.7189,
+      "frontal_deg": 12.954
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0053.jpg",
+      "xyxy": [
+        495.9,
+        183.2,
+        721.7,
+        464.8
+      ],
+      "depth_z": 3.7783,
+      "frontal_deg": 44.472
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0053.jpg",
+      "xyxy": [
+        694.4,
+        261.2,
+        857.8,
+        402.6
+      ],
+      "depth_z": 6.6268,
+      "frontal_deg": 11.891
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0054.jpg",
+      "xyxy": [
+        699.3,
+        259.8,
+        864.5,
+        402.2
+      ],
+      "depth_z": 6.5753,
+      "frontal_deg": 11.211
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0055.jpg",
+      "xyxy": [
+        492.7,
+        176.8,
+        728.9,
+        464.2
+      ],
+      "depth_z": 3.698,
+      "frontal_deg": 42.813
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0055.jpg",
+      "xyxy": [
+        706.2,
+        258.2,
+        874.0,
+        401.8
+      ],
+      "depth_z": 6.5084,
+      "frontal_deg": 10.251
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0056.jpg",
+      "xyxy": [
+        711.7,
+        257.1,
+        881.4,
+        401.7
+      ],
+      "depth_z": 6.4588,
+      "frontal_deg": 9.484
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0057.jpg",
+      "xyxy": [
+        724.2,
+        255.3,
+        898.3,
+        401.8
+      ],
+      "depth_z": 6.3544,
+      "frontal_deg": 7.742
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0058.jpg",
+      "xyxy": [
+        728.0,
+        254.9,
+        903.3,
+        401.9
+      ],
+      "depth_z": 6.3248,
+      "frontal_deg": 7.219
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0059.jpg",
+      "xyxy": [
+        736.6,
+        254.2,
+        914.8,
+        402.3
+      ],
+      "depth_z": 6.2602,
+      "frontal_deg": 6.038
+    }
+  ],
+  "false_positive": [
+    {
+      "image": "data/gate_dataset/images/val/val_04_0026.jpg",
+      "conf": 0.8777,
+      "xyxy": [
+        3.2,
+        196.5,
+        508.3,
+        600.6
+      ]
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0028.jpg",
+      "conf": 0.9609,
+      "xyxy": [
+        2.2,
+        189.9,
+        532.1,
+        610.5
+      ]
+    },
+    {
+      "image": "data/gate_dataset/images/val/val_04_0036.jpg",
+      "conf": 0.5981,
+      "xyxy": [
+        821.4,
+        287.4,
+        965.2,
+        393.8
+      ]
+    }
+  ]
+}

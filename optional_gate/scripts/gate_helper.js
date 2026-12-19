@@ -93,12 +93,13 @@ window.__g = {
   projectAll() {
     const W = 1280, H = 720;
     const out = [];
-    const corners = [[-.75, .6, 0], [.75, .6, 0], [.75, 1.8, 0], [-.75, 1.8, 0]];
+    // corner order: top-left, top-right, bottom-right, bottom-left (gate local y up)
+    const corners = [[-.75, 1.8, 0], [.75, 1.8, 0], [.75, .6, 0], [-.75, .6, 0]];
     for (let gi = 0; gi < this.gateInfo.length; gi++) {
       const info = this.gateInfo[gi];
       const g = info.obj;
       g.updateWorldMatrix(true, false);
-      const xs = [], ys = [];
+      const xs = [], ys = [], pts = [];
       let allFront = true;
       const worldC = [];
       for (const p of corners) {
@@ -110,6 +111,7 @@ window.__g = {
         const vp = v.clone().project(eye);
         xs.push((vp.x + 1) / 2 * W);
         ys.push((1 - vp.y) / 2 * H);
+        pts.push([(vp.x + 1) / 2 * W, (1 - vp.y) / 2 * H]);
       }
       const center = new THREE.Vector3();
       for (const v of worldC) center.add(v);
@@ -124,6 +126,7 @@ window.__g = {
         gi,
         x1: Math.min(...xs), y1: Math.min(...ys),
         x2: Math.max(...xs), y2: Math.max(...ys),
+        pts,
         allFront,
         depthZ: -cc.z,
         thetaDeg: Math.atan2(cc.x, -cc.z) * 180 / Math.PI,

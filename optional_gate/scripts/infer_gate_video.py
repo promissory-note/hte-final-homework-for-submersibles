@@ -1,24 +1,33 @@
 #!/usr/bin/env python3
-"""Infer the gate detector on unseen clips and render boxes + depth + azimuth.
+"""Final gate inference: CLAHE enhancement + YOLO-Pose 4 corners + PnP measurement.
 
-Z = fx * 1.5 / w_px ;  theta = atan((u - cx) / fx)  (degrees, right positive)
-Camera intrinsics: fx = fy = 640 / tan(40 deg) = 762.72 px, cx = 640, cy = 360.
+For every frame:
+  1) CLAHE contrast enhancement (same transform as training)
+  2) YOLO-Pose predicts gate bbox + 4 corners (TL,TR,BR,BL) + confidence
+  3) cv2.solvePnP with known gate size (1.5 x 1.2 m) and intrinsics gives
+     optical-axis depth Z and horizontal angle theta for ANY oblique view.
+Overlay: box, 4 corner keypoints, centre point, confidence, Z (m), theta (deg).
 """
 import argparse
 import glob
 import json
 import math
 import subprocess
-from collections import defaultdict
+import sys
 from pathlib import Path
 
 import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+from underwater_enhance import enhance_underwater  # noqa: E402
+
 FX = FY = 640.0 / math.tan(math.radians(40.0))
 CX, CY = 640.0, 360.0
-GATE_W, GATE_H = 1.5, 1.2
+K = np.array([[FX, 0, CX], [0, FY, CY], [0, 0, 1]], dtype=np.float64)
+OBJ_PTS = np.array([[-0.75, -0.6, 0], [0.75, -0.6, 0], [0.75, 0.6, 0], [-0.75, 0.6, 0]],
+                   dtype=np.float64)
 
 
 def iou(a, b):
@@ -31,16 +40,34 @@ def iou(a, b):
     return inter / ua if ua > 0 else 0.0
 
 
+def pnp_from_kpts(kpts):
+    if kpts is None or len(kpts) != 4:
+        return None
+    pts = np.asarray(kpts, dtype=np.float64)
+    try:
+        ok, rvec, tvec = cv2.solvePnP(OBJ_PTS, pts, K, None, flags=cv2.SOLVEPNP_IPPE)
+    except cv2.error:
+        return None
+    if not ok:
+        return None
+    z = float(tvec[2, 0])
+    if not np.isfinite(z) or z <= 0.05:
+        return None
+    return {"z": z, "theta": math.degrees(math.atan2(float(tvec[0, 0]), z)),
+            "x": float(tvec[0, 0]), "y": float(tvec[1, 0])}
+
+
 def draw_gate(frame, dets, title):
     vis = frame.copy()
     for i, d in enumerate(dets):
         x1, y1, x2, y2 = [int(round(v)) for v in d["xyxy"]]
         col = (0, 220, 255) if i % 2 == 0 else (255, 160, 0)
         cv2.rectangle(vis, (x1, y1), (x2, y2), col, 2, cv2.LINE_AA)
-        u = d["u"]
-        v = (y1 + y2) // 2
-        cv2.circle(vis, (int(round(u)), v), 4, col, -1, cv2.LINE_AA)
-        label = f"gate {d['conf']:.2f}  Z={d['z_w']:.2f}m  th={d['theta']:+.1f}deg"
+        for kp in d["kpts"]:
+            cv2.circle(vis, (int(round(kp[0])), int(round(kp[1]))), 3, (0, 0, 255), -1, cv2.LINE_AA)
+        u, v = int(round(d["cx_px"])), int(round(d["cy_px"]))
+        cv2.drawMarker(vis, (u, v), col, cv2.MARKER_CROSS, 12, 2, cv2.LINE_AA)
+        label = f"gate {d['conf']:.2f}  Z={d['z']:.2f}m  th={d['theta']:+.1f}deg"
         fs = 0.62
         (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, fs, 2)
         ty = y1 - 8
@@ -58,10 +85,10 @@ def draw_gate(frame, dets, title):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default=str(ROOT / "optional_gate/weights/best_gate.pt"))
+    ap.add_argument("--model", default=str(ROOT / "optional_gate/weights/best_gate_pose.pt"))
     ap.add_argument("--inputs", nargs="*", default=[])
     ap.add_argument("--out", default=str(ROOT / "optional_gate/results/inference_video_gate.mp4"))
-    ap.add_argument("--conf", type=float, default=0.55)
+    ap.add_argument("--conf", type=float, default=0.5)
     ap.add_argument("--iou", type=float, default=0.6)
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--device", default="0")
@@ -79,10 +106,8 @@ def main():
     samples_dir = Path(args.samples_dir).resolve()
     samples_dir.mkdir(parents=True, exist_ok=True)
     demo_meta = {}
-    for p in (ROOT / "data/meta_gate/demo_sources.json",):
-        if p.exists():
-            for c in json.loads(p.read_text())["sources"]:
-                demo_meta[c["id"]] = c
+    for c in json.loads((ROOT / "data/meta_gate/demo_sources.json").read_text())["sources"]:
+        demo_meta[c["id"]] = c
 
     from ultralytics import YOLO
     import imageio_ffmpeg
@@ -98,11 +123,12 @@ def main():
 
     report = {
         "model": str(args.model), "out_video": str(out_path.relative_to(ROOT)),
+        "preprocessing": "CLAHE on LAB L channel, clipLimit=2.0, tile 8x8",
+        "measurement": "4-corner solvePnP (SOLVEPNP_IPPE), gate 1.5m x 1.2m",
         "conf_threshold": args.conf, "nms_iou": args.iou, "agnostic_nms": True,
         "imgsz": args.imgsz, "fps": args.fps, "border_margin_px": args.border_margin,
         "cameras": {"fx": FX, "fy": FY, "cx": CX, "cy": CY, "width": 1280, "height": 720},
-        "formulas": {"Z": "fx * 1.5 / w_px", "theta_deg": "atan((u - cx) / fx)"},
-        "clips": [], "border_filtered_detections": 0,
+        "clips": [], "border_filtered_detections": 0, "pnp_failures": 0,
     }
     total_frames = total_dets = total_multi = total_tracks = 0
     for inp in inputs:
@@ -113,27 +139,29 @@ def main():
             print("WARN cannot open", inp)
             continue
         clip = {"id": clip_id, "style": cfg.get("style"), "water": cfg.get("water"),
-                "frames": 0, "detections": 0, "multi_gate_frames": 0,
-                "max_simultaneous": 0, "tracks": 0, "conf_median": 0.0,
-                "z_range_m": None, "theta_range_deg": None,
-                "tracks_detail": [], "samples": []}
-        confs = []
-        zs = []
-        ths = []
-        tracks = []
-        closed = []
+                "frames": 0, "detections": 0, "multi_gate_frames": 0, "max_simultaneous": 0,
+                "tracks": 0, "conf_median": 0.0, "z_range_m": None, "theta_range_deg": None,
+                "tracks_detail": [], "samples": [], "pnp_ok": 0, "pnp_fail": 0}
+        confs, zs, ths, tracks, closed = [], [], [], [], []
         fidx = 0
 
         def process_batch(frames, start_idx):
             nonlocal total_frames, total_dets, total_multi, total_tracks
-            res = model.predict(frames, imgsz=args.imgsz, conf=args.conf, iou=args.iou,
-                                device=args.device, verbose=False, batch=len(frames),
+            enh = [enhance_underwater(f) for f in frames]
+            res = model.predict(enh, imgsz=args.imgsz, conf=args.conf, iou=args.iou,
+                                device=args.device, verbose=False, batch=len(enh),
                                 agnostic_nms=True, max_det=100)
             for k, r in enumerate(res):
                 fi = start_idx + k
-                frame = frames[k]
+                frame = enh[k]
                 dets = []
                 boxes = r.boxes
+                kdata = None
+                if getattr(r, "keypoints", None) is not None and r.keypoints is not None:
+                    try:
+                        kdata = r.keypoints.data.cpu().numpy()
+                    except Exception:
+                        kdata = None
                 if boxes is not None and len(boxes):
                     xyxy = boxes.xyxy.cpu().numpy()
                     cf = boxes.conf.cpu().numpy()
@@ -143,17 +171,22 @@ def main():
                         if x1 <= m or y1 <= m or x2 >= 1280 - 1 - m or y2 >= 720 - 1 - m:
                             report["border_filtered_detections"] += 1
                             continue
-                        w = x2 - x1
-                        h = y2 - y1
-                        if w < 8 or h < 8:
-                            continue
-                        u = (x1 + x2) / 2
-                        z_w = FX * GATE_W / w
-                        z_h = FY * GATE_H / h
-                        th = math.degrees(math.atan((u - CX) / FX))
+                        kpts = kdata[j][:, :2].tolist() if kdata is not None else None
+                        pnp = pnp_from_kpts(kpts)
+                        if pnp is None:
+                            clip["pnp_fail"] += 1
+                            report["pnp_failures"] += 1
+                            # fallback to bbox width formula (near-frontal only)
+                            w = max(1.0, x2 - x1)
+                            u = (x1 + x2) / 2
+                            pnp = {"z": FX * 1.5 / w,
+                                   "theta": math.degrees(math.atan((u - CX) / FX))}
+                            kpts = kpts or [[x1, y1], [x2, y1], [x2, y2], [x1, y2]]
+                        else:
+                            clip["pnp_ok"] += 1
                         dets.append({"xyxy": [x1, y1, x2, y2], "conf": float(cf[j]),
-                                     "u": u, "w": w, "h": h, "z_w": z_w, "z_h": z_h,
-                                     "theta": th})
+                                     "kpts": kpts, "z": pnp["z"], "theta": pnp["theta"],
+                                     "cx_px": (x1 + x2) / 2, "cy_px": (y1 + y2) / 2})
                 total_frames += 1
                 clip["frames"] += 1
                 clip["detections"] += len(dets)
@@ -164,9 +197,8 @@ def main():
                 clip["max_simultaneous"] = max(clip["max_simultaneous"], len(dets))
                 for d in dets:
                     confs.append(d["conf"])
-                    zs.append(d["z_w"])
+                    zs.append(d["z"])
                     ths.append(d["theta"])
-                # simple IoU tracker
                 used = set()
                 for t in tracks:
                     best, bi = 0.0, None
@@ -181,14 +213,14 @@ def main():
                         t["box"] = dets[bi]["xyxy"]
                         t["last"] = fi
                         t["count"] += 1
-                        t["z"].append(dets[bi]["z_w"])
+                        t["z"].append(dets[bi]["z"])
                         t["th"].append(dets[bi]["theta"])
                         t["conf"].append(dets[bi]["conf"])
                         if t["count"] == 5 and not t["saved"]:
                             t["saved"] = True
                             vis = draw_gate(frame, dets,
                                             f"{clip_id} | water={cfg.get('water')} | frame {fi}")
-                            fn = samples_dir / f"{clip_id}_{fi:05d}_gate.jpg"
+                            fn = samples_dir / f"{clip_id}_{fi:05d}_gate_pnp.jpg"
                             cv2.imwrite(str(fn), vis)
                             t["sample"] = str(fn.relative_to(ROOT))
                             clip["samples"].append(t["sample"])
@@ -196,7 +228,7 @@ def main():
                     if j in used:
                         continue
                     tracks.append({"box": dd["xyxy"], "first": fi, "last": fi, "count": 1,
-                                   "z": [dd["z_w"]], "th": [dd["theta"]], "conf": [dd["conf"]],
+                                   "z": [dd["z"]], "th": [dd["theta"]], "conf": [dd["conf"]],
                                    "saved": False})
                 still = []
                 for t in tracks:
@@ -205,7 +237,8 @@ def main():
                     else:
                         still.append(t)
                 tracks[:] = still
-                title = f"{clip_id} | water={cfg.get('water')} | frame {fi + 1} | det={len(dets)}"
+                title = (f"{clip_id} | water={cfg.get('water')} | frame {fi + 1} | det={len(dets)} "
+                         f"| PnP")
                 vis = draw_gate(frame, dets, title)
                 writer.stdin.write(vis.tobytes())
 
@@ -248,13 +281,16 @@ def main():
         report["clips"].append(clip)
         print(f"[{clip_id}] frames={clip['frames']} dets={clip['detections']} "
               f"tracks={clip['tracks']} multi={clip['multi_gate_frames']} "
-              f"Z={clip['z_range_m']} theta={clip['theta_range_deg']}", flush=True)
+              f"Z={clip['z_range_m']} theta={clip['theta_range_deg']} "
+              f"pnp_ok={clip['pnp_ok']} fail={clip['pnp_fail']}", flush=True)
 
     writer.stdin.close()
     writer.wait()
     report["overall"] = {
         "frames": total_frames, "detections": total_dets, "multi_gate_frames": total_multi,
-        "distinct_tracks": total_tracks, "border_filtered_detections": report["border_filtered_detections"],
+        "distinct_tracks": total_tracks,
+        "border_filtered_detections": report["border_filtered_detections"],
+        "pnp_failures": report["pnp_failures"],
         "video_size_mb": round(out_path.stat().st_size / 1e6, 2),
         "video_duration_s": round(total_frames / args.fps, 1),
     }

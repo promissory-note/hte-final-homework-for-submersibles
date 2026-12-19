@@ -1,14 +1,14 @@
 {
   "splits": {
     "train": {
-      "images": 1229,
-      "boxes": 2414,
+      "images": 2120,
+      "boxes": 4121,
       "negative_images": 120,
-      "multi_gate_images": 776,
-      "boxes_per_image": 1.964,
+      "multi_gate_images": 1328,
+      "boxes_per_image": 1.944,
       "box_width_px": [
-        106,
-        701
+        26,
+        785
       ]
     },
     "val": {
@@ -333,18 +333,150 @@
       "boxes": 0,
       "multi_gate_images": 0,
       "negative_images": 40
+    },
+    {
+      "id": "train_19",
+      "split": "train",
+      "style": "A",
+      "gate": 0,
+      "water": "green",
+      "images": 80,
+      "boxes": 240,
+      "multi_gate_images": 80,
+      "negative_images": 0
+    },
+    {
+      "id": "train_20",
+      "split": "train",
+      "style": "A",
+      "gate": 1,
+      "water": "green",
+      "images": 80,
+      "boxes": 221,
+      "multi_gate_images": 80,
+      "negative_images": 0
+    },
+    {
+      "id": "train_21",
+      "split": "train",
+      "style": "A",
+      "gate": 2,
+      "water": "green",
+      "images": 80,
+      "boxes": 80,
+      "multi_gate_images": 0,
+      "negative_images": 0
+    },
+    {
+      "id": "train_22",
+      "split": "train",
+      "style": "B",
+      "gate": null,
+      "water": "green",
+      "images": 57,
+      "boxes": 93,
+      "multi_gate_images": 32,
+      "negative_images": 0
+    },
+    {
+      "id": "train_23",
+      "split": "train",
+      "style": "B",
+      "gate": null,
+      "water": "green",
+      "images": 55,
+      "boxes": 107,
+      "multi_gate_images": 27,
+      "negative_images": 0
+    },
+    {
+      "id": "train_24",
+      "split": "train",
+      "style": "B",
+      "gate": null,
+      "water": "green",
+      "images": 59,
+      "boxes": 116,
+      "multi_gate_images": 43,
+      "negative_images": 0
+    },
+    {
+      "id": "train_25",
+      "split": "train",
+      "style": "C",
+      "gate": 0,
+      "water": "green",
+      "images": 80,
+      "boxes": 160,
+      "multi_gate_images": 80,
+      "negative_images": 0
+    },
+    {
+      "id": "train_26",
+      "split": "train",
+      "style": "C",
+      "gate": 1,
+      "water": "green",
+      "images": 80,
+      "boxes": 160,
+      "multi_gate_images": 80,
+      "negative_images": 0
+    },
+    {
+      "id": "train_27",
+      "split": "train",
+      "style": "C",
+      "gate": 2,
+      "water": "green",
+      "images": 80,
+      "boxes": 80,
+      "multi_gate_images": 0,
+      "negative_images": 0
+    },
+    {
+      "id": "train_28",
+      "split": "train",
+      "style": "C",
+      "gate": 0,
+      "water": "green",
+      "images": 80,
+      "boxes": 240,
+      "multi_gate_images": 80,
+      "negative_images": 0
+    },
+    {
+      "id": "train_29",
+      "split": "train",
+      "style": "C",
+      "gate": 1,
+      "water": "green",
+      "images": 80,
+      "boxes": 130,
+      "multi_gate_images": 50,
+      "negative_images": 0
+    },
+    {
+      "id": "train_30",
+      "split": "train",
+      "style": "C",
+      "gate": 2,
+      "water": "green",
+      "images": 80,
+      "boxes": 80,
+      "multi_gate_images": 0,
+      "negative_images": 0
     }
   ],
   "gate_depth_range_m": [
-    1.57,
+    1.48,
     11.17
   ],
-  "near_frontal_8deg_boxes": 1160,
+  "near_frontal_8deg_boxes": 1628,
   "total": {
-    "images": 1720,
-    "boxes": 3392,
+    "images": 2611,
+    "boxes": 5099,
     "negative_images": 160,
-    "multi_gate_images": 1101
+    "multi_gate_images": 1653
   },
   "fx": 762.7222992602944,
   "fy": 762.7222992602944,

@@ -8,13 +8,13 @@
   "imgsz": 640,
   "images": 223,
   "gt_boxes": 488,
-  "predictions": 446,
-  "tp": 443,
-  "fp": 3,
-  "missed": 45,
-  "partial_border_predictions_filtered": 3,
-  "precision": 0.9933,
-  "recall": 0.9078,
+  "predictions": 465,
+  "tp": 465,
+  "fp": 0,
+  "missed": 23,
+  "partial_border_predictions_filtered": 16,
+  "precision": 1.0,
+  "recall": 0.9529,
   "by_source": {
     "val_01": {
       "images": 60,
@@ -40,104 +40,104 @@
     "val_04": {
       "images": 60,
       "gt": 137,
-      "tp": 93,
-      "fp": 3,
-      "missed": 44
+      "tp": 115,
+      "fp": 0,
+      "missed": 22
     }
   },
   "depth_angle_near_frontal": {
     "condition": "frontal_deg <= 8.0",
-    "n_matched": 133,
+    "n_matched": 147,
     "depth_width_formula": {
       "error_m": {
-        "n": 133,
-        "mean_abs": 0.049,
-        "median_abs": 0.0305,
-        "p90_abs": 0.0697,
-        "max_abs": 0.4089
+        "n": 147,
+        "mean_abs": 0.1196,
+        "median_abs": 0.0702,
+        "p90_abs": 0.336,
+        "max_abs": 1.3151
       },
       "relative_error": {
-        "n": 133,
-        "mean_abs": 0.0099,
-        "median_abs": 0.007,
-        "p90_abs": 0.0158,
-        "max_abs": 0.0682
+        "n": 147,
+        "mean_abs": 0.0217,
+        "median_abs": 0.0157,
+        "p90_abs": 0.0559,
+        "max_abs": 0.1817
       }
     },
     "depth_height_formula": {
       "error_m": {
-        "n": 133,
-        "mean_abs": 0.0748,
-        "median_abs": 0.0577,
-        "p90_abs": 0.1315,
-        "max_abs": 0.2831
+        "n": 147,
+        "mean_abs": 0.1144,
+        "median_abs": 0.0944,
+        "p90_abs": 0.1927,
+        "max_abs": 0.4425
       },
       "relative_error": {
-        "n": 133,
-        "mean_abs": 0.0157,
-        "median_abs": 0.0137,
-        "p90_abs": 0.0268,
-        "max_abs": 0.0423
+        "n": 147,
+        "mean_abs": 0.0225,
+        "median_abs": 0.0207,
+        "p90_abs": 0.0311,
+        "max_abs": 0.0636
       }
     },
     "theta_deg": {
-      "n": 133,
-      "mean_abs": 0.1318,
-      "median_abs": 0.0351,
-      "p90_abs": 0.1063,
-      "max_abs": 2.6308
+      "n": 147,
+      "mean_abs": 0.1704,
+      "median_abs": 0.0565,
+      "p90_abs": 0.4314,
+      "max_abs": 3.3737
     },
     "gt_box_only_sanity": {
       "depth_w_rel_error": {
-        "n": 133,
-        "mean_abs": 0.0043,
-        "median_abs": 0.0018,
-        "p90_abs": 0.0045,
+        "n": 147,
+        "mean_abs": 0.0062,
+        "median_abs": 0.002,
+        "p90_abs": 0.0238,
         "max_abs": 0.0535
       },
       "depth_h_rel_error": {
-        "n": 133,
-        "mean_abs": 0.0041,
-        "median_abs": 0.0036,
-        "p90_abs": 0.0059,
+        "n": 147,
+        "mean_abs": 0.0047,
+        "median_abs": 0.0037,
+        "p90_abs": 0.011,
         "max_abs": 0.0203
       },
       "theta_deg": {
-        "n": 133,
-        "mean_abs": 0.0373,
-        "median_abs": 0.0289,
-        "p90_abs": 0.0736,
+        "n": 147,
+        "mean_abs": 0.0392,
+        "median_abs": 0.0298,
+        "p90_abs": 0.0784,
         "max_abs": 0.1442
       }
     }
   },
   "depth_angle_all_matched": {
-    "n_matched": 443,
+    "n_matched": 465,
     "depth_w_error_m": {
-      "n": 443,
-      "mean_abs": 0.4519,
-      "median_abs": 0.3439,
-      "p90_abs": 1.2167,
-      "max_abs": 1.9626
+      "n": 465,
+      "mean_abs": 0.4756,
+      "median_abs": 0.3839,
+      "p90_abs": 1.2014,
+      "max_abs": 2.5223
     },
     "depth_w_rel_error": {
-      "n": 443,
-      "mean_abs": 0.0895,
-      "median_abs": 0.0678,
-      "p90_abs": 0.2107,
-      "max_abs": 0.4569
+      "n": 465,
+      "mean_abs": 0.092,
+      "median_abs": 0.0719,
+      "p90_abs": 0.2113,
+      "max_abs": 0.3753
     },
     "theta_deg": {
-      "n": 443,
-      "mean_abs": 0.4552,
-      "median_abs": 0.2251,
-      "p90_abs": 1.1544,
-      "max_abs": 4.3524
+      "n": 465,
+      "mean_abs": 0.4409,
+      "median_abs": 0.2311,
+      "p90_abs": 1.1073,
+      "max_abs": 4.2535
     }
   },
   "errors": {
-    "missed": 45,
-    "false_positive": 3
+    "missed": 23,
+    "false_positive": 0
   },
   "cameras": {
     "fx": 762.7222992602944,

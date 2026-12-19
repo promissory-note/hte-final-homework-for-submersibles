@@ -38,3 +38,8 @@ optional_gate/runs/*.log
 *.key
 *.token
 secrets/
+optional_gate/archive/
+
+# Enhanced / pose gate datasets are generated locally (see optional_gate/README.md)
+data/gate_dataset_enhanced/
+data/gate_pose_dataset/

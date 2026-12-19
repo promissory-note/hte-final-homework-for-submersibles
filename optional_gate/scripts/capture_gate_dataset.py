@@ -115,6 +115,16 @@ def build_sources():
             cfg = make_cfg(split, i, style, gi, water, rng)
             cfg["target_frames"] = plan["neg_frames"] if style == "D" else plan["frames"]
             out.append(cfg)
+    # Extra training-only sources: green (murky) water across frontal / corridor /
+    # oblique views, including closer orbits (more occlusion by other gates).
+    extra_train = [("A", 0), ("A", 1), ("A", 2), ("B", None), ("B", None), ("B", None),
+                   ("C", 0), ("C", 1), ("C", 2), ("C", 0), ("C", 1), ("C", 2)]
+    for j, (style, gi) in enumerate(extra_train, start=19):
+        cfg = make_cfg("train", j, style, gi, "green", rng)
+        if style == "C":
+            cfg["d"] = rng.uniform(2.8, 4.3)
+        cfg["target_frames"] = PLAN["train"]["frames"]
+        out.append(cfg)
     return out
 
 
@@ -265,6 +275,7 @@ def main():
                         boxes_meta.append({
                             "gate": int(b["gi"]),
                             "xyxy": [round(x1, 2), round(y1, 2), round(x2, 2), round(y2, 2)],
+                            "pts": [[round(pt[0], 2), round(pt[1], 2)] for pt in b.get("pts", [])],
                             "depth_z": round(b["depthZ"], 4),
                             "theta_deg": round(b["thetaDeg"], 4),
                             "frontal_deg": round(b["frontalDeg"], 3),

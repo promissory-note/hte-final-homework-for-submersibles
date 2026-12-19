@@ -10,8 +10,8 @@
 - 对比模型：`weights/yolo26n_best.pt`（YOLO26n，5.4 MB）
 - 完整推理视频（H.264 MP4，1280×720，22fps，172s，39.4 MB）：[`results/inference_video.mp4`](results/inference_video.mp4)（[GitHub 页面](https://github.com/promissory-note/hte-final-homework-for-submersibles/blob/main/results/inference_video.mp4)）
 - 推理视频截图汇总：[`docs/inference_video_samples.jpg`](docs/inference_video_samples.jpg)
-- 选做门框推理视频（22.7 MB，96.5 s）：[`optional_gate/results/inference_video_gate.mp4`](optional_gate/results/inference_video_gate.mp4)（[GitHub 页面](https://github.com/promissory-note/hte-final-homework-for-submersibles/blob/main/optional_gate/results/inference_video_gate.mp4)）
-- 选做门框模型：`optional_gate/weights/best_gate.pt`
+- 选做门框推理视频（23.4 MB，96.5 s，CLAHE 增强 + 四角点 PnP）：[`optional_gate/results/inference_video_gate.mp4`](optional_gate/results/inference_video_gate.mp4)（[GitHub 页面](https://github.com/promissory-note/hte-final-homework-for-submersibles/blob/main/optional_gate/results/inference_video_gate.mp4)）
+- 选做门框模型：`optional_gate/weights/best_gate.pt`（增强版检测器）、`optional_gate/weights/best_gate_pose.pt`（四角点/PnP 姿态模型）
 
 ---
 
@@ -296,17 +296,20 @@ python scripts/infer_video.py --model weights/best.pt \
 
 ---
 
-## 6. 选做任务——门框识别、测距与方位角
+## 6. 选做任务——门框识别、测距与方位角（增强 + 四角点 PnP 改进版）
 
 完整内容见 [`optional_gate/README.md`](optional_gate/README.md) 与相机参数说明 [`optional_gate/CAMERA_PARAMS.md`](optional_gate/CAMERA_PARAMS.md)，要点：
 
-- **相机内参**（由网站 `world.js` / `rov.js` 源码推出，理想针孔无畸变）：`fx = fy = 640/tan(40°) = 762.722 px`，`cx=640, cy=360`，水平 FOV 80°、垂直 FOV 50.534°；门框轴线尺寸宽 1.5 m、高 1.2 m；标注框为四根横/竖管轴线交点投影的外接矩形。
-- **数据集**：1720 张图 / 3392 个门框框（train 1229/2414，val 223/488，test 268/490；含 160 张无门框负样本、1101 张多门框同框），27 个素材来源，按来源划分；0 标签错误、0 重复图。见 `optional_gate/results/dataset_stats.md` 与 `optional_gate/results/label_examples/`。
-- **模型**：YOLO26n 单类 `gate`，`epochs=80, batch=16, imgsz=640, patience=20, close_mosaic=10, cos_lr=True`，训练 8.8 min，best epoch 67；权重 `optional_gate/weights/best_gate.pt`（5.4 MB），曲线/配置在 `optional_gate/runs/`。
-- **检测结果**（Ultralytics 标准验证 conf=0.001, NMS IoU=0.7）：val mAP50 0.9523 / mAP50-95 0.9194；test P 0.9983 / R 0.9980 / mAP50 0.9950 / mAP50-95 0.9918。操作点 `conf=0.55, IoU 匹配 0.5, NMS IoU 0.6, class-agnostic NMS` 并过滤贴边截断框后：val TP 443 / FP 3 / 漏检 45（44 个集中在 C 斜视+浑浊来源 `val_04`）；test TP 490 / FP 9 / 漏检 0，P 0.9820 / R 1.0000。
-- **测距与方位角**（`Z = fx×1.5/w_px`，`θ = atan((u-cx)/fx)`，近似正对 `frontal_deg ≤ 8°`）：测试集匹配成功 144 个框，`Z_w` 平均绝对误差 0.0443 m（平均相对误差 0.84%，中位 0.60%，P90 1.98%），`Z_h = fy×1.2/h` 平均相对误差 1.52%，水平角 θ 平均绝对误差 0.069°（中位 0.05°）。含斜视全部 490 框的深度相对误差中位数升至 6.77%，量化了近似假设的偏差；完整报告 `optional_gate/results/eval_test/gate_eval.md`、精度图 `depth_theta_accuracy.png`。
-- **完整推理视频**：[`optional_gate/results/inference_video_gate.mp4`](optional_gate/results/inference_video_gate.mp4)（2124 帧 / 96.5 s / 22.7 MB，4 段未参与训练的新录像，画面显示门框框、置信度、深度 Z 与水平角 θ，含多门同框、不同距离与斜视场景）；截图 [`optional_gate/results/inference_video_gate_samples.jpg`](optional_gate/results/inference_video_gate_samples.jpg)，统计 `optional_gate/results/inference_video_gate_report.json`。
-- **复现命令**：`python optional_gate/scripts/capture_gate_dataset.py` → `python optional_gate/scripts/gate_report.py` → 训练命令（见 `optional_gate/README.md`）→ `python optional_gate/scripts/evaluate_gate.py ...` → `python optional_gate/scripts/record_gate_demo.py` → `python optional_gate/scripts/infer_gate_video.py ...`。
+- **相机内参**（由网站 `world.js` / `rov.js` 源码推出，理想针孔无畸变）：`fx = fy = 640/tan(40°) = 762.722 px`，`cx=640, cy=360`，水平 FOV 80°、垂直 FOV 50.534°；门框轴线尺寸宽 1.5 m、高 1.2 m。
+- **浑浊场景改进**：新增 12 个绿色浑浊（含斜视、遮挡）训练来源，门框数据集扩至 2611 张 / 5099 框（train 2120/4121、val 223/488、test 268/490，39 个来源，160 负样本、1653 多门框）；训练/验证/测试/推理统一使用 [`scripts/underwater_enhance.py`](scripts/underwater_enhance.py) 的 LAB-L CLAHE（clipLimit=2.0, 8×8）对比度增强，训练数据由 `optional_gate/scripts/make_enhanced_datasets.py` 生成。
+- **斜视场景改进**：训练四角点 YOLO-Pose 模型（`weights/best_gate_pose.pt`，输出 bbox + 4 角点），推理用 `cv2.solvePnP(SOLVEPNP_IPPE)` + 已知内参/门框尺寸直接解出光轴深度 Z 与水平角 θ，不再依赖“近似正对”的宽度公式。
+- **检测结果（增强版检测器，标准 Ultralytics val conf=0.001, NMS IoU=0.7）**：val P 0.9896 / R 0.9590 / mAP50 0.9737 / mAP50-95 0.9463（改进前 0.9720/0.9261/0.9523/0.9194）；test P 0.9995 / R 1.0000 / mAP50 0.9950 / mAP50-95 0.9936。操作点 `conf=0.55, IoU 0.5, NMS IoU 0.6, class-agnostic NMS` 过滤截断框后：val TP 465 / FP 0 / 漏检 23（`val_04` 漏检 44→22，改进前总漏检 45）；test TP 489 / FP 0 / 漏检 1（改进前 FP 9）。
+- **测距与方位角（YOLO-Pose + PnP，conf=0.6，测试集匹配 488 框，四角点平均误差 2.34 px，PnP 全部成功）**：
+  - 近似正对 `frontal≤8°`（n=144）：深度相对误差平均 0.62% / 中位 0.54% / P90 1.40%，θ 平均绝对误差 0.150°（中位 0.090°）；
+  - 斜视 `frontal>8°`（n=344）：深度相对误差平均 1.06% / 中位 0.92% / P90 2.11%（同批 bbox 公式平均 12.91% / 中位 10.08% / P90 28.02%），θ 平均绝对误差 0.089°（bbox 公式 0.400°）；
+  - 全部（n=488）：PnP 深度相对误差平均 0.93% / 中位 0.76% / P90 1.89% / 最大 5.08%，θ 平均 0.107° / 中位 0.068°。斜视深度误差中位数由约 10% 降至 0.9%，系统偏差基本消除，残余误差来自角点定位（~2.3 px）。完整报告 `optional_gate/results/eval_test_pnp/gate_pnp_eval.md`、精度图 `pnp_depth_theta_accuracy.png`。
+- **完整推理视频**：[`optional_gate/results/inference_video_gate.mp4`](optional_gate/results/inference_video_gate.mp4)（23.4 MB，2124 帧 / 96.5 s，4 段未参与训练新录像；画面显示增强图、门框框、4 角点、中心点、置信度、PnP 深度 Z 与水平角 θ；2124 帧 PnP 失败 0、10 条轨迹、1178 帧多门同框）。截图 [`optional_gate/results/inference_video_gate_samples.jpg`](optional_gate/results/inference_video_gate_samples.jpg)，统计 `optional_gate/results/inference_video_gate_report.json`，改进前报告存档 `optional_gate/results/before_improvement/`。
+- **重新训练耗时**：采集 ~1 min + 增强/角点数据集 ~0.5 min + 检测模型 11.0 min（早停 60 代，best epoch 40）+ 姿态模型 18.3 min（80 代）+ 评估与视频 ~5 min ≈ **35–40 分钟**。复现命令见 `optional_gate/README.md` 第 3.2 节。
 
 ---
 
