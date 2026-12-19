@@ -8,7 +8,7 @@
   "agnostic_nms": true,
   "imgsz": 640,
   "fps": 22,
-  "border_margin_px": 2,
+  "border_margin_px": 1,
   "cameras": {
     "fx": 762.7222992602944,
     "fy": 762.7222992602944,
@@ -84,8 +84,8 @@
       "style": "A",
       "water": "clear",
       "frames": 539,
-      "detections": 1231,
-      "multi_gate_frames": 410,
+      "detections": 1246,
+      "multi_gate_frames": 412,
       "max_simultaneous": 3,
       "tracks": 3,
       "conf_median": 0.971,
@@ -94,7 +94,7 @@
         7.43
       ],
       "theta_range_deg": [
-        -33.9,
+        -34.2,
         31.5
       ],
       "tracks_detail": [
@@ -110,34 +110,34 @@
           "sample": "optional_gate/results/inference_samples/demo_gate_02_00004_gate_pnp.jpg"
         },
         {
-          "first_frame": 129,
+          "first_frame": 127,
           "last_frame": 538,
-          "frames": 410,
+          "frames": 412,
           "conf_median": 0.956,
-          "z_median_m": 5.81,
+          "z_median_m": 5.8,
           "z_min_m": 4.44,
           "z_max_m": 7.43,
           "theta_median_deg": 29.02,
-          "sample": "optional_gate/results/inference_samples/demo_gate_02_00133_gate_pnp.jpg"
+          "sample": "optional_gate/results/inference_samples/demo_gate_02_00131_gate_pnp.jpg"
         },
         {
-          "first_frame": 257,
+          "first_frame": 243,
           "last_frame": 538,
-          "frames": 282,
+          "frames": 295,
           "conf_median": 0.974,
-          "z_median_m": 3.91,
+          "z_median_m": 3.86,
           "z_min_m": 2.83,
           "z_max_m": 4.86,
-          "theta_median_deg": -24.39,
-          "sample": "optional_gate/results/inference_samples/demo_gate_02_00261_gate_pnp.jpg"
+          "theta_median_deg": -24.59,
+          "sample": "optional_gate/results/inference_samples/demo_gate_02_00248_gate_pnp.jpg"
         }
       ],
       "samples": [
         "optional_gate/results/inference_samples/demo_gate_02_00004_gate_pnp.jpg",
-        "optional_gate/results/inference_samples/demo_gate_02_00133_gate_pnp.jpg",
-        "optional_gate/results/inference_samples/demo_gate_02_00261_gate_pnp.jpg"
+        "optional_gate/results/inference_samples/demo_gate_02_00131_gate_pnp.jpg",
+        "optional_gate/results/inference_samples/demo_gate_02_00248_gate_pnp.jpg"
       ],
-      "pnp_ok": 1231,
+      "pnp_ok": 1246,
       "pnp_fail": 0
     },
     {
@@ -145,7 +145,7 @@
       "style": "B",
       "water": "overcast",
       "frames": 584,
-      "detections": 585,
+      "detections": 586,
       "multi_gate_frames": 227,
       "max_simultaneous": 3,
       "tracks": 3,
@@ -155,19 +155,19 @@
         8.32
       ],
       "theta_range_deg": [
-        -29.8,
+        -30.0,
         31.7
       ],
       "tracks_detail": [
         {
           "first_frame": 0,
           "last_frame": 67,
-          "frames": 67,
+          "frames": 68,
           "conf_median": 0.973,
-          "z_median_m": 3.43,
+          "z_median_m": 3.42,
           "z_min_m": 3.04,
           "z_max_m": 3.75,
-          "theta_median_deg": -23.9,
+          "theta_median_deg": -24.0,
           "sample": "optional_gate/results/inference_samples/demo_gate_03_00004_gate_pnp.jpg"
         },
         {
@@ -198,7 +198,7 @@
         "optional_gate/results/inference_samples/demo_gate_03_00004_gate_pnp.jpg",
         "optional_gate/results/inference_samples/demo_gate_03_00005_gate_pnp.jpg"
       ],
-      "pnp_ok": 585,
+      "pnp_ok": 586,
       "pnp_fail": 0
     },
     {
@@ -206,8 +206,8 @@
       "style": "C",
       "water": "green",
       "frames": 461,
-      "detections": 461,
-      "multi_gate_frames": 1,
+      "detections": 464,
+      "multi_gate_frames": 4,
       "max_simultaneous": 2,
       "tracks": 1,
       "conf_median": 0.974,
@@ -216,7 +216,7 @@
         5.65
       ],
       "theta_range_deg": [
-        -17.3,
+        -36.6,
         2.5
       ],
       "tracks_detail": [
@@ -235,18 +235,18 @@
       "samples": [
         "optional_gate/results/inference_samples/demo_gate_04_00005_gate_pnp.jpg"
       ],
-      "pnp_ok": 461,
+      "pnp_ok": 464,
       "pnp_fail": 0
     }
   ],
-  "border_filtered_detections": 90,
+  "border_filtered_detections": 71,
   "pnp_failures": 0,
   "overall": {
     "frames": 2124,
-    "detections": 3897,
-    "multi_gate_frames": 1178,
+    "detections": 3916,
+    "multi_gate_frames": 1183,
     "distinct_tracks": 10,
-    "border_filtered_detections": 90,
+    "border_filtered_detections": 71,
     "pnp_failures": 0,
     "video_size_mb": 23.39,
     "video_duration_s": 96.5

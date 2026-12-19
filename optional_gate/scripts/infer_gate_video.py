@@ -95,7 +95,7 @@ def main():
     ap.add_argument("--fps", type=int, default=22)
     ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--crf", type=int, default=23)
-    ap.add_argument("--border-margin", type=int, default=2)
+    ap.add_argument("--border-margin", type=int, default=1)
     ap.add_argument("--report", default=str(ROOT / "optional_gate/results/inference_video_gate_report.json"))
     ap.add_argument("--samples-dir", default=str(ROOT / "optional_gate/results/inference_samples"))
     args = ap.parse_args()

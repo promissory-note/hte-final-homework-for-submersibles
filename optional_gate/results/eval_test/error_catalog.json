@@ -1,16 +1,4 @@
 {
-  "missed": [
-    {
-      "image": "data/gate_dataset_enhanced/images/test/test_02_0044.jpg",
-      "xyxy": [
-        2.2,
-        210.1,
-        264.3,
-        531.5
-      ],
-      "depth_z": 3.1134,
-      "frontal_deg": 21.09
-    }
-  ],
+  "missed": [],
   "false_positive": []
 }

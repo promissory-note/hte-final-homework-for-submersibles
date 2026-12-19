@@ -1,17 +1,6 @@
 {
   "missed": [
     {
-      "image": "data/gate_pose_dataset/images/test/test_02_0044.jpg",
-      "gate": 0,
-      "frontal_deg": 21.09,
-      "xyxy": [
-        2.18,
-        210.12,
-        264.32,
-        531.54
-      ]
-    },
-    {
       "image": "data/gate_pose_dataset/images/test/test_04_0001.jpg",
       "gate": 2,
       "frontal_deg": 38.645,

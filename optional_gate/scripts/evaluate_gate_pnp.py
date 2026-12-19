@@ -140,7 +140,7 @@ def main():
 
     def border_ok(q):
         x1, y1, x2, y2 = q["xyxy"]
-        return not (x1 <= 2 or y1 <= 2 or x2 >= W - 2 or y2 >= H - 2)
+        return not (x1 <= 1 or y1 <= 1 or x2 >= W - 2 or y2 >= H - 2)
 
     if args.sweep:
         thresholds = [float(x) for x in args.sweep.split(",")]

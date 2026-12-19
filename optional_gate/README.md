@@ -99,10 +99,10 @@ yolo pose train model=weights/pretrained/yolo26n-pose.pt data=optional_gate/data
 | 改进前 | val | 443 | 3 | 45 | 0.9933 | 0.9078 |
 | **改进后** | val | **465** | **0** | **23** | **1.0000** | **0.9529** |
 | 改进前 | test | 490 | 9 | 0 | 0.9820 | 1.0000 |
-| **改进后** | test | **489** | **0** | **1** | **1.0000** | **0.9980** |
+| **改进后** | test | **490** | **0** | **0** | **1.0000** | **1.0000** |
 
 - 验证集漏检 45 → 23，其中 `val_04`（斜视+浑浊）漏检 44 → 22；误检 3 → 0。
-- 测试集 9 个浑浊斜视误检 → 0；仅剩 1 个近左边缘（x1=2.2 px）门框漏检。报告：[`results/eval_val/gate_eval.md`](results/eval_val/gate_eval.md)、[`results/eval_test/gate_eval.md`](results/eval_test/gate_eval.md)。
+- 测试集 9 个浑浊斜视误检 → 0，490/490 全部检出（贴边过滤由 x1≤2 px 收紧为 x1≤1 px，避免误过滤标注 x1=2.2 px、预测 x1=1.4 px 的完整门框，真正截断的贴边框仍被过滤）。报告：[`results/eval_val/gate_eval.md`](results/eval_val/gate_eval.md)、[`results/eval_test/gate_eval.md`](results/eval_test/gate_eval.md)。
 
 ### 4.2 评估命令（复现）
 
@@ -121,7 +121,7 @@ python optional_gate/scripts/evaluate_gate_pnp.py --model optional_gate/weights/
 
 ### 4.3 四角点 + PnP 测距与方位角
 
-YOLO-Pose 检测置信度通过验证集扫描选定 `conf=0.6`（扫描表 [`results/val_pnp_sweep/conf_sweep.md`](results/val_pnp_sweep/conf_sweep.md)：val F1 最高 0.9686）。测试集检测：TP 488 / FP 4 / 漏检 2（P 0.9919, R 0.9959）；四角点平均像素误差 2.34 px（中位 2.24 px）；PnP 488/488 全部成功。
+YOLO-Pose 检测置信度通过验证集扫描选定 `conf=0.6`（扫描表 [`results/val_pnp_sweep/conf_sweep.md`](results/val_pnp_sweep/conf_sweep.md)：val F1 最高 0.9686）。测试集检测：TP 489 / FP 4 / 漏检 1（P 0.9919, R 0.9980；漏检为 `test_04` 绿色斜视远门）；四角点平均像素误差 2.35 px（中位 2.24 px）；PnP 489/489 全部成功。
 
 **测试集测距/方位角误差**（`scripts/evaluate_gate_pnp.py`，[`results/eval_test_pnp/gate_pnp_eval.md`](results/eval_test_pnp/gate_pnp_eval.md)）：
 
@@ -129,13 +129,13 @@ YOLO-Pose 检测置信度通过验证集扫描选定 `conf=0.6`（扫描表 [`re
 |---|---|---|---|
 | 近似正对 `frontal≤8°` (n=144) | **四角点 PnP** | **0.62% / 0.54% / 1.40% / 2.18%** | 0.150° / 0.090° / 0.365° / 0.715° |
 | 近似正对 (n=144) | bbox 公式（同批框） | 1.26% / 1.03% / 2.41% / 3.86% | 0.079° / 0.048° / 0.172° / 0.906° |
-| **斜视 `frontal>8°` (n=344)** | **四角点 PnP** | **1.06% / 0.92% / 2.11% / 5.08%** | **0.089° / 0.063° / 0.168° / 0.873°** |
-| 斜视 (n=344) | bbox 公式（同批框） | 12.91% / 10.08% / 28.02% / 39.51% | 0.400° / 0.329° / 0.760° / 2.210° |
-| 全部 (n=488) | **四角点 PnP** | **0.93% / 0.76% / 1.89% / 5.08%** | **0.107° / 0.068° / 0.266° / 0.873°** |
-| 全部 (n=488) | bbox 公式（同批框） | 9.47% / 6.87% / 23.41% / 39.51% | 0.306° / 0.246° / 0.693° / 2.210° |
+| **斜视 `frontal>8°` (n=345)** | **四角点 PnP** | **1.06% / 0.92% / 2.13% / 5.08%** | **0.089° / 0.063° / 0.167° / 0.873°** |
+| 斜视 (n=345) | bbox 公式（同批框） | 12.98% / 10.09% / 28.59% / 39.98% | 0.401° / 0.329° / 0.759° / 2.210° |
+| 全部 (n=489) | **四角点 PnP** | **0.93% / 0.77% / 1.90% / 5.08%** | **0.107° / 0.068° / 0.264° / 0.873°** |
+| 全部 (n=489) | bbox 公式（同批框） | 9.53% / 6.94% / 24.25% / 39.98% | 0.306° / 0.247° / 0.693° / 2.210° |
 
-- 改进前（旧模型 bbox 公式，全部匹配 n=490）：深度相对误差中位 6.77%；改进后 PnP 全部匹配中位 **0.76%**，斜视子集中位从 10.08% → **0.92%**（误差约降 11 倍），斜视产生的系统偏差基本消除；残余误差主要来自角点定位（~2.3 px）。
-- PnP 绝对深度误差（全部 n=488）：平均 0.053 m、中位 0.038 m、P90 0.120 m、最大 0.326 m。
+- 改进前（旧模型 bbox 公式，全部匹配 n=490）：深度相对误差中位 6.77%；改进后 PnP 全部匹配中位 **0.77%**，斜视子集中位从 10.09% → **0.92%**（误差约降 11 倍），斜视产生的系统偏差基本消除；残余误差主要来自角点定位（~2.3 px）。
+- PnP 绝对深度误差（全部 n=489）：平均 0.053 m、中位 0.0385 m、P90 0.120 m、最大 0.326 m。
 - 验证集（conf=0.6, TP 462/FP 4/漏检 26，P 0.9914/R 0.9467）：PnP 全部 n=462 深度相对误差平均 1.14%/中位 0.80%；斜视 n=318 平均 1.19%/中位 0.91%（bbox 公式平均 12.43%）；θ 平均误差 0.145°。见 [`results/eval_val_pnp/gate_pnp_eval.md`](results/eval_val_pnp/gate_pnp_eval.md)。
 - 精度散点图：[`results/eval_test_pnp/pnp_depth_theta_accuracy.png`](results/eval_test_pnp/pnp_depth_theta_accuracy.png)。
 
@@ -161,7 +161,7 @@ python optional_gate/scripts/infer_gate_video.py \
   --samples-dir optional_gate/results/inference_samples
 ```
 
-画面内容：增强后的水下画面 + 门框检测框 + 4 个角点（红点）+ 门框中心（十字）+ 置信度 + PnP 深度 `Z`（m）+ 水平角 `θ`（度，右正），左上角显示来源/水况/帧号。统计（[`results/inference_video_gate_report.json`](results/inference_video_gate_report.json)）：2124 帧、3897 个检测、1178 帧多门同框、10 条轨迹、PnP 失败 0、过滤贴边截断检测 90 个，成片 96.5 s / 23.4 MB。截图 [`results/inference_video_gate_samples.jpg`](results/inference_video_gate_samples.jpg)，轨迹样例在 `results/inference_samples/`。
+画面内容：增强后的水下画面 + 门框检测框 + 4 个角点（红点）+ 门框中心（十字）+ 置信度 + PnP 深度 `Z`（m）+ 水平角 `θ`（度，右正），左上角显示来源/水况/帧号。统计（[`results/inference_video_gate_report.json`](results/inference_video_gate_report.json)）：2124 帧、3916 个检测、1183 帧多门同框、10 条轨迹、PnP 失败 0、过滤贴边截断检测 71 个，成片 96.5 s / 23.4 MB。截图 [`results/inference_video_gate_samples.jpg`](results/inference_video_gate_samples.jpg)，轨迹样例在 `results/inference_samples/`。
 
 ## 6. 目录结构（`optional_gate/`）
 

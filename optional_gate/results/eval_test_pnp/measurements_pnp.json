@@ -5949,6 +5949,25 @@
   {
     "image": "data/gate_pose_dataset/images/test/test_02_0044.jpg",
     "source": "test_02",
+    "gate": 0,
+    "frontal_deg": 21.09,
+    "conf": 0.9646,
+    "iou": 0.9857,
+    "true_z": 3.1134,
+    "true_theta": -34.1419,
+    "bbox_z": 4.358,
+    "bbox_theta": -33.5998,
+    "kp_mean_err_px": 7.65,
+    "pnp": {
+      "z": 3.2007183606621963,
+      "theta": -33.987803675838244,
+      "x": -2.1579206359955476,
+      "y": 0.02130196837010718
+    }
+  },
+  {
+    "image": "data/gate_pose_dataset/images/test/test_02_0044.jpg",
+    "source": "test_02",
     "gate": 1,
     "frontal_deg": 2.71,
     "conf": 0.9731,
