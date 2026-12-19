@@ -104,7 +104,22 @@ yolo pose train model=weights/pretrained/yolo26n-pose.pt data=optional_gate/data
 - 验证集漏检 45 → 23，其中 `val_04`（斜视+浑浊）漏检 44 → 22；误检 3 → 0。
 - 测试集 9 个浑浊斜视误检 → 0；仅剩 1 个近左边缘（x1=2.2 px）门框漏检。报告：[`results/eval_val/gate_eval.md`](results/eval_val/gate_eval.md)、[`results/eval_test/gate_eval.md`](results/eval_test/gate_eval.md)。
 
-### 4.2 四角点 + PnP 测距与方位角
+### 4.2 评估命令（复现）
+
+```bash
+# 标准验证/测试（增强数据集）
+python scripts/run_val.py --model optional_gate/weights/best_gate.pt --data optional_gate/data_enhanced.yaml --split val --project "$PWD/optional_gate/runs/val" --name val_gate_enh --out optional_gate/results/val_result.json
+python scripts/run_val.py --model optional_gate/weights/best_gate.pt --data optional_gate/data_enhanced.yaml --split test --project "$PWD/optional_gate/runs/val" --name test_gate_enh --out optional_gate/results/test_result.json
+# 操作点检测评估（conf=0.55, IoU 匹配 0.5）
+python optional_gate/scripts/evaluate_gate.py --model optional_gate/weights/best_gate.pt --dataset-dir data/gate_dataset_enhanced --split test --conf 0.55 --iou-match 0.5 --nms-iou 0.6 --out-dir optional_gate/results/eval_test
+python optional_gate/scripts/evaluate_gate.py --model optional_gate/weights/best_gate.pt --dataset-dir data/gate_dataset_enhanced --split val --conf 0.55 --iou-match 0.5 --nms-iou 0.6 --out-dir optional_gate/results/eval_val
+# 四角点 + PnP 评估（先扫描 val 选阈值，再测 test）
+python optional_gate/scripts/evaluate_gate_pnp.py --model optional_gate/weights/best_gate_pose.pt --split val --conf 0.05 --sweep 0.1,0.2,0.3,0.4,0.5,0.6,0.7 --out-dir optional_gate/results/val_pnp_sweep
+python optional_gate/scripts/evaluate_gate_pnp.py --model optional_gate/weights/best_gate_pose.pt --split test --conf 0.6 --iou-match 0.5 --nms-iou 0.6 --out-dir optional_gate/results/eval_test_pnp
+python optional_gate/scripts/evaluate_gate_pnp.py --model optional_gate/weights/best_gate_pose.pt --split val --conf 0.6 --iou-match 0.5 --nms-iou 0.6 --out-dir optional_gate/results/eval_val_pnp
+```
+
+### 4.3 四角点 + PnP 测距与方位角
 
 YOLO-Pose 检测置信度通过验证集扫描选定 `conf=0.6`（扫描表 [`results/val_pnp_sweep/conf_sweep.md`](results/val_pnp_sweep/conf_sweep.md)：val F1 最高 0.9686）。测试集检测：TP 488 / FP 4 / 漏检 2（P 0.9919, R 0.9959）；四角点平均像素误差 2.34 px（中位 2.24 px）；PnP 488/488 全部成功。
 

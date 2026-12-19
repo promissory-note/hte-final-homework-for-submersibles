@@ -88,7 +88,7 @@ def main():
     ap.add_argument("--model", default=str(ROOT / "optional_gate/weights/best_gate_pose.pt"))
     ap.add_argument("--inputs", nargs="*", default=[])
     ap.add_argument("--out", default=str(ROOT / "optional_gate/results/inference_video_gate.mp4"))
-    ap.add_argument("--conf", type=float, default=0.5)
+    ap.add_argument("--conf", type=float, default=0.6)
     ap.add_argument("--iou", type=float, default=0.6)
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--device", default="0")

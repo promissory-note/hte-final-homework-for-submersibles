@@ -53,7 +53,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=str(ROOT / "optional_gate/weights/best_gate.pt"))
     ap.add_argument("--split", default="test", choices=["train", "val", "test"])
-    ap.add_argument("--dataset-dir", default="data/gate_dataset")
+    ap.add_argument("--dataset-dir", default="data/gate_dataset_enhanced")
     ap.add_argument("--conf", type=float, default=0.55)
     ap.add_argument("--iou-match", type=float, default=0.5)
     ap.add_argument("--nms-iou", type=float, default=0.6)
