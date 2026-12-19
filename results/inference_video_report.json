@@ -1,0 +1,1617 @@
+{
+  "model": "weights/best.pt",
+  "out_video": "results/inference_video.mp4",
+  "fps": 22,
+  "conf_threshold": 0.25,
+  "nms_iou": 0.6,
+  "agnostic_nms": true,
+  "imgsz": 640,
+  "border_margin_px": 3,
+  "border_conf": 0.65,
+  "border_filtered_detections": 119,
+  "clips": [
+    {
+      "id": "demo_01",
+      "water": "training",
+      "style": "A",
+      "order": [
+        1,
+        3,
+        7,
+        8,
+        4,
+        5,
+        0,
+        9,
+        6,
+        2
+      ],
+      "frames": 1004,
+      "per_class": {
+        "0": {
+          "frames": 169,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 169,
+              "first_frame": 542,
+              "last_frame": 710,
+              "conf_max": 0.973,
+              "width_min": 49.1,
+              "width_max": 58.0,
+              "size_bins": [
+                "medium",
+                "small"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_01_00546_digit0_96.jpg"
+            }
+          ],
+          "conf_max": 0.9726,
+          "width_min": 49.1,
+          "width_max": 58.0,
+          "size_bins": [
+            "medium",
+            "small"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "1": {
+          "frames": 97,
+          "tracks": 2,
+          "tracks_detail": [
+            {
+              "frames": 49,
+              "first_frame": 0,
+              "last_frame": 48,
+              "conf_max": 0.976,
+              "width_min": 48.1,
+              "width_max": 56.2,
+              "size_bins": [
+                "medium",
+                "small"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_01_00004_digit1_97.jpg"
+            },
+            {
+              "frames": 48,
+              "first_frame": 49,
+              "last_frame": 96,
+              "conf_max": 0.979,
+              "width_min": 58.1,
+              "width_max": 81.8,
+              "size_bins": [
+                "medium"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_01_00053_digit1_97.jpg"
+            }
+          ],
+          "conf_max": 0.979,
+          "width_min": 48.1,
+          "width_max": 81.8,
+          "size_bins": [
+            "medium",
+            "small"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "2": {
+          "frames": 50,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 48,
+              "first_frame": 897,
+              "last_frame": 944,
+              "conf_max": 0.972,
+              "width_min": 219.4,
+              "width_max": 243.8,
+              "size_bins": [
+                "large"
+              ],
+              "pos_bins": [
+                "right"
+              ],
+              "sample": "results/inference_samples/demo_01_00901_digit2_96.jpg"
+            }
+          ],
+          "conf_max": 0.9724,
+          "width_min": 79.5,
+          "width_max": 243.8,
+          "size_bins": [
+            "large",
+            "medium"
+          ],
+          "pos_bins": [
+            "right"
+          ]
+        },
+        "3": {
+          "frames": 108,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 106,
+              "first_frame": 64,
+              "last_frame": 169,
+              "conf_max": 0.975,
+              "width_min": 58.0,
+              "width_max": 173.6,
+              "size_bins": [
+                "large",
+                "medium"
+              ],
+              "pos_bins": [
+                "center",
+                "left"
+              ],
+              "sample": "results/inference_samples/demo_01_00068_digit3_94.jpg"
+            }
+          ],
+          "conf_max": 0.9749,
+          "width_min": 58.0,
+          "width_max": 173.6,
+          "size_bins": [
+            "large",
+            "medium"
+          ],
+          "pos_bins": [
+            "center",
+            "left"
+          ]
+        },
+        "4": {
+          "frames": 155,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 154,
+              "first_frame": 377,
+              "last_frame": 530,
+              "conf_max": 0.978,
+              "width_min": 50.2,
+              "width_max": 92.9,
+              "size_bins": [
+                "medium",
+                "small"
+              ],
+              "pos_bins": [
+                "center",
+                "left"
+              ],
+              "sample": "results/inference_samples/demo_01_00381_digit4_96.jpg"
+            }
+          ],
+          "conf_max": 0.9779,
+          "width_min": 50.2,
+          "width_max": 158.4,
+          "size_bins": [
+            "large",
+            "medium",
+            "small"
+          ],
+          "pos_bins": [
+            "center",
+            "left"
+          ]
+        },
+        "5": {
+          "frames": 174,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 174,
+              "first_frame": 468,
+              "last_frame": 641,
+              "conf_max": 0.975,
+              "width_min": 44.3,
+              "width_max": 68.1,
+              "size_bins": [
+                "medium",
+                "small"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_01_00472_digit5_96.jpg"
+            }
+          ],
+          "conf_max": 0.9748,
+          "width_min": 44.3,
+          "width_max": 68.1,
+          "size_bins": [
+            "medium",
+            "small"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "6": {
+          "frames": 80,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 80,
+              "first_frame": 764,
+              "last_frame": 843,
+              "conf_max": 0.975,
+              "width_min": 79.6,
+              "width_max": 243.6,
+              "size_bins": [
+                "large",
+                "medium"
+              ],
+              "pos_bins": [
+                "center",
+                "right"
+              ],
+              "sample": "results/inference_samples/demo_01_00768_digit6_95.jpg"
+            }
+          ],
+          "conf_max": 0.9754,
+          "width_min": 79.6,
+          "width_max": 243.6,
+          "size_bins": [
+            "large",
+            "medium"
+          ],
+          "pos_bins": [
+            "center",
+            "right"
+          ]
+        },
+        "7": {
+          "frames": 49,
+          "tracks": 2,
+          "tracks_detail": [
+            {
+              "frames": 5,
+              "first_frame": 206,
+              "last_frame": 210,
+              "conf_max": 0.974,
+              "width_min": 161.0,
+              "width_max": 163.6,
+              "size_bins": [
+                "large"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_01_00210_digit7_97.jpg"
+            },
+            {
+              "frames": 44,
+              "first_frame": 211,
+              "last_frame": 254,
+              "conf_max": 0.975,
+              "width_min": 136.4,
+              "width_max": 162.3,
+              "size_bins": [
+                "large"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_01_00215_digit7_97.jpg"
+            }
+          ],
+          "conf_max": 0.9746,
+          "width_min": 136.4,
+          "width_max": 163.6,
+          "size_bins": [
+            "large"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "8": {
+          "frames": 101,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 101,
+              "first_frame": 286,
+              "last_frame": 386,
+              "conf_max": 0.978,
+              "width_min": 86.8,
+              "width_max": 126.2,
+              "size_bins": [
+                "large",
+                "medium"
+              ],
+              "pos_bins": [
+                "center",
+                "left"
+              ],
+              "sample": "results/inference_samples/demo_01_00290_digit8_97.jpg"
+            }
+          ],
+          "conf_max": 0.9778,
+          "width_min": 86.8,
+          "width_max": 126.2,
+          "size_bins": [
+            "large",
+            "medium"
+          ],
+          "pos_bins": [
+            "center",
+            "left"
+          ]
+        },
+        "9": {
+          "frames": 148,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 146,
+              "first_frame": 632,
+              "last_frame": 777,
+              "conf_max": 0.973,
+              "width_min": 42.0,
+              "width_max": 100.2,
+              "size_bins": [
+                "large",
+                "medium",
+                "small"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_01_00636_digit9_95.jpg"
+            }
+          ],
+          "conf_max": 0.9726,
+          "width_min": 42.0,
+          "width_max": 100.2,
+          "size_bins": [
+            "large",
+            "medium",
+            "small"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        }
+      },
+      "multi_frames": 294,
+      "max_simultaneous": 3,
+      "missing_digits": [],
+      "tracks_total": 12
+    },
+    {
+      "id": "demo_02",
+      "water": "overcast",
+      "style": "A",
+      "order": [
+        8,
+        7,
+        4,
+        0,
+        2,
+        1,
+        6,
+        9,
+        5,
+        3
+      ],
+      "frames": 1009,
+      "per_class": {
+        "0": {
+          "frames": 158,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 158,
+              "first_frame": 552,
+              "last_frame": 709,
+              "conf_max": 0.97,
+              "width_min": 45.7,
+              "width_max": 51.0,
+              "size_bins": [
+                "small"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_02_00556_digit0_95.jpg"
+            }
+          ],
+          "conf_max": 0.9699,
+          "width_min": 45.7,
+          "width_max": 51.0,
+          "size_bins": [
+            "small"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "1": {
+          "frames": 164,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 164,
+              "first_frame": 381,
+              "last_frame": 544,
+              "conf_max": 0.978,
+              "width_min": 45.7,
+              "width_max": 87.7,
+              "size_bins": [
+                "medium",
+                "small"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_02_00385_digit1_96.jpg"
+            }
+          ],
+          "conf_max": 0.9778,
+          "width_min": 45.7,
+          "width_max": 87.7,
+          "size_bins": [
+            "medium",
+            "small"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "2": {
+          "frames": 171,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 167,
+              "first_frame": 461,
+              "last_frame": 627,
+              "conf_max": 0.971,
+              "width_min": 39.4,
+              "width_max": 47.4,
+              "size_bins": [
+                "small"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_02_00465_digit2_95.jpg"
+            }
+          ],
+          "conf_max": 0.9711,
+          "width_min": 39.4,
+          "width_max": 47.4,
+          "size_bins": [
+            "small"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "3": {
+          "frames": 92,
+          "tracks": 2,
+          "tracks_detail": [
+            {
+              "frames": 17,
+              "first_frame": 0,
+              "last_frame": 16,
+              "conf_max": 0.972,
+              "width_min": 64.5,
+              "width_max": 65.1,
+              "size_bins": [
+                "medium"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_02_00004_digit3_97.jpg"
+            },
+            {
+              "frames": 73,
+              "first_frame": 17,
+              "last_frame": 89,
+              "conf_max": 0.975,
+              "width_min": 67.0,
+              "width_max": 95.1,
+              "size_bins": [
+                "large",
+                "medium"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_02_00021_digit3_96.jpg"
+            }
+          ],
+          "conf_max": 0.9745,
+          "width_min": 64.5,
+          "width_max": 123.4,
+          "size_bins": [
+            "large",
+            "medium"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "4": {
+          "frames": 176,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 174,
+              "first_frame": 635,
+              "last_frame": 808,
+              "conf_max": 0.977,
+              "width_min": 46.2,
+              "width_max": 50.9,
+              "size_bins": [
+                "small"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_02_00639_digit4_95.jpg"
+            }
+          ],
+          "conf_max": 0.9767,
+          "width_min": 46.2,
+          "width_max": 78.5,
+          "size_bins": [
+            "medium",
+            "small"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "5": {
+          "frames": 45,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 45,
+              "first_frame": 105,
+              "last_frame": 158,
+              "conf_max": 0.966,
+              "width_min": 90.6,
+              "width_max": 134.5,
+              "size_bins": [
+                "large",
+                "medium"
+              ],
+              "pos_bins": [
+                "left"
+              ],
+              "sample": "results/inference_samples/demo_02_00113_digit5_79.jpg"
+            }
+          ],
+          "conf_max": 0.9658,
+          "width_min": 90.6,
+          "width_max": 134.5,
+          "size_bins": [
+            "large",
+            "medium"
+          ],
+          "pos_bins": [
+            "left"
+          ]
+        },
+        "6": {
+          "frames": 105,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 99,
+              "first_frame": 311,
+              "last_frame": 409,
+              "conf_max": 0.975,
+              "width_min": 77.5,
+              "width_max": 193.9,
+              "size_bins": [
+                "large",
+                "medium"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_02_00315_digit6_96.jpg"
+            }
+          ],
+          "conf_max": 0.9749,
+          "width_min": 77.5,
+          "width_max": 193.9,
+          "size_bins": [
+            "large",
+            "medium"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "7": {
+          "frames": 200,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 200,
+              "first_frame": 701,
+              "last_frame": 900,
+              "conf_max": 0.967,
+              "width_min": 38.5,
+              "width_max": 49.3,
+              "size_bins": [
+                "small"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_02_00705_digit7_93.jpg"
+            }
+          ],
+          "conf_max": 0.9675,
+          "width_min": 38.5,
+          "width_max": 49.3,
+          "size_bins": [
+            "small"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "8": {
+          "frames": 230,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 230,
+              "first_frame": 779,
+              "last_frame": 1008,
+              "conf_max": 0.976,
+              "width_min": 44.0,
+              "width_max": 75.6,
+              "size_bins": [
+                "medium",
+                "small"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_02_00783_digit8_95.jpg"
+            }
+          ],
+          "conf_max": 0.9764,
+          "width_min": 44.0,
+          "width_max": 75.6,
+          "size_bins": [
+            "medium",
+            "small"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "9": {
+          "frames": 34,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 31,
+              "first_frame": 218,
+              "last_frame": 248,
+              "conf_max": 0.981,
+              "width_min": 105.4,
+              "width_max": 288.9,
+              "size_bins": [
+                "large"
+              ],
+              "pos_bins": [
+                "left"
+              ],
+              "sample": "results/inference_samples/demo_02_00222_digit9_94.jpg"
+            }
+          ],
+          "conf_max": 0.9808,
+          "width_min": 77.3,
+          "width_max": 288.9,
+          "size_bins": [
+            "large",
+            "medium"
+          ],
+          "pos_bins": [
+            "left"
+          ]
+        }
+      },
+      "multi_frames": 461,
+      "max_simultaneous": 3,
+      "missing_digits": [],
+      "tracks_total": 11
+    },
+    {
+      "id": "demo_03",
+      "water": "clear",
+      "style": "B",
+      "order": [
+        6,
+        3,
+        2,
+        0,
+        1,
+        7,
+        9,
+        8,
+        4,
+        5
+      ],
+      "frames": 930,
+      "per_class": {
+        "0": {
+          "frames": 193,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 192,
+              "first_frame": 215,
+              "last_frame": 406,
+              "conf_max": 0.97,
+              "width_min": 35.7,
+              "width_max": 42.7,
+              "size_bins": [
+                "small"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_03_00219_digit0_95.jpg"
+            }
+          ],
+          "conf_max": 0.97,
+          "width_min": 35.7,
+          "width_max": 50.3,
+          "size_bins": [
+            "small"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "1": {
+          "frames": 216,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 216,
+              "first_frame": 287,
+              "last_frame": 502,
+              "conf_max": 0.968,
+              "width_min": 29.8,
+              "width_max": 39.4,
+              "size_bins": [
+                "small"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_03_00291_digit1_92.jpg"
+            }
+          ],
+          "conf_max": 0.9682,
+          "width_min": 29.8,
+          "width_max": 39.4,
+          "size_bins": [
+            "small"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "2": {
+          "frames": 204,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 199,
+              "first_frame": 128,
+              "last_frame": 326,
+              "conf_max": 0.97,
+              "width_min": 40.9,
+              "width_max": 48.6,
+              "size_bins": [
+                "small"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_03_00132_digit2_95.jpg"
+            }
+          ],
+          "conf_max": 0.97,
+          "width_min": 36.7,
+          "width_max": 51.6,
+          "size_bins": [
+            "small"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "3": {
+          "frames": 175,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 173,
+              "first_frame": 56,
+              "last_frame": 228,
+              "conf_max": 0.973,
+              "width_min": 40.3,
+              "width_max": 46.2,
+              "size_bins": [
+                "small"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_03_00060_digit3_95.jpg"
+            }
+          ],
+          "conf_max": 0.9728,
+          "width_min": 39.9,
+          "width_max": 47.0,
+          "size_bins": [
+            "small"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "4": {
+          "frames": 151,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 148,
+              "first_frame": 671,
+              "last_frame": 818,
+              "conf_max": 0.975,
+              "width_min": 46.9,
+              "width_max": 56.3,
+              "size_bins": [
+                "medium",
+                "small"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_03_00675_digit4_95.jpg"
+            }
+          ],
+          "conf_max": 0.975,
+          "width_min": 36.7,
+          "width_max": 56.3,
+          "size_bins": [
+            "medium",
+            "small"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "5": {
+          "frames": 164,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 164,
+              "first_frame": 743,
+              "last_frame": 906,
+              "conf_max": 0.974,
+              "width_min": 46.5,
+              "width_max": 53.6,
+              "size_bins": [
+                "small"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_03_00747_digit5_96.jpg"
+            }
+          ],
+          "conf_max": 0.9745,
+          "width_min": 46.5,
+          "width_max": 53.6,
+          "size_bins": [
+            "small"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "6": {
+          "frames": 143,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 143,
+              "first_frame": 0,
+              "last_frame": 142,
+              "conf_max": 0.974,
+              "width_min": 45.7,
+              "width_max": 53.3,
+              "size_bins": [
+                "small"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_03_00004_digit6_96.jpg"
+            }
+          ],
+          "conf_max": 0.974,
+          "width_min": 45.7,
+          "width_max": 53.3,
+          "size_bins": [
+            "small"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "7": {
+          "frames": 190,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 189,
+              "first_frame": 394,
+              "last_frame": 582,
+              "conf_max": 0.967,
+              "width_min": 41.9,
+              "width_max": 49.2,
+              "size_bins": [
+                "small"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_03_00398_digit7_94.jpg"
+            }
+          ],
+          "conf_max": 0.9674,
+          "width_min": 41.9,
+          "width_max": 50.5,
+          "size_bins": [
+            "small"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "8": {
+          "frames": 162,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 162,
+              "first_frame": 582,
+              "last_frame": 743,
+              "conf_max": 0.969,
+              "width_min": 41.7,
+              "width_max": 56.0,
+              "size_bins": [
+                "medium",
+                "small"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_03_00586_digit8_96.jpg"
+            }
+          ],
+          "conf_max": 0.9689,
+          "width_min": 41.7,
+          "width_max": 56.0,
+          "size_bins": [
+            "medium",
+            "small"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "9": {
+          "frames": 164,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 164,
+              "first_frame": 486,
+              "last_frame": 649,
+              "conf_max": 0.971,
+              "width_min": 41.4,
+              "width_max": 53.4,
+              "size_bins": [
+                "small"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_03_00490_digit9_95.jpg"
+            }
+          ],
+          "conf_max": 0.971,
+          "width_min": 41.4,
+          "width_max": 53.4,
+          "size_bins": [
+            "small"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        }
+      },
+      "multi_frames": 743,
+      "max_simultaneous": 3,
+      "missing_digits": [],
+      "tracks_total": 10
+    },
+    {
+      "id": "demo_04",
+      "water": "green",
+      "style": "C",
+      "order": [
+        1,
+        4,
+        3,
+        6,
+        9,
+        8,
+        5,
+        7,
+        0,
+        2
+      ],
+      "frames": 844,
+      "per_class": {
+        "0": {
+          "frames": 64,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 64,
+              "first_frame": 667,
+              "last_frame": 730,
+              "conf_max": 0.975,
+              "width_min": 131.9,
+              "width_max": 155.6,
+              "size_bins": [
+                "large"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_04_00671_digit0_96.jpg"
+            }
+          ],
+          "conf_max": 0.9753,
+          "width_min": 131.9,
+          "width_max": 155.6,
+          "size_bins": [
+            "large"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "1": {
+          "frames": 50,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 49,
+              "first_frame": 48,
+              "last_frame": 96,
+              "conf_max": 0.97,
+              "width_min": 115.7,
+              "width_max": 163.5,
+              "size_bins": [
+                "large"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_04_00052_digit1_96.jpg"
+            }
+          ],
+          "conf_max": 0.9705,
+          "width_min": 115.7,
+          "width_max": 163.5,
+          "size_bins": [
+            "large"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "2": {
+          "frames": 66,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 66,
+              "first_frame": 744,
+              "last_frame": 809,
+              "conf_max": 0.975,
+              "width_min": 116.5,
+              "width_max": 142.7,
+              "size_bins": [
+                "large"
+              ],
+              "pos_bins": [
+                "center",
+                "right"
+              ],
+              "sample": "results/inference_samples/demo_04_00748_digit2_96.jpg"
+            }
+          ],
+          "conf_max": 0.9755,
+          "width_min": 116.5,
+          "width_max": 142.7,
+          "size_bins": [
+            "large"
+          ],
+          "pos_bins": [
+            "center",
+            "right"
+          ]
+        },
+        "3": {
+          "frames": 63,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 63,
+              "first_frame": 205,
+              "last_frame": 267,
+              "conf_max": 0.972,
+              "width_min": 93.7,
+              "width_max": 130.2,
+              "size_bins": [
+                "large",
+                "medium"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_04_00209_digit3_95.jpg"
+            }
+          ],
+          "conf_max": 0.9718,
+          "width_min": 93.7,
+          "width_max": 130.2,
+          "size_bins": [
+            "large",
+            "medium"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "4": {
+          "frames": 52,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 52,
+              "first_frame": 135,
+              "last_frame": 186,
+              "conf_max": 0.981,
+              "width_min": 144.6,
+              "width_max": 156.1,
+              "size_bins": [
+                "large"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_04_00139_digit4_97.jpg"
+            }
+          ],
+          "conf_max": 0.9806,
+          "width_min": 144.6,
+          "width_max": 156.1,
+          "size_bins": [
+            "large"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "5": {
+          "frames": 51,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 51,
+              "first_frame": 510,
+              "last_frame": 560,
+              "conf_max": 0.973,
+              "width_min": 152.3,
+              "width_max": 186.2,
+              "size_bins": [
+                "large"
+              ],
+              "pos_bins": [
+                "center",
+                "right"
+              ],
+              "sample": "results/inference_samples/demo_04_00514_digit5_96.jpg"
+            }
+          ],
+          "conf_max": 0.9728,
+          "width_min": 152.3,
+          "width_max": 186.2,
+          "size_bins": [
+            "large"
+          ],
+          "pos_bins": [
+            "center",
+            "right"
+          ]
+        },
+        "6": {
+          "frames": 67,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 67,
+              "first_frame": 280,
+              "last_frame": 346,
+              "conf_max": 0.978,
+              "width_min": 88.5,
+              "width_max": 96.7,
+              "size_bins": [
+                "large",
+                "medium"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_04_00284_digit6_96.jpg"
+            }
+          ],
+          "conf_max": 0.9775,
+          "width_min": 88.5,
+          "width_max": 96.7,
+          "size_bins": [
+            "large",
+            "medium"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "7": {
+          "frames": 50,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 49,
+              "first_frame": 600,
+              "last_frame": 648,
+              "conf_max": 0.976,
+              "width_min": 119.8,
+              "width_max": 128.0,
+              "size_bins": [
+                "large"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_04_00604_digit7_95.jpg"
+            }
+          ],
+          "conf_max": 0.9763,
+          "width_min": 119.8,
+          "width_max": 178.9,
+          "size_bins": [
+            "large"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "8": {
+          "frames": 53,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 53,
+              "first_frame": 434,
+              "last_frame": 486,
+              "conf_max": 0.973,
+              "width_min": 120.1,
+              "width_max": 163.2,
+              "size_bins": [
+                "large"
+              ],
+              "pos_bins": [
+                "center",
+                "right"
+              ],
+              "sample": "results/inference_samples/demo_04_00438_digit8_96.jpg"
+            }
+          ],
+          "conf_max": 0.9735,
+          "width_min": 120.1,
+          "width_max": 163.2,
+          "size_bins": [
+            "large"
+          ],
+          "pos_bins": [
+            "center",
+            "right"
+          ]
+        },
+        "9": {
+          "frames": 67,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 65,
+              "first_frame": 353,
+              "last_frame": 417,
+              "conf_max": 0.973,
+              "width_min": 98.2,
+              "width_max": 110.4,
+              "size_bins": [
+                "large"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_04_00357_digit9_96.jpg"
+            }
+          ],
+          "conf_max": 0.9732,
+          "width_min": 93.9,
+          "width_max": 110.4,
+          "size_bins": [
+            "large",
+            "medium"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        }
+      },
+      "multi_frames": 0,
+      "max_simultaneous": 1,
+      "missing_digits": [],
+      "tracks_total": 10
+    }
+  ],
+  "overall": {
+    "frames": 3787,
+    "total_detections": 4851,
+    "multi_digit_frames": 1498,
+    "per_digit": {
+      "0": {
+        "clips_present": 4,
+        "distinct_tracks": 4,
+        "frames_detected": 584,
+        "conf_max": 0.9753,
+        "width_range_px": [
+          35.7,
+          155.6
+        ],
+        "size_bins": [
+          "large",
+          "medium",
+          "small"
+        ],
+        "pos_bins": [
+          "center"
+        ],
+        "ge3_distinct_appearances": true
+      },
+      "1": {
+        "clips_present": 4,
+        "distinct_tracks": 5,
+        "frames_detected": 527,
+        "conf_max": 0.979,
+        "width_range_px": [
+          29.8,
+          163.5
+        ],
+        "size_bins": [
+          "large",
+          "medium",
+          "small"
+        ],
+        "pos_bins": [
+          "center"
+        ],
+        "ge3_distinct_appearances": true
+      },
+      "2": {
+        "clips_present": 4,
+        "distinct_tracks": 4,
+        "frames_detected": 491,
+        "conf_max": 0.9755,
+        "width_range_px": [
+          36.7,
+          243.8
+        ],
+        "size_bins": [
+          "large",
+          "medium",
+          "small"
+        ],
+        "pos_bins": [
+          "center",
+          "right"
+        ],
+        "ge3_distinct_appearances": true
+      },
+      "3": {
+        "clips_present": 4,
+        "distinct_tracks": 5,
+        "frames_detected": 438,
+        "conf_max": 0.9749,
+        "width_range_px": [
+          39.9,
+          173.6
+        ],
+        "size_bins": [
+          "large",
+          "medium",
+          "small"
+        ],
+        "pos_bins": [
+          "center",
+          "left"
+        ],
+        "ge3_distinct_appearances": true
+      },
+      "4": {
+        "clips_present": 4,
+        "distinct_tracks": 4,
+        "frames_detected": 534,
+        "conf_max": 0.9806,
+        "width_range_px": [
+          36.7,
+          158.4
+        ],
+        "size_bins": [
+          "large",
+          "medium",
+          "small"
+        ],
+        "pos_bins": [
+          "center",
+          "left"
+        ],
+        "ge3_distinct_appearances": true
+      },
+      "5": {
+        "clips_present": 4,
+        "distinct_tracks": 4,
+        "frames_detected": 434,
+        "conf_max": 0.9748,
+        "width_range_px": [
+          44.3,
+          186.2
+        ],
+        "size_bins": [
+          "large",
+          "medium",
+          "small"
+        ],
+        "pos_bins": [
+          "center",
+          "left",
+          "right"
+        ],
+        "ge3_distinct_appearances": true
+      },
+      "6": {
+        "clips_present": 4,
+        "distinct_tracks": 4,
+        "frames_detected": 395,
+        "conf_max": 0.9775,
+        "width_range_px": [
+          45.7,
+          243.6
+        ],
+        "size_bins": [
+          "large",
+          "medium",
+          "small"
+        ],
+        "pos_bins": [
+          "center",
+          "right"
+        ],
+        "ge3_distinct_appearances": true
+      },
+      "7": {
+        "clips_present": 4,
+        "distinct_tracks": 5,
+        "frames_detected": 489,
+        "conf_max": 0.9763,
+        "width_range_px": [
+          38.5,
+          178.9
+        ],
+        "size_bins": [
+          "large",
+          "small"
+        ],
+        "pos_bins": [
+          "center"
+        ],
+        "ge3_distinct_appearances": true
+      },
+      "8": {
+        "clips_present": 4,
+        "distinct_tracks": 4,
+        "frames_detected": 546,
+        "conf_max": 0.9778,
+        "width_range_px": [
+          41.7,
+          163.2
+        ],
+        "size_bins": [
+          "large",
+          "medium",
+          "small"
+        ],
+        "pos_bins": [
+          "center",
+          "left",
+          "right"
+        ],
+        "ge3_distinct_appearances": true
+      },
+      "9": {
+        "clips_present": 4,
+        "distinct_tracks": 4,
+        "frames_detected": 413,
+        "conf_max": 0.9808,
+        "width_range_px": [
+          41.4,
+          288.9
+        ],
+        "size_bins": [
+          "large",
+          "medium",
+          "small"
+        ],
+        "pos_bins": [
+          "center",
+          "left"
+        ],
+        "ge3_distinct_appearances": true
+      }
+    },
+    "all_digits_ge3_distinct_appearances": true,
+    "missing_digits_any_clip": []
+  }
+}

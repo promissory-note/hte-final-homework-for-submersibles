@@ -1,0 +1,98 @@
+{
+  "split": "val",
+  "iou_match": 0.5,
+  "nms_iou": 0.6,
+  "imgsz": 640,
+  "rows": [
+    {
+      "conf": 0.05,
+      "tp": 992,
+      "fp": 0,
+      "fn": 0,
+      "misclassified": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "conf": 0.1,
+      "tp": 992,
+      "fp": 0,
+      "fn": 0,
+      "misclassified": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "conf": 0.15,
+      "tp": 992,
+      "fp": 0,
+      "fn": 0,
+      "misclassified": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "conf": 0.2,
+      "tp": 992,
+      "fp": 0,
+      "fn": 0,
+      "misclassified": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "conf": 0.25,
+      "tp": 992,
+      "fp": 0,
+      "fn": 0,
+      "misclassified": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "conf": 0.3,
+      "tp": 992,
+      "fp": 0,
+      "fn": 0,
+      "misclassified": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "conf": 0.35,
+      "tp": 992,
+      "fp": 0,
+      "fn": 0,
+      "misclassified": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "conf": 0.4,
+      "tp": 992,
+      "fp": 0,
+      "fn": 0,
+      "misclassified": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "conf": 0.5,
+      "tp": 992,
+      "fp": 0,
+      "fn": 0,
+      "misclassified": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  ]
+}

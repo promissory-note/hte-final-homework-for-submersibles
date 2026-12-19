@@ -1,0 +1,390 @@
+{
+  "model": "weights/best.pt",
+  "split": "val",
+  "conf_threshold": 0.25,
+  "iou_match_threshold": 0.75,
+  "nms_iou": 0.6,
+  "imgsz": 640,
+  "images": 632,
+  "gt_boxes": 992,
+  "predictions": 992,
+  "tp_correct": 992,
+  "misclassified": 0,
+  "missed": 0,
+  "false_positives": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "localization_recall": 1.0,
+  "per_class": {
+    "0": {
+      "gt": 96,
+      "correct": 96,
+      "misclassified": 0,
+      "missed": 0,
+      "false_positive": 0,
+      "fp_background": 0,
+      "fp_wrong_class": 0,
+      "misclassified_as": {},
+      "fp_from_true": {},
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "1": {
+      "gt": 111,
+      "correct": 111,
+      "misclassified": 0,
+      "missed": 0,
+      "false_positive": 0,
+      "fp_background": 0,
+      "fp_wrong_class": 0,
+      "misclassified_as": {},
+      "fp_from_true": {},
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "2": {
+      "gt": 119,
+      "correct": 119,
+      "misclassified": 0,
+      "missed": 0,
+      "false_positive": 0,
+      "fp_background": 0,
+      "fp_wrong_class": 0,
+      "misclassified_as": {},
+      "fp_from_true": {},
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "3": {
+      "gt": 130,
+      "correct": 130,
+      "misclassified": 0,
+      "missed": 0,
+      "false_positive": 0,
+      "fp_background": 0,
+      "fp_wrong_class": 0,
+      "misclassified_as": {},
+      "fp_from_true": {},
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "4": {
+      "gt": 106,
+      "correct": 106,
+      "misclassified": 0,
+      "missed": 0,
+      "false_positive": 0,
+      "fp_background": 0,
+      "fp_wrong_class": 0,
+      "misclassified_as": {},
+      "fp_from_true": {},
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "5": {
+      "gt": 63,
+      "correct": 63,
+      "misclassified": 0,
+      "missed": 0,
+      "false_positive": 0,
+      "fp_background": 0,
+      "fp_wrong_class": 0,
+      "misclassified_as": {},
+      "fp_from_true": {},
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "6": {
+      "gt": 95,
+      "correct": 95,
+      "misclassified": 0,
+      "missed": 0,
+      "false_positive": 0,
+      "fp_background": 0,
+      "fp_wrong_class": 0,
+      "misclassified_as": {},
+      "fp_from_true": {},
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "7": {
+      "gt": 82,
+      "correct": 82,
+      "misclassified": 0,
+      "missed": 0,
+      "false_positive": 0,
+      "fp_background": 0,
+      "fp_wrong_class": 0,
+      "misclassified_as": {},
+      "fp_from_true": {},
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "8": {
+      "gt": 77,
+      "correct": 77,
+      "misclassified": 0,
+      "missed": 0,
+      "false_positive": 0,
+      "fp_background": 0,
+      "fp_wrong_class": 0,
+      "misclassified_as": {},
+      "fp_from_true": {},
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "9": {
+      "gt": 113,
+      "correct": 113,
+      "misclassified": 0,
+      "missed": 0,
+      "false_positive": 0,
+      "fp_background": 0,
+      "fp_wrong_class": 0,
+      "misclassified_as": {},
+      "fp_from_true": {},
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      96,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      111,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      119,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      130,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      106,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      63,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      95,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      82,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      77,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      113,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "error_breakdown": {
+    "by_source": {
+      "val_01": {
+        "gt": 159,
+        "tp": 159,
+        "err": 0
+      },
+      "val_02": {
+        "gt": 248,
+        "tp": 248,
+        "err": 0
+      },
+      "val_03": {
+        "gt": 167,
+        "tp": 167,
+        "err": 0
+      },
+      "val_04": {
+        "gt": 102,
+        "tp": 102,
+        "err": 0
+      },
+      "val_05": {
+        "gt": 233,
+        "tp": 233,
+        "err": 0
+      },
+      "val_06": {
+        "gt": 83,
+        "tp": 83,
+        "err": 0
+      }
+    },
+    "by_water": {
+      "clear": {
+        "gt": 159,
+        "tp": 159,
+        "err": 0
+      },
+      "training": {
+        "gt": 481,
+        "tp": 481,
+        "err": 0
+      },
+      "overcast": {
+        "gt": 250,
+        "tp": 250,
+        "err": 0
+      },
+      "green": {
+        "gt": 102,
+        "tp": 102,
+        "err": 0
+      }
+    },
+    "by_style": {
+      "A": {
+        "gt": 326,
+        "tp": 326,
+        "err": 0
+      },
+      "B": {
+        "gt": 481,
+        "tp": 481,
+        "err": 0
+      },
+      "C": {
+        "gt": 185,
+        "tp": 185,
+        "err": 0
+      }
+    },
+    "multi_digit": {
+      "multi_images": 326,
+      "multi_tp": 686,
+      "multi_gt": 686
+    },
+    "pair_confusions": {},
+    "error_counts": {
+      "misclassified": 0,
+      "missed": 0,
+      "false_positive": 0
+    }
+  }
+}

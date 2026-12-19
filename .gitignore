@@ -1,0 +1,32 @@
+# Python / caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Large datasets and raw recordings (see README "数据与视频放置说明")
+data/dataset/images/
+data/raw_videos/
+data/**/*.cache
+*.cache
+
+# Training archives, weights copies and raw logs
+runs/archive/
+runs/**/weights/
+runs/logs/*.log
+!runs/logs/*_summary.log
+weights/pretrained/
+weights/yolo26s.pt
+
+# Temporary / local files
+*.tmp
+*.part
+.DS_Store
+
+# Optional gate task large artifacts (see optional_gate/README.md)
+data/gate_dataset/images/
+data/raw_videos_gate/
+optional_gate/runs/**/weights/
+optional_gate/runs/*.log
+!optional_gate/runs/*_summary.log

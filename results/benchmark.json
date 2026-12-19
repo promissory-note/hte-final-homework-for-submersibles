@@ -1,0 +1,26 @@
+[
+  {
+    "name": "yolo26n_640",
+    "model": "runs/compare/yolo26n_640/weights/best.pt",
+    "params": 2507700,
+    "size_mb": 5.38,
+    "latency_b1_ms_per_img": 6.94,
+    "latency_b16_ms_per_img": 6.47,
+    "raw_forward_ms": 3.49,
+    "imgsz": 640,
+    "conf": 0.25,
+    "device": "0"
+  },
+  {
+    "name": "yolo26s_640",
+    "model": "weights/best.pt",
+    "params": 9955604,
+    "size_mb": 20.3,
+    "latency_b1_ms_per_img": 6.7,
+    "latency_b16_ms_per_img": 7.94,
+    "raw_forward_ms": 4.82,
+    "imgsz": 640,
+    "conf": 0.25,
+    "device": "0"
+  }
+]

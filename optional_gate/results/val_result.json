@@ -1,0 +1,43 @@
+{
+  "model": "optional_gate/weights/best_gate.pt",
+  "split": "val",
+  "imgsz": 640,
+  "val_conf": 0.001,
+  "val_nms_iou": 0.7,
+  "results_dict": {
+    "metrics/precision(B)": 0.9720403480558968,
+    "metrics/recall(B)": 0.9261389496438025,
+    "metrics/mAP50(B)": 0.9522772372072952,
+    "metrics/mAP50-95(B)": 0.9194221432576024,
+    "fitness": 0.9194221432576024
+  },
+  "speed_ms_per_image": {
+    "preprocess": 0.45721522415466104,
+    "inference": 1.2296906010012325,
+    "loss": 0.0002517667638175524,
+    "postprocess": 0.3336999551202547
+  },
+  "per_class": {
+    "0": {
+      "ap50_95": 0.9194221432576024,
+      "ap50": 0.9522772372072952,
+      "precision": 0.9720403480558968,
+      "recall": 0.9261389496438025,
+      "f1": 0.948534659555967,
+      "ap": 0.9194221432576024
+    }
+  },
+  "class_names": {
+    "0": "gate"
+  },
+  "confusion_matrix_raw": [
+    [
+      469.0,
+      111.0
+    ],
+    [
+      19.0,
+      0.0
+    ]
+  ]
+}

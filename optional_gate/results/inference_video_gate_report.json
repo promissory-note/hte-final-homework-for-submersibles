@@ -1,0 +1,246 @@
+{
+  "model": "optional_gate/weights/best_gate.pt",
+  "out_video": "optional_gate/results/inference_video_gate.mp4",
+  "conf_threshold": 0.55,
+  "nms_iou": 0.6,
+  "agnostic_nms": true,
+  "imgsz": 640,
+  "fps": 22,
+  "border_margin_px": 2,
+  "cameras": {
+    "fx": 762.7222992602944,
+    "fy": 762.7222992602944,
+    "cx": 640.0,
+    "cy": 360.0,
+    "width": 1280,
+    "height": 720
+  },
+  "formulas": {
+    "Z": "fx * 1.5 / w_px",
+    "theta_deg": "atan((u - cx) / fx)"
+  },
+  "clips": [
+    {
+      "id": "demo_gate_01",
+      "style": "A",
+      "water": "training",
+      "frames": 540,
+      "detections": 1619,
+      "multi_gate_frames": 540,
+      "max_simultaneous": 3,
+      "tracks": 3,
+      "conf_median": 0.972,
+      "z_range_m": [
+        2.16,
+        10.35
+      ],
+      "theta_range_deg": [
+        -3.3,
+        30.0
+      ],
+      "tracks_detail": [
+        {
+          "first_frame": 0,
+          "last_frame": 539,
+          "frames": 540,
+          "conf_median": 0.976,
+          "z_median_m": 4.29,
+          "z_min_m": 2.16,
+          "z_max_m": 6.42,
+          "theta_median_deg": -1.18,
+          "sample": "optional_gate/results/inference_samples/demo_gate_01_00004_gate.jpg"
+        },
+        {
+          "first_frame": 0,
+          "last_frame": 539,
+          "frames": 540,
+          "conf_median": 0.971,
+          "z_median_m": 7.47,
+          "z_min_m": 5.23,
+          "z_max_m": 9.77,
+          "theta_median_deg": 10.3,
+          "sample": "optional_gate/results/inference_samples/demo_gate_01_00004_gate.jpg"
+        },
+        {
+          "first_frame": 0,
+          "last_frame": 539,
+          "frames": 539,
+          "conf_median": 0.967,
+          "z_median_m": 8.08,
+          "z_min_m": 5.8,
+          "z_max_m": 10.35,
+          "theta_median_deg": 21.79,
+          "sample": "optional_gate/results/inference_samples/demo_gate_01_00005_gate.jpg"
+        }
+      ],
+      "samples": [
+        "optional_gate/results/inference_samples/demo_gate_01_00004_gate.jpg",
+        "optional_gate/results/inference_samples/demo_gate_01_00004_gate.jpg",
+        "optional_gate/results/inference_samples/demo_gate_01_00005_gate.jpg"
+      ]
+    },
+    {
+      "id": "demo_gate_02",
+      "style": "A",
+      "water": "clear",
+      "frames": 539,
+      "detections": 1229,
+      "multi_gate_frames": 408,
+      "max_simultaneous": 3,
+      "tracks": 3,
+      "conf_median": 0.976,
+      "z_range_m": [
+        2.28,
+        6.96
+      ],
+      "theta_range_deg": [
+        -33.4,
+        32.4
+      ],
+      "tracks_detail": [
+        {
+          "first_frame": 0,
+          "last_frame": 538,
+          "frames": 539,
+          "conf_median": 0.978,
+          "z_median_m": 4.26,
+          "z_min_m": 2.28,
+          "z_max_m": 6.18,
+          "theta_median_deg": 0.63,
+          "sample": "optional_gate/results/inference_samples/demo_gate_02_00004_gate.jpg"
+        },
+        {
+          "first_frame": 131,
+          "last_frame": 538,
+          "frames": 408,
+          "conf_median": 0.971,
+          "z_median_m": 5.01,
+          "z_min_m": 3.74,
+          "z_max_m": 6.96,
+          "theta_median_deg": 29.65,
+          "sample": "optional_gate/results/inference_samples/demo_gate_02_00135_gate.jpg"
+        },
+        {
+          "first_frame": 257,
+          "last_frame": 538,
+          "frames": 282,
+          "conf_median": 0.977,
+          "z_median_m": 5.34,
+          "z_min_m": 4.27,
+          "z_max_m": 6.1,
+          "theta_median_deg": -23.98,
+          "sample": "optional_gate/results/inference_samples/demo_gate_02_00261_gate.jpg"
+        }
+      ],
+      "samples": [
+        "optional_gate/results/inference_samples/demo_gate_02_00004_gate.jpg",
+        "optional_gate/results/inference_samples/demo_gate_02_00135_gate.jpg",
+        "optional_gate/results/inference_samples/demo_gate_02_00261_gate.jpg"
+      ]
+    },
+    {
+      "id": "demo_gate_03",
+      "style": "B",
+      "water": "overcast",
+      "frames": 584,
+      "detections": 572,
+      "multi_gate_frames": 226,
+      "max_simultaneous": 3,
+      "tracks": 3,
+      "conf_median": 0.976,
+      "z_range_m": [
+        1.53,
+        7.13
+      ],
+      "theta_range_deg": [
+        -30.4,
+        32.1
+      ],
+      "tracks_detail": [
+        {
+          "first_frame": 0,
+          "last_frame": 61,
+          "frames": 62,
+          "conf_median": 0.976,
+          "z_median_m": 3.6,
+          "z_min_m": 2.98,
+          "z_max_m": 3.88,
+          "theta_median_deg": -23.0,
+          "sample": "optional_gate/results/inference_samples/demo_gate_03_00004_gate.jpg"
+        },
+        {
+          "first_frame": 0,
+          "last_frame": 225,
+          "frames": 224,
+          "conf_median": 0.972,
+          "z_median_m": 6.21,
+          "z_min_m": 3.71,
+          "z_max_m": 7.13,
+          "theta_median_deg": 16.61,
+          "sample": "optional_gate/results/inference_samples/demo_gate_03_00005_gate.jpg"
+        },
+        {
+          "first_frame": 0,
+          "last_frame": 285,
+          "frames": 286,
+          "conf_median": 0.979,
+          "z_median_m": 3.91,
+          "z_min_m": 1.53,
+          "z_max_m": 5.98,
+          "theta_median_deg": -3.4,
+          "sample": "optional_gate/results/inference_samples/demo_gate_03_00004_gate.jpg"
+        }
+      ],
+      "samples": [
+        "optional_gate/results/inference_samples/demo_gate_03_00004_gate.jpg",
+        "optional_gate/results/inference_samples/demo_gate_03_00004_gate.jpg",
+        "optional_gate/results/inference_samples/demo_gate_03_00005_gate.jpg"
+      ]
+    },
+    {
+      "id": "demo_gate_04",
+      "style": "C",
+      "water": "green",
+      "frames": 461,
+      "detections": 468,
+      "multi_gate_frames": 9,
+      "max_simultaneous": 2,
+      "tracks": 1,
+      "conf_median": 0.975,
+      "z_range_m": [
+        3.7,
+        6.01
+      ],
+      "theta_range_deg": [
+        -18.9,
+        25.2
+      ],
+      "tracks_detail": [
+        {
+          "first_frame": 0,
+          "last_frame": 460,
+          "frames": 459,
+          "conf_median": 0.975,
+          "z_median_m": 4.99,
+          "z_min_m": 3.7,
+          "z_max_m": 5.89,
+          "theta_median_deg": 0.86,
+          "sample": "optional_gate/results/inference_samples/demo_gate_04_00005_gate.jpg"
+        }
+      ],
+      "samples": [
+        "optional_gate/results/inference_samples/demo_gate_04_00005_gate.jpg"
+      ]
+    }
+  ],
+  "border_filtered_detections": 62,
+  "overall": {
+    "frames": 2124,
+    "detections": 3888,
+    "multi_gate_frames": 1183,
+    "distinct_tracks": 10,
+    "border_filtered_detections": 62,
+    "video_size_mb": 22.72,
+    "video_duration_s": 96.5
+  }
+}

@@ -1,0 +1,152 @@
+Ultralytics 8.4.157 🚀 Python-3.10.12 torch-2.11.0+cu128 CUDA:0 (NVIDIA GeForce RTX 5070 Laptop GPU, 7683MiB)
+Overriding model.yaml nc=80 with nc=10
+0                  -1  1       464  ultralytics.nn.modules.conv.Conv             [3, 16, 3, 2]
+1                  -1  1      4672  ultralytics.nn.modules.conv.Conv             [16, 32, 3, 2]
+2                  -1  1      6640  ultralytics.nn.modules.block.C3k2            [32, 64, 1, False, 0.25]
+3                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]
+4                  -1  1     26080  ultralytics.nn.modules.block.C3k2            [64, 128, 1, False, 0.25]
+5                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]
+6                  -1  1     87040  ultralytics.nn.modules.block.C3k2            [128, 128, 1, True]
+7                  -1  1    295424  ultralytics.nn.modules.conv.Conv             [128, 256, 3, 2]
+8                  -1  1    346112  ultralytics.nn.modules.block.C3k2            [256, 256, 1, True]
+9                  -1  1    164608  ultralytics.nn.modules.block.SPPF            [256, 256, 5, 3, True]
+10                  -1  1    249728  ultralytics.nn.modules.block.C2PSA           [256, 256, 1]
+11                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']
+12             [-1, 6]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+13                  -1  1    119808  ultralytics.nn.modules.block.C3k2            [384, 128, 1, True]
+14                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']
+15             [-1, 4]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+16                  -1  1     34304  ultralytics.nn.modules.block.C3k2            [256, 64, 1, True]
+17                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]
+18            [-1, 13]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+19                  -1  1     95232  ultralytics.nn.modules.block.C3k2            [192, 128, 1, True]
+20                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]
+21            [-1, 10]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+22                  -1  1    463104  ultralytics.nn.modules.block.C3k2            [384, 256, 1, True, 0.5, True]
+23        [16, 19, 22]  1    245076  ultralytics.nn.modules.head.Detect           [10, 1, True, [64, 128, 256]]
+YOLO26n summary: 260 layers, 2,507,700 parameters, 2,507,700 gradients, 5.9 GFLOPs
+Transferred 606/708 items from pretrained weights
+AMP: running Automatic Mixed Precision (AMP) checks...
+AMP: checks passed ✅
+optimizer: 'optimizer=auto' found, ignoring 'lr0=0.01' and 'momentum=0.937' and determining best 'optimizer', 'lr0' and 'momentum' automatically...
+optimizer: AdamW(lr=0.000714, momentum=0.9) with parameter groups 114 weight(decay=0.0), 126 weight(decay=0.0005), 126 bias(decay=0.0)
+Using 4257 train, 632 val images for fraction=1.0 at imgsz=640
+Using 8 dataloader workers
+Starting training for 100 epochs...
+all        632        992      0.287      0.645      0.414      0.323
+all        632        992      0.816      0.841      0.908      0.731
+all        632        992      0.925      0.924      0.973      0.847
+all        632        992      0.966      0.982      0.991      0.853
+all        632        992      0.984      0.987      0.993      0.878
+all        632        992      0.957      0.977      0.989      0.824
+all        632        992      0.984      0.991      0.993      0.858
+all        632        992      0.989      0.993      0.994      0.907
+all        632        992      0.989      0.989      0.994      0.863
+all        632        992      0.992      0.996      0.995      0.883
+all        632        992      0.989      0.993      0.995      0.911
+all        632        992      0.983       0.99      0.994      0.903
+all        632        992      0.989      0.992      0.994      0.891
+all        632        992      0.983      0.989      0.993      0.898
+all        632        992      0.993      0.997      0.995      0.913
+all        632        992       0.99       0.99      0.994      0.921
+all        632        992      0.988      0.987      0.994      0.934
+all        632        992      0.977      0.961      0.989      0.933
+all        632        992      0.988      0.984      0.993       0.94
+all        632        992      0.988      0.989      0.994      0.927
+all        632        992      0.988      0.985      0.992      0.939
+all        632        992      0.989      0.986      0.994      0.934
+all        632        992      0.988      0.988      0.994      0.949
+all        632        992      0.989      0.988      0.994      0.924
+all        632        992      0.987       0.99      0.994       0.95
+all        632        992      0.993       0.99      0.994      0.947
+all        632        992      0.988      0.987      0.994      0.923
+all        632        992      0.988       0.99      0.995      0.959
+all        632        992      0.983      0.986      0.994      0.956
+all        632        992      0.987      0.985      0.994      0.951
+all        632        992      0.974      0.974      0.989      0.956
+all        632        992      0.993      0.988      0.995      0.949
+all        632        992      0.993      0.995      0.995      0.959
+all        632        992      0.996      0.989      0.995      0.941
+all        632        992      0.995      0.993      0.995      0.967
+all        632        992      0.984      0.989      0.994      0.949
+all        632        992      0.996      0.992      0.995      0.957
+all        632        992      0.997      0.993      0.995      0.962
+all        632        992      0.986      0.991      0.994      0.964
+all        632        992      0.969      0.972      0.988      0.945
+all        632        992      0.989      0.987      0.994      0.963
+all        632        992      0.998      0.983      0.995      0.971
+all        632        992      0.992      0.993      0.994      0.961
+all        632        992       0.99      0.992      0.994      0.967
+all        632        992      0.995      0.987      0.994      0.967
+all        632        992      0.996      0.995      0.994      0.965
+all        632        992      0.972       0.99      0.992      0.959
+all        632        992      0.992      0.993      0.994      0.963
+all        632        992      0.991      0.982      0.993      0.966
+all        632        992      0.984      0.988      0.993      0.965
+all        632        992      0.982      0.985      0.993      0.964
+all        632        992      0.981      0.972      0.994      0.966
+all        632        992      0.977      0.984      0.994      0.973
+all        632        992      0.986       0.97      0.992      0.966
+all        632        992      0.987      0.983      0.992      0.971
+all        632        992      0.984      0.989      0.993      0.965
+all        632        992      0.984      0.983      0.993       0.97
+all        632        992      0.978      0.973      0.993       0.97
+all        632        992      0.989       0.99      0.995      0.974
+all        632        992      0.973      0.976      0.991      0.971
+all        632        992      0.994      0.987      0.994      0.973
+all        632        992       0.97      0.986      0.993      0.973
+all        632        992      0.989      0.983      0.993       0.97
+all        632        992      0.981      0.976      0.992      0.974
+all        632        992      0.983      0.981      0.993      0.968
+all        632        992      0.981      0.978      0.993      0.976
+all        632        992      0.987      0.976      0.993      0.971
+all        632        992      0.982      0.976      0.993      0.975
+all        632        992      0.982      0.986      0.993      0.974
+all        632        992      0.991      0.978      0.994      0.975
+all        632        992      0.989      0.982      0.993      0.974
+all        632        992      0.978       0.98      0.993      0.973
+all        632        992       0.97      0.989      0.993      0.972
+all        632        992      0.991      0.987      0.994      0.975
+all        632        992      0.989      0.988      0.994      0.974
+all        632        992       0.99      0.988      0.994      0.975
+all        632        992       0.98      0.988      0.994      0.977
+all        632        992       0.99      0.986      0.994      0.974
+all        632        992      0.978      0.984      0.993      0.974
+all        632        992      0.978      0.989      0.993      0.975
+all        632        992       0.98      0.985      0.993      0.976
+all        632        992      0.986      0.983      0.994      0.974
+all        632        992      0.979      0.984      0.993      0.975
+all        632        992      0.984      0.981      0.994      0.976
+all        632        992      0.975      0.987      0.993      0.975
+all        632        992      0.984      0.979      0.993      0.974
+all        632        992      0.986      0.979      0.992      0.972
+all        632        992      0.986      0.982      0.993      0.971
+all        632        992      0.986      0.985      0.994      0.973
+all        632        992      0.989      0.983      0.993      0.972
+all        632        992      0.988      0.983      0.993      0.973
+all        632        992      0.991      0.982      0.994      0.973
+all        632        992      0.985      0.985      0.994      0.974
+all        632        992      0.984      0.984      0.994      0.973
+all        632        992      0.986      0.984      0.994      0.974
+all        632        992      0.984      0.985      0.993      0.974
+all        632        992      0.984      0.986      0.993      0.974
+all        632        992      0.984      0.986      0.993      0.974
+all        632        992      0.984      0.986      0.993      0.975
+all        632        992      0.984      0.986      0.993      0.975
+100 epochs completed in 0.569 hours.
+Validating /home/promissory/vision_assessment/runs/compare/yolo26n_640/weights/best.pt...
+Ultralytics 8.4.157 🚀 Python-3.10.12 torch-2.11.0+cu128 CUDA:0 (NVIDIA GeForce RTX 5070 Laptop GPU, 7683MiB)
+YOLO26n summary (fused): 120 layers, 2,376,786 parameters, 0 gradients, 5.3 GFLOPs
+all        632        992      0.981      0.988      0.994      0.977
+0         96         96      0.996          1      0.995      0.981
+1        111        111      0.999          1      0.995      0.981
+2        119        119      0.995          1      0.995       0.98
+3        130        130      0.998          1      0.995      0.958
+4        106        106      0.995          1      0.995      0.975
+5         63         63      0.963          1      0.995      0.978
+6         95         95      0.904          1      0.995      0.981
+7         82         82      0.995          1      0.995      0.987
+8         77         77      0.972      0.889      0.983       0.97
+9        113        113      0.991      0.993      0.995      0.979
+Speed: 0.2ms preprocess, 4.0ms inference, 0.0ms loss, 0.3ms postprocess per image
+Results saved to /home/promissory/vision_assessment/runs/compare/yolo26n_640
