@@ -2,13 +2,15 @@
 
 从指定网站 <https://green-leaf-55cb.ovo-wxy07.workers.dev/> 采集水下仿真画面，自动生成精确 YOLO 标注，训练并评估 0–9 共 10 类数字检测模型，并输出完整推理视频。
 
+**GitHub 仓库**：<https://github.com/promissory-note/hte-final-homework-for-submersibles>
+
 **选做任务（门框识别、测距与方位角）也已完成**，全部成果在 [`optional_gate/`](optional_gate/README.md)，推理视频：[`optional_gate/results/inference_video_gate.mp4`](optional_gate/results/inference_video_gate.mp4)，相机参数说明：[`optional_gate/CAMERA_PARAMS.md`](optional_gate/CAMERA_PARAMS.md)。
 
 - 最终模型：`weights/best.pt`（YOLO26s，imgsz=640，20.3 MB）
 - 对比模型：`weights/yolo26n_best.pt`（YOLO26n，5.4 MB）
-- 完整推理视频（H.264 MP4，1280×720，22fps，172s，39.4 MB）：[`results/inference_video.mp4`](results/inference_video.mp4)
+- 完整推理视频（H.264 MP4，1280×720，22fps，172s，39.4 MB）：[`results/inference_video.mp4`](results/inference_video.mp4)（[GitHub 页面](https://github.com/promissory-note/hte-final-homework-for-submersibles/blob/main/results/inference_video.mp4)）
 - 推理视频截图汇总：[`docs/inference_video_samples.jpg`](docs/inference_video_samples.jpg)
-- 选做门框推理视频（22.7 MB，96.5 s）：[`optional_gate/results/inference_video_gate.mp4`](optional_gate/results/inference_video_gate.mp4)
+- 选做门框推理视频（22.7 MB，96.5 s）：[`optional_gate/results/inference_video_gate.mp4`](optional_gate/results/inference_video_gate.mp4)（[GitHub 页面](https://github.com/promissory-note/hte-final-homework-for-submersibles/blob/main/optional_gate/results/inference_video_gate.mp4)）
 - 选做门框模型：`optional_gate/weights/best_gate.pt`
 
 ---
@@ -44,7 +46,7 @@ pip install -r requirements.txt
 - 自动过滤出画/截断帧（`partial_card`，1942 帧）、无有效数字帧（`no_card`，824 帧）和标注重叠帧（0 帧），保证标注框完整、无漏标；
 - 全部随机种子与配置固定在 `data/meta/sources.json`，重新运行脚本可复现同一数据集。
 
-> 说明：这是基于仿真器 3D 真值的自动标注，不是人工手画；已通过叠加预览人工抽查（见 2.4 节示例图）以及训练后的模型-标签一致性检查。
+> 说明：这是基于仿真器 3D 真值的自动标注，不是人工手画；已通过叠加预览人工抽查（见 2.4 节示例图）以及训练后的模型-标签一致性检查：最终模型在验证集 992/992、测试集 1092/1092 个 GT 上定位召回均为 1.0000，验证集 0 误检、测试集 0 背景误检，未发现漏标或错标。
 
 ### 2.2 按素材来源划分
 
@@ -102,7 +104,7 @@ names: {0: '0', ..., 9: '9'}
 
 仓库不提交大文件（见 `.gitignore`），已提交 `data/dataset/labels/`（标签，<1 MB 压缩后）、`data.yaml`、`data/meta/*.json` 与全部代码。
 
-- **数据集图片**（约 1.5 GB）：可运行 `python scripts/capture_dataset.py` 重新生成（约 2 分钟，完全确定性），或把打包的图片解压到 `data/dataset/images/{train,val,test}/`（文件名需与 `data/dataset/labels/` 同名对应）。如需直接下载，可将 `data/dataset/images` 压缩打包后上传网盘/Release，并把链接补充在此处：`【数据集下载链接待补充】`。
+- **数据集图片**（约 1.5 GB）：仓库不直接托管图片，**推荐运行 `python scripts/capture_dataset.py` 重新生成**（约 2 分钟，完全确定性，得到与实验一致的 5607 张图片；全部标签已随仓库提交），或把自行打包的图片解压到 `data/dataset/images/{train,val,test}/`（文件名需与 `data/dataset/labels/` 同名对应）。
 - **演示原始录像**（约 146 MB，`data/raw_videos/demo_01..04.webm`）：运行 `python scripts/record_demo.py` 重新录制（约 4 分钟），或放到 `data/raw_videos/`。
 - **预训练权重**（`weights/pretrained/yolo26n.pt`、`yolo26s.pt`）：Ultralytics 会自动下载，或手动放入该目录。
 - **最终推理视频已随仓库提交**，无需任何额外交互即可播放。
@@ -368,4 +370,4 @@ python scripts/evaluate_detection.py --model weights/best.pt --split test --conf
 python scripts/infer_video.py --model weights/best.pt --conf 0.25 --iou 0.6 --imgsz 640 --fps 22 --batch 8 --border-margin 3 --border-conf 0.65 --crf 23 --out results/inference_video.mp4 --report results/inference_video_report.json --samples-dir results/inference_samples
 ```
 
-> 提交前请把仓库 push 到你的 GitHub，并把整库链接、`best.pt`（已入库 `weights/best.pt`）、完整推理视频链接（已入库 `results/inference_video.mp4` 与 `optional_gate/results/inference_video_gate.mp4`，也可再上传 Release/Bilibili 后补链接）以及数据集打包下载链接填入对应位置。
+> 仓库地址：<https://github.com/promissory-note/hte-final-homework-for-submersibles>（`main` 分支）。`weights/best.pt`、`weights/yolo26n_best.pt`、`optional_gate/weights/best_gate.pt`、两段完整推理视频（`results/inference_video.mp4`、`optional_gate/results/inference_video_gate.mp4`）均已入库；数据集图片与原始录像不入库，按 2.5 节与 `optional_gate/README.md` 的放置/生成说明即可复现。

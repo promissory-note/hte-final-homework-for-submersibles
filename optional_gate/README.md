@@ -127,7 +127,7 @@ python optional_gate/scripts/infer_gate_video.py \
   --samples-dir optional_gate/results/inference_samples
 ```
 
-视频画面显示：门框检测框、置信度、光轴深度 `Z`（米）和水平角 `θ`（度，右正），左上角显示来源/水况/帧号；截断贴边低质量框被过滤。统计（[`results/inference_video_gate_report.json`](results/inference_video_gate_report.json)）：共 2124 帧、3888 个门框检测、1183 帧多门同框、10 条门框轨迹、过滤贴边检测 62 个，成片 96.5 s、22.7 MB。示例截图见 [`results/inference_video_gate_samples.jpg`](results/inference_video_gate_samples.jpg)，轨迹第 5 帧保存在 `results/inference_samples/`。
+视频画面显示：门框检测框、置信度、光轴深度 `Z`（米）和水平角 `θ`（度，右正），左上角显示来源/水况/帧号；截断贴边低质量框被过滤。统计（[`results/inference_video_gate_report.json`](results/inference_video_gate_report.json)）：共 2124 帧、3888 个门框检测、1183 帧多门同框、10 条门框轨迹、过滤贴边检测 62 个，成片 96.5 s、22.7 MB。示例截图见 [`results/inference_video_gate_samples.jpg`](results/inference_video_gate_samples.jpg)，轨迹跟踪过程中保存的 8 张样例图在 `results/inference_samples/`。
 
 > 视频中切换片段时会有 0 检测帧（如 demo_gate_03 相机转向空场景），属于完整保留的原始推理过程；所有门框均未被剪辑。
 
