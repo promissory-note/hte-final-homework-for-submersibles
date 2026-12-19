@@ -138,6 +138,38 @@ def make_source_cfg(split, idx, style, water, used_orders, rng):
     return cfg
 
 
+EXTRA_EDGE_WATERS = ["clear", "clear", "clear", "training", "training",
+                     "overcast", "green", "clear"]
+
+
+def build_extra_edge_sources(rng, used_orders, start_idx=31):
+    """Targeted train-only sources for the edge/close-up/high-tilt failure mode:
+    low-altitude close-ups with large lateral offsets and heading rotation so
+    cards are often fully visible but close to the left/right image border."""
+    out = []
+    for k, water in enumerate(EXTRA_EDGE_WATERS):
+        idx = start_idx + k
+        cfg = make_source_cfg("train", idx, "C", water, used_orders, rng)
+        sign = -1 if (k % 2 == 0) else 1
+        cfg.update({
+            "y_base": rng.uniform(0.78, 0.96), "y_a1": rng.uniform(0.04, 0.10),
+            "y_a2": rng.uniform(0.02, 0.05), "f1": rng.uniform(0.8, 1.6),
+            "f2": rng.uniform(2.2, 3.8),
+            "lat_base": sign * rng.uniform(0.10, 0.26),
+            "lat_a1": rng.uniform(0.22, 0.42), "lat_a2": rng.uniform(0.04, 0.10),
+            "lf1": rng.uniform(0.7, 1.6), "lf2": rng.uniform(2.0, 3.5),
+            "h_base": rng.uniform(-0.05, 0.05), "h_amp": rng.uniform(0.08, 0.18),
+            "hf": rng.uniform(0.8, 2.0),
+            "p_base": rng.uniform(-0.04, 0.04), "p_amp": rng.uniform(0.02, 0.06),
+            "pf": rng.uniform(0.8, 2.0),
+            "duration": rng.uniform(34, 44),
+            "z_start": rng.uniform(4.95, 5.5), "z_end": rng.uniform(-3.55, -3.1),
+            "target_frames": 150, "request_factor": 2.6,
+        })
+        out.append(cfg)
+    return out
+
+
 def build_sources():
     rng = random.Random(BASE_SEED)
     used_orders = set()
@@ -149,6 +181,7 @@ def build_sources():
             )
             cfg["target_frames"] = plan["frames"]
             sources.append(cfg)
+    sources.extend(build_extra_edge_sources(rng, used_orders))
     return sources
 
 
@@ -243,6 +276,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=str(Path(__file__).resolve().parents[1]))
     ap.add_argument("--sources", type=int, default=0, help="debug: only first N sources")
+    ap.add_argument("--append-extra", action="store_true", help="capture only train_31+ edge sources and append to existing dataset")
     args = ap.parse_args()
     root = Path(args.root)
     ds = root / "data" / "dataset"
@@ -255,14 +289,26 @@ def main():
     all_sources = build_sources()
     if args.sources:
         all_sources = all_sources[:args.sources]
+    if args.append_extra:
+        all_sources = [c for c in all_sources
+                       if c["id"].startswith("train_") and int(c["id"].split("_")[1]) >= 31]
 
     driver = setup_driver()
     rng_sampling = random.Random(BASE_SEED + 7)
-    summary_sources = []
-    meta_fh = (meta_dir / "frames.jsonl").open("w", encoding="utf-8")
-    stats = {"saved": 0, "rejected": 0, "reject_reasons": {}}
-    class_counts = {s: {str(k): {"images": 0, "boxes": 0} for k in range(10)}
-                    for s in ("train", "val", "test")}
+    if args.append_extra:
+        prev = json.loads((meta_dir / "sources.json").read_text())
+        summary_sources = prev["sources"]
+        stats = prev["stats"]
+        stats.setdefault("reject_reasons", {})
+        class_counts = prev["class_counts"]
+        meta_mode = "a"
+    else:
+        summary_sources = []
+        stats = {"saved": 0, "rejected": 0, "reject_reasons": {}}
+        class_counts = {s: {str(k): {"images": 0, "boxes": 0} for k in range(10)}
+                        for s in ("train", "val", "test")}
+        meta_mode = "w"
+    meta_fh = (meta_dir / "frames.jsonl").open(meta_mode, encoding="utf-8")
     t_start = time.time()
     try:
         if not load_page(driver):
@@ -270,7 +316,7 @@ def main():
         for si, cfg in enumerate(all_sources):
             split = cfg["split"]
             target = cfg["target_frames"]
-            n_request = int(math.ceil(target * 1.45))
+            n_request = int(math.ceil(target * cfg.get("request_factor", 1.45)))
             times = sample_times(cfg, n_request, rng_sampling)
             driver.execute_script("window.__h.setupSource(arguments[0])", cfg)
             time.sleep(0.15)

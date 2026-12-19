@@ -6,9 +6,9 @@
   "nms_iou": 0.6,
   "agnostic_nms": true,
   "imgsz": 640,
-  "border_margin_px": 3,
-  "border_conf": 0.65,
-  "border_filtered_detections": 119,
+  "border_margin_px": 2,
+  "border_conf": 1.01,
+  "border_filtered_detections": 588,
   "clips": [
     {
       "id": "demo_01",
@@ -29,16 +29,16 @@
       "frames": 1004,
       "per_class": {
         "0": {
-          "frames": 169,
+          "frames": 159,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 169,
-              "first_frame": 542,
-              "last_frame": 710,
-              "conf_max": 0.973,
-              "width_min": 49.1,
-              "width_max": 58.0,
+              "frames": 159,
+              "first_frame": 547,
+              "last_frame": 705,
+              "conf_max": 0.971,
+              "width_min": 49.6,
+              "width_max": 58.5,
               "size_bins": [
                 "medium",
                 "small"
@@ -46,12 +46,12 @@
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_01_00546_digit0_96.jpg"
+              "sample": "results/inference_samples/demo_01_00551_digit0_96.jpg"
             }
           ],
-          "conf_max": 0.9726,
-          "width_min": 49.1,
-          "width_max": 58.0,
+          "conf_max": 0.9711,
+          "width_min": 49.6,
+          "width_max": 58.5,
           "size_bins": [
             "medium",
             "small"
@@ -61,16 +61,16 @@
           ]
         },
         "1": {
-          "frames": 97,
+          "frames": 92,
           "tracks": 2,
           "tracks_detail": [
             {
               "frames": 49,
               "first_frame": 0,
               "last_frame": 48,
-              "conf_max": 0.976,
-              "width_min": 48.1,
-              "width_max": 56.2,
+              "conf_max": 0.974,
+              "width_min": 48.2,
+              "width_max": 56.0,
               "size_bins": [
                 "medium",
                 "small"
@@ -78,15 +78,15 @@
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_01_00004_digit1_97.jpg"
+              "sample": "results/inference_samples/demo_01_00004_digit1_96.jpg"
             },
             {
-              "frames": 48,
+              "frames": 43,
               "first_frame": 49,
-              "last_frame": 96,
-              "conf_max": 0.979,
+              "last_frame": 91,
+              "conf_max": 0.975,
               "width_min": 58.1,
-              "width_max": 81.8,
+              "width_max": 79.9,
               "size_bins": [
                 "medium"
               ],
@@ -96,9 +96,9 @@
               "sample": "results/inference_samples/demo_01_00053_digit1_97.jpg"
             }
           ],
-          "conf_max": 0.979,
-          "width_min": 48.1,
-          "width_max": 81.8,
+          "conf_max": 0.9755,
+          "width_min": 48.2,
+          "width_max": 79.9,
           "size_bins": [
             "medium",
             "small"
@@ -108,99 +108,93 @@
           ]
         },
         "2": {
-          "frames": 50,
+          "frames": 29,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 48,
-              "first_frame": 897,
-              "last_frame": 944,
-              "conf_max": 0.972,
-              "width_min": 219.4,
-              "width_max": 243.8,
+              "frames": 29,
+              "first_frame": 907,
+              "last_frame": 935,
+              "conf_max": 0.976,
+              "width_min": 226.7,
+              "width_max": 241.3,
               "size_bins": [
                 "large"
               ],
               "pos_bins": [
                 "right"
               ],
-              "sample": "results/inference_samples/demo_01_00901_digit2_96.jpg"
+              "sample": "results/inference_samples/demo_01_00911_digit2_97.jpg"
             }
           ],
-          "conf_max": 0.9724,
-          "width_min": 79.5,
-          "width_max": 243.8,
+          "conf_max": 0.9763,
+          "width_min": 226.7,
+          "width_max": 241.3,
           "size_bins": [
-            "large",
-            "medium"
+            "large"
           ],
           "pos_bins": [
             "right"
           ]
         },
         "3": {
-          "frames": 108,
+          "frames": 85,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 106,
-              "first_frame": 64,
-              "last_frame": 169,
-              "conf_max": 0.975,
-              "width_min": 58.0,
-              "width_max": 173.6,
+              "frames": 85,
+              "first_frame": 79,
+              "last_frame": 163,
+              "conf_max": 0.979,
+              "width_min": 71.6,
+              "width_max": 173.3,
               "size_bins": [
                 "large",
+                "medium"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_01_00083_digit3_97.jpg"
+            }
+          ],
+          "conf_max": 0.979,
+          "width_min": 71.6,
+          "width_max": 173.3,
+          "size_bins": [
+            "large",
+            "medium"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "4": {
+          "frames": 137,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 137,
+              "first_frame": 386,
+              "last_frame": 522,
+              "conf_max": 0.974,
+              "width_min": 59.8,
+              "width_max": 91.9,
+              "size_bins": [
                 "medium"
               ],
               "pos_bins": [
                 "center",
                 "left"
               ],
-              "sample": "results/inference_samples/demo_01_00068_digit3_94.jpg"
+              "sample": "results/inference_samples/demo_01_00390_digit4_97.jpg"
             }
           ],
-          "conf_max": 0.9749,
-          "width_min": 58.0,
-          "width_max": 173.6,
+          "conf_max": 0.9743,
+          "width_min": 59.8,
+          "width_max": 91.9,
           "size_bins": [
-            "large",
             "medium"
-          ],
-          "pos_bins": [
-            "center",
-            "left"
-          ]
-        },
-        "4": {
-          "frames": 155,
-          "tracks": 1,
-          "tracks_detail": [
-            {
-              "frames": 154,
-              "first_frame": 377,
-              "last_frame": 530,
-              "conf_max": 0.978,
-              "width_min": 50.2,
-              "width_max": 92.9,
-              "size_bins": [
-                "medium",
-                "small"
-              ],
-              "pos_bins": [
-                "center",
-                "left"
-              ],
-              "sample": "results/inference_samples/demo_01_00381_digit4_96.jpg"
-            }
-          ],
-          "conf_max": 0.9779,
-          "width_min": 50.2,
-          "width_max": 158.4,
-          "size_bins": [
-            "large",
-            "medium",
-            "small"
           ],
           "pos_bins": [
             "center",
@@ -208,16 +202,16 @@
           ]
         },
         "5": {
-          "frames": 174,
+          "frames": 162,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 174,
-              "first_frame": 468,
-              "last_frame": 641,
-              "conf_max": 0.975,
-              "width_min": 44.3,
-              "width_max": 68.1,
+              "frames": 162,
+              "first_frame": 472,
+              "last_frame": 633,
+              "conf_max": 0.969,
+              "width_min": 46.2,
+              "width_max": 68.5,
               "size_bins": [
                 "medium",
                 "small"
@@ -225,12 +219,12 @@
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_01_00472_digit5_96.jpg"
+              "sample": "results/inference_samples/demo_01_00476_digit5_96.jpg"
             }
           ],
-          "conf_max": 0.9748,
-          "width_min": 44.3,
-          "width_max": 68.1,
+          "conf_max": 0.9685,
+          "width_min": 46.2,
+          "width_max": 68.5,
           "size_bins": [
             "medium",
             "small"
@@ -240,33 +234,31 @@
           ]
         },
         "6": {
-          "frames": 80,
+          "frames": 57,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 80,
-              "first_frame": 764,
-              "last_frame": 843,
-              "conf_max": 0.975,
-              "width_min": 79.6,
-              "width_max": 243.6,
+              "frames": 57,
+              "first_frame": 780,
+              "last_frame": 836,
+              "conf_max": 0.981,
+              "width_min": 99.8,
+              "width_max": 243.8,
               "size_bins": [
-                "large",
-                "medium"
+                "large"
               ],
               "pos_bins": [
                 "center",
                 "right"
               ],
-              "sample": "results/inference_samples/demo_01_00768_digit6_95.jpg"
+              "sample": "results/inference_samples/demo_01_00784_digit6_96.jpg"
             }
           ],
-          "conf_max": 0.9754,
-          "width_min": 79.6,
-          "width_max": 243.6,
+          "conf_max": 0.9805,
+          "width_min": 99.8,
+          "width_max": 243.8,
           "size_bins": [
-            "large",
-            "medium"
+            "large"
           ],
           "pos_bins": [
             "center",
@@ -274,31 +266,16 @@
           ]
         },
         "7": {
-          "frames": 49,
-          "tracks": 2,
+          "frames": 34,
+          "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 5,
-              "first_frame": 206,
-              "last_frame": 210,
-              "conf_max": 0.974,
-              "width_min": 161.0,
-              "width_max": 163.6,
-              "size_bins": [
-                "large"
-              ],
-              "pos_bins": [
-                "center"
-              ],
-              "sample": "results/inference_samples/demo_01_00210_digit7_97.jpg"
-            },
-            {
-              "frames": 44,
+              "frames": 34,
               "first_frame": 211,
-              "last_frame": 254,
-              "conf_max": 0.975,
-              "width_min": 136.4,
-              "width_max": 162.3,
+              "last_frame": 244,
+              "conf_max": 0.981,
+              "width_min": 149.6,
+              "width_max": 165.7,
               "size_bins": [
                 "large"
               ],
@@ -308,9 +285,9 @@
               "sample": "results/inference_samples/demo_01_00215_digit7_97.jpg"
             }
           ],
-          "conf_max": 0.9746,
-          "width_min": 136.4,
-          "width_max": 163.6,
+          "conf_max": 0.9813,
+          "width_min": 149.6,
+          "width_max": 165.7,
           "size_bins": [
             "large"
           ],
@@ -319,16 +296,16 @@
           ]
         },
         "8": {
-          "frames": 101,
+          "frames": 87,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 101,
-              "first_frame": 286,
-              "last_frame": 386,
-              "conf_max": 0.978,
-              "width_min": 86.8,
-              "width_max": 126.2,
+              "frames": 87,
+              "first_frame": 290,
+              "last_frame": 376,
+              "conf_max": 0.975,
+              "width_min": 91.8,
+              "width_max": 124.4,
               "size_bins": [
                 "large",
                 "medium"
@@ -337,12 +314,12 @@
                 "center",
                 "left"
               ],
-              "sample": "results/inference_samples/demo_01_00290_digit8_97.jpg"
+              "sample": "results/inference_samples/demo_01_00294_digit8_97.jpg"
             }
           ],
-          "conf_max": 0.9778,
-          "width_min": 86.8,
-          "width_max": 126.2,
+          "conf_max": 0.975,
+          "width_min": 91.8,
+          "width_max": 124.4,
           "size_bins": [
             "large",
             "medium"
@@ -353,16 +330,16 @@
           ]
         },
         "9": {
-          "frames": 148,
+          "frames": 136,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 146,
-              "first_frame": 632,
-              "last_frame": 777,
-              "conf_max": 0.973,
-              "width_min": 42.0,
-              "width_max": 100.2,
+              "frames": 136,
+              "first_frame": 639,
+              "last_frame": 774,
+              "conf_max": 0.971,
+              "width_min": 44.2,
+              "width_max": 96.3,
               "size_bins": [
                 "large",
                 "medium",
@@ -371,12 +348,12 @@
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_01_00636_digit9_95.jpg"
+              "sample": "results/inference_samples/demo_01_00643_digit9_95.jpg"
             }
           ],
-          "conf_max": 0.9726,
-          "width_min": 42.0,
-          "width_max": 100.2,
+          "conf_max": 0.971,
+          "width_min": 44.2,
+          "width_max": 96.3,
           "size_bins": [
             "large",
             "medium",
@@ -387,10 +364,10 @@
           ]
         }
       },
-      "multi_frames": 294,
-      "max_simultaneous": 3,
+      "multi_frames": 218,
+      "max_simultaneous": 2,
       "missing_digits": [],
-      "tracks_total": 12
+      "tracks_total": 11
     },
     {
       "id": "demo_02",
@@ -411,28 +388,28 @@
       "frames": 1009,
       "per_class": {
         "0": {
-          "frames": 158,
+          "frames": 147,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 158,
-              "first_frame": 552,
-              "last_frame": 709,
-              "conf_max": 0.97,
-              "width_min": 45.7,
-              "width_max": 51.0,
+              "frames": 147,
+              "first_frame": 558,
+              "last_frame": 704,
+              "conf_max": 0.969,
+              "width_min": 48.0,
+              "width_max": 51.6,
               "size_bins": [
                 "small"
               ],
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_02_00556_digit0_95.jpg"
+              "sample": "results/inference_samples/demo_02_00562_digit0_96.jpg"
             }
           ],
-          "conf_max": 0.9699,
-          "width_min": 45.7,
-          "width_max": 51.0,
+          "conf_max": 0.9694,
+          "width_min": 48.0,
+          "width_max": 51.6,
           "size_bins": [
             "small"
           ],
@@ -441,16 +418,16 @@
           ]
         },
         "1": {
-          "frames": 164,
+          "frames": 153,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 164,
-              "first_frame": 381,
-              "last_frame": 544,
-              "conf_max": 0.978,
-              "width_min": 45.7,
-              "width_max": 87.7,
+              "frames": 153,
+              "first_frame": 387,
+              "last_frame": 539,
+              "conf_max": 0.972,
+              "width_min": 46.2,
+              "width_max": 86.9,
               "size_bins": [
                 "medium",
                 "small"
@@ -458,12 +435,12 @@
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_02_00385_digit1_96.jpg"
+              "sample": "results/inference_samples/demo_02_00391_digit1_97.jpg"
             }
           ],
-          "conf_max": 0.9778,
-          "width_min": 45.7,
-          "width_max": 87.7,
+          "conf_max": 0.9721,
+          "width_min": 46.2,
+          "width_max": 86.9,
           "size_bins": [
             "medium",
             "small"
@@ -473,28 +450,28 @@
           ]
         },
         "2": {
-          "frames": 171,
+          "frames": 157,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 167,
-              "first_frame": 461,
-              "last_frame": 627,
-              "conf_max": 0.971,
-              "width_min": 39.4,
-              "width_max": 47.4,
+              "frames": 156,
+              "first_frame": 466,
+              "last_frame": 621,
+              "conf_max": 0.969,
+              "width_min": 40.1,
+              "width_max": 46.7,
               "size_bins": [
                 "small"
               ],
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_02_00465_digit2_95.jpg"
+              "sample": "results/inference_samples/demo_02_00470_digit2_96.jpg"
             }
           ],
-          "conf_max": 0.9711,
-          "width_min": 39.4,
-          "width_max": 47.4,
+          "conf_max": 0.9685,
+          "width_min": 40.1,
+          "width_max": 46.7,
           "size_bins": [
             "small"
           ],
@@ -503,33 +480,32 @@
           ]
         },
         "3": {
-          "frames": 92,
+          "frames": 87,
           "tracks": 2,
           "tracks_detail": [
             {
               "frames": 17,
               "first_frame": 0,
               "last_frame": 16,
-              "conf_max": 0.972,
-              "width_min": 64.5,
-              "width_max": 65.1,
+              "conf_max": 0.97,
+              "width_min": 65.3,
+              "width_max": 65.9,
               "size_bins": [
                 "medium"
               ],
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_02_00004_digit3_97.jpg"
+              "sample": "results/inference_samples/demo_02_00004_digit3_96.jpg"
             },
             {
-              "frames": 73,
+              "frames": 68,
               "first_frame": 17,
-              "last_frame": 89,
-              "conf_max": 0.975,
-              "width_min": 67.0,
-              "width_max": 95.1,
+              "last_frame": 84,
+              "conf_max": 0.974,
+              "width_min": 67.4,
+              "width_max": 93.6,
               "size_bins": [
-                "large",
                 "medium"
               ],
               "pos_bins": [
@@ -538,9 +514,9 @@
               "sample": "results/inference_samples/demo_02_00021_digit3_96.jpg"
             }
           ],
-          "conf_max": 0.9745,
-          "width_min": 64.5,
-          "width_max": 123.4,
+          "conf_max": 0.9737,
+          "width_min": 65.3,
+          "width_max": 116.5,
           "size_bins": [
             "large",
             "medium"
@@ -550,30 +526,29 @@
           ]
         },
         "4": {
-          "frames": 176,
+          "frames": 160,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 174,
-              "first_frame": 635,
-              "last_frame": 808,
-              "conf_max": 0.977,
-              "width_min": 46.2,
-              "width_max": 50.9,
+              "frames": 160,
+              "first_frame": 642,
+              "last_frame": 801,
+              "conf_max": 0.972,
+              "width_min": 48.9,
+              "width_max": 51.5,
               "size_bins": [
                 "small"
               ],
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_02_00639_digit4_95.jpg"
+              "sample": "results/inference_samples/demo_02_00646_digit4_96.jpg"
             }
           ],
-          "conf_max": 0.9767,
-          "width_min": 46.2,
-          "width_max": 78.5,
+          "conf_max": 0.9725,
+          "width_min": 48.9,
+          "width_max": 51.5,
           "size_bins": [
-            "medium",
             "small"
           ],
           "pos_bins": [
@@ -581,16 +556,16 @@
           ]
         },
         "5": {
-          "frames": 45,
+          "frames": 44,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 45,
-              "first_frame": 105,
-              "last_frame": 158,
-              "conf_max": 0.966,
-              "width_min": 90.6,
-              "width_max": 134.5,
+              "frames": 44,
+              "first_frame": 109,
+              "last_frame": 156,
+              "conf_max": 0.971,
+              "width_min": 92.3,
+              "width_max": 131.4,
               "size_bins": [
                 "large",
                 "medium"
@@ -598,12 +573,12 @@
               "pos_bins": [
                 "left"
               ],
-              "sample": "results/inference_samples/demo_02_00113_digit5_79.jpg"
+              "sample": "results/inference_samples/demo_02_00115_digit5_91.jpg"
             }
           ],
-          "conf_max": 0.9658,
-          "width_min": 90.6,
-          "width_max": 134.5,
+          "conf_max": 0.9711,
+          "width_min": 92.3,
+          "width_max": 131.4,
           "size_bins": [
             "large",
             "medium"
@@ -613,16 +588,16 @@
           ]
         },
         "6": {
-          "frames": 105,
+          "frames": 81,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 99,
-              "first_frame": 311,
-              "last_frame": 409,
-              "conf_max": 0.975,
-              "width_min": 77.5,
-              "width_max": 193.9,
+              "frames": 81,
+              "first_frame": 318,
+              "last_frame": 398,
+              "conf_max": 0.98,
+              "width_min": 88.4,
+              "width_max": 185.0,
               "size_bins": [
                 "large",
                 "medium"
@@ -630,12 +605,12 @@
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_02_00315_digit6_96.jpg"
+              "sample": "results/inference_samples/demo_02_00322_digit6_97.jpg"
             }
           ],
-          "conf_max": 0.9749,
-          "width_min": 77.5,
-          "width_max": 193.9,
+          "conf_max": 0.9803,
+          "width_min": 88.4,
+          "width_max": 185.0,
           "size_bins": [
             "large",
             "medium"
@@ -645,28 +620,28 @@
           ]
         },
         "7": {
-          "frames": 200,
+          "frames": 195,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 200,
-              "first_frame": 701,
+              "frames": 195,
+              "first_frame": 706,
               "last_frame": 900,
-              "conf_max": 0.967,
-              "width_min": 38.5,
-              "width_max": 49.3,
+              "conf_max": 0.971,
+              "width_min": 38.2,
+              "width_max": 50.0,
               "size_bins": [
                 "small"
               ],
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_02_00705_digit7_93.jpg"
+              "sample": "results/inference_samples/demo_02_00710_digit7_96.jpg"
             }
           ],
-          "conf_max": 0.9675,
-          "width_min": 38.5,
-          "width_max": 49.3,
+          "conf_max": 0.9711,
+          "width_min": 38.2,
+          "width_max": 50.0,
           "size_bins": [
             "small"
           ],
@@ -675,16 +650,16 @@
           ]
         },
         "8": {
-          "frames": 230,
+          "frames": 227,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 230,
-              "first_frame": 779,
+              "frames": 226,
+              "first_frame": 783,
               "last_frame": 1008,
-              "conf_max": 0.976,
-              "width_min": 44.0,
-              "width_max": 75.6,
+              "conf_max": 0.971,
+              "width_min": 44.2,
+              "width_max": 75.5,
               "size_bins": [
                 "medium",
                 "small"
@@ -692,12 +667,12 @@
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_02_00783_digit8_95.jpg"
+              "sample": "results/inference_samples/demo_02_00787_digit8_96.jpg"
             }
           ],
-          "conf_max": 0.9764,
-          "width_min": 44.0,
-          "width_max": 75.6,
+          "conf_max": 0.9709,
+          "width_min": 44.2,
+          "width_max": 93.2,
           "size_bins": [
             "medium",
             "small"
@@ -707,41 +682,22 @@
           ]
         },
         "9": {
-          "frames": 34,
-          "tracks": 1,
-          "tracks_detail": [
-            {
-              "frames": 31,
-              "first_frame": 218,
-              "last_frame": 248,
-              "conf_max": 0.981,
-              "width_min": 105.4,
-              "width_max": 288.9,
-              "size_bins": [
-                "large"
-              ],
-              "pos_bins": [
-                "left"
-              ],
-              "sample": "results/inference_samples/demo_02_00222_digit9_94.jpg"
-            }
-          ],
-          "conf_max": 0.9808,
-          "width_min": 77.3,
-          "width_max": 288.9,
-          "size_bins": [
-            "large",
-            "medium"
-          ],
-          "pos_bins": [
-            "left"
-          ]
+          "frames": 0,
+          "tracks": 0,
+          "tracks_detail": [],
+          "conf_max": 0.0,
+          "width_min": null,
+          "width_max": null,
+          "size_bins": [],
+          "pos_bins": []
         }
       },
-      "multi_frames": 461,
+      "multi_frames": 409,
       "max_simultaneous": 3,
-      "missing_digits": [],
-      "tracks_total": 11
+      "missing_digits": [
+        "9"
+      ],
+      "tracks_total": 10
     },
     {
       "id": "demo_03",
@@ -762,28 +718,28 @@
       "frames": 930,
       "per_class": {
         "0": {
-          "frames": 193,
+          "frames": 180,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 192,
-              "first_frame": 215,
-              "last_frame": 406,
-              "conf_max": 0.97,
-              "width_min": 35.7,
-              "width_max": 42.7,
+              "frames": 180,
+              "first_frame": 220,
+              "last_frame": 399,
+              "conf_max": 0.966,
+              "width_min": 35.9,
+              "width_max": 42.6,
               "size_bins": [
                 "small"
               ],
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_03_00219_digit0_95.jpg"
+              "sample": "results/inference_samples/demo_03_00224_digit0_94.jpg"
             }
           ],
-          "conf_max": 0.97,
-          "width_min": 35.7,
-          "width_max": 50.3,
+          "conf_max": 0.9661,
+          "width_min": 35.9,
+          "width_max": 42.6,
           "size_bins": [
             "small"
           ],
@@ -792,28 +748,28 @@
           ]
         },
         "1": {
-          "frames": 216,
+          "frames": 204,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 216,
-              "first_frame": 287,
-              "last_frame": 502,
-              "conf_max": 0.968,
-              "width_min": 29.8,
-              "width_max": 39.4,
+              "frames": 204,
+              "first_frame": 293,
+              "last_frame": 496,
+              "conf_max": 0.97,
+              "width_min": 32.9,
+              "width_max": 39.6,
               "size_bins": [
                 "small"
               ],
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_03_00291_digit1_92.jpg"
+              "sample": "results/inference_samples/demo_03_00297_digit1_95.jpg"
             }
           ],
-          "conf_max": 0.9682,
-          "width_min": 29.8,
-          "width_max": 39.4,
+          "conf_max": 0.9701,
+          "width_min": 32.9,
+          "width_max": 39.6,
           "size_bins": [
             "small"
           ],
@@ -822,28 +778,28 @@
           ]
         },
         "2": {
-          "frames": 204,
+          "frames": 188,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 199,
-              "first_frame": 128,
-              "last_frame": 326,
-              "conf_max": 0.97,
-              "width_min": 40.9,
-              "width_max": 48.6,
+              "frames": 188,
+              "first_frame": 134,
+              "last_frame": 321,
+              "conf_max": 0.968,
+              "width_min": 41.3,
+              "width_max": 49.8,
               "size_bins": [
                 "small"
               ],
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_03_00132_digit2_95.jpg"
+              "sample": "results/inference_samples/demo_03_00138_digit2_96.jpg"
             }
           ],
-          "conf_max": 0.97,
-          "width_min": 36.7,
-          "width_max": 51.6,
+          "conf_max": 0.9676,
+          "width_min": 41.3,
+          "width_max": 49.8,
           "size_bins": [
             "small"
           ],
@@ -852,28 +808,28 @@
           ]
         },
         "3": {
-          "frames": 175,
+          "frames": 163,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 173,
-              "first_frame": 56,
-              "last_frame": 228,
+              "frames": 163,
+              "first_frame": 60,
+              "last_frame": 222,
               "conf_max": 0.973,
-              "width_min": 40.3,
-              "width_max": 46.2,
+              "width_min": 40.9,
+              "width_max": 46.5,
               "size_bins": [
                 "small"
               ],
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_03_00060_digit3_95.jpg"
+              "sample": "results/inference_samples/demo_03_00064_digit3_95.jpg"
             }
           ],
-          "conf_max": 0.9728,
-          "width_min": 39.9,
-          "width_max": 47.0,
+          "conf_max": 0.9726,
+          "width_min": 40.9,
+          "width_max": 46.5,
           "size_bins": [
             "small"
           ],
@@ -882,16 +838,16 @@
           ]
         },
         "4": {
-          "frames": 151,
+          "frames": 135,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 148,
-              "first_frame": 671,
-              "last_frame": 818,
-              "conf_max": 0.975,
+              "frames": 135,
+              "first_frame": 677,
+              "last_frame": 811,
+              "conf_max": 0.969,
               "width_min": 46.9,
-              "width_max": 56.3,
+              "width_max": 56.5,
               "size_bins": [
                 "medium",
                 "small"
@@ -899,12 +855,12 @@
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_03_00675_digit4_95.jpg"
+              "sample": "results/inference_samples/demo_03_00681_digit4_95.jpg"
             }
           ],
-          "conf_max": 0.975,
-          "width_min": 36.7,
-          "width_max": 56.3,
+          "conf_max": 0.9694,
+          "width_min": 46.9,
+          "width_max": 56.5,
           "size_bins": [
             "medium",
             "small"
@@ -914,28 +870,28 @@
           ]
         },
         "5": {
-          "frames": 164,
+          "frames": 152,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 164,
-              "first_frame": 743,
-              "last_frame": 906,
-              "conf_max": 0.974,
-              "width_min": 46.5,
-              "width_max": 53.6,
+              "frames": 152,
+              "first_frame": 746,
+              "last_frame": 897,
+              "conf_max": 0.97,
+              "width_min": 47.6,
+              "width_max": 54.3,
               "size_bins": [
                 "small"
               ],
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_03_00747_digit5_96.jpg"
+              "sample": "results/inference_samples/demo_03_00750_digit5_96.jpg"
             }
           ],
-          "conf_max": 0.9745,
-          "width_min": 46.5,
-          "width_max": 53.6,
+          "conf_max": 0.9696,
+          "width_min": 47.6,
+          "width_max": 54.3,
           "size_bins": [
             "small"
           ],
@@ -944,16 +900,16 @@
           ]
         },
         "6": {
-          "frames": 143,
+          "frames": 138,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 143,
+              "frames": 138,
               "first_frame": 0,
-              "last_frame": 142,
-              "conf_max": 0.974,
-              "width_min": 45.7,
-              "width_max": 53.3,
+              "last_frame": 137,
+              "conf_max": 0.973,
+              "width_min": 45.9,
+              "width_max": 53.6,
               "size_bins": [
                 "small"
               ],
@@ -963,9 +919,9 @@
               "sample": "results/inference_samples/demo_03_00004_digit6_96.jpg"
             }
           ],
-          "conf_max": 0.974,
-          "width_min": 45.7,
-          "width_max": 53.3,
+          "conf_max": 0.973,
+          "width_min": 45.9,
+          "width_max": 53.6,
           "size_bins": [
             "small"
           ],
@@ -974,28 +930,28 @@
           ]
         },
         "7": {
-          "frames": 190,
+          "frames": 176,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 189,
-              "first_frame": 394,
-              "last_frame": 582,
-              "conf_max": 0.967,
-              "width_min": 41.9,
-              "width_max": 49.2,
+              "frames": 176,
+              "first_frame": 402,
+              "last_frame": 577,
+              "conf_max": 0.969,
+              "width_min": 44.4,
+              "width_max": 48.8,
               "size_bins": [
                 "small"
               ],
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_03_00398_digit7_94.jpg"
+              "sample": "results/inference_samples/demo_03_00406_digit7_96.jpg"
             }
           ],
-          "conf_max": 0.9674,
-          "width_min": 41.9,
-          "width_max": 50.5,
+          "conf_max": 0.9687,
+          "width_min": 44.4,
+          "width_max": 48.8,
           "size_bins": [
             "small"
           ],
@@ -1004,16 +960,16 @@
           ]
         },
         "8": {
-          "frames": 162,
+          "frames": 150,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 162,
-              "first_frame": 582,
-              "last_frame": 743,
-              "conf_max": 0.969,
-              "width_min": 41.7,
-              "width_max": 56.0,
+              "frames": 150,
+              "first_frame": 588,
+              "last_frame": 737,
+              "conf_max": 0.971,
+              "width_min": 44.0,
+              "width_max": 56.6,
               "size_bins": [
                 "medium",
                 "small"
@@ -1021,12 +977,12 @@
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_03_00586_digit8_96.jpg"
+              "sample": "results/inference_samples/demo_03_00592_digit8_96.jpg"
             }
           ],
-          "conf_max": 0.9689,
-          "width_min": 41.7,
-          "width_max": 56.0,
+          "conf_max": 0.9706,
+          "width_min": 44.0,
+          "width_max": 56.6,
           "size_bins": [
             "medium",
             "small"
@@ -1036,28 +992,28 @@
           ]
         },
         "9": {
-          "frames": 164,
+          "frames": 153,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 164,
-              "first_frame": 486,
-              "last_frame": 649,
-              "conf_max": 0.971,
+              "frames": 153,
+              "first_frame": 490,
+              "last_frame": 642,
+              "conf_max": 0.968,
               "width_min": 41.4,
-              "width_max": 53.4,
+              "width_max": 53.3,
               "size_bins": [
                 "small"
               ],
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_03_00490_digit9_95.jpg"
+              "sample": "results/inference_samples/demo_03_00494_digit9_95.jpg"
             }
           ],
-          "conf_max": 0.971,
+          "conf_max": 0.9681,
           "width_min": 41.4,
-          "width_max": 53.4,
+          "width_max": 53.3,
           "size_bins": [
             "small"
           ],
@@ -1066,7 +1022,7 @@
           ]
         }
       },
-      "multi_frames": 743,
+      "multi_frames": 698,
       "max_simultaneous": 3,
       "missing_digits": [],
       "tracks_total": 10
@@ -1090,28 +1046,28 @@
       "frames": 844,
       "per_class": {
         "0": {
-          "frames": 64,
+          "frames": 52,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 64,
-              "first_frame": 667,
-              "last_frame": 730,
-              "conf_max": 0.975,
-              "width_min": 131.9,
-              "width_max": 155.6,
+              "frames": 52,
+              "first_frame": 672,
+              "last_frame": 723,
+              "conf_max": 0.978,
+              "width_min": 140.9,
+              "width_max": 154.2,
               "size_bins": [
                 "large"
               ],
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_04_00671_digit0_96.jpg"
+              "sample": "results/inference_samples/demo_04_00676_digit0_97.jpg"
             }
           ],
-          "conf_max": 0.9753,
-          "width_min": 131.9,
-          "width_max": 155.6,
+          "conf_max": 0.9782,
+          "width_min": 140.9,
+          "width_max": 154.2,
           "size_bins": [
             "large"
           ],
@@ -1120,28 +1076,28 @@
           ]
         },
         "1": {
-          "frames": 50,
+          "frames": 35,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 49,
-              "first_frame": 48,
-              "last_frame": 96,
-              "conf_max": 0.97,
-              "width_min": 115.7,
-              "width_max": 163.5,
+              "frames": 35,
+              "first_frame": 55,
+              "last_frame": 89,
+              "conf_max": 0.977,
+              "width_min": 136.3,
+              "width_max": 160.3,
               "size_bins": [
                 "large"
               ],
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_04_00052_digit1_96.jpg"
+              "sample": "results/inference_samples/demo_04_00059_digit1_97.jpg"
             }
           ],
-          "conf_max": 0.9705,
-          "width_min": 115.7,
-          "width_max": 163.5,
+          "conf_max": 0.9766,
+          "width_min": 136.3,
+          "width_max": 160.3,
           "size_bins": [
             "large"
           ],
@@ -1150,16 +1106,16 @@
           ]
         },
         "2": {
-          "frames": 66,
+          "frames": 54,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 66,
-              "first_frame": 744,
-              "last_frame": 809,
-              "conf_max": 0.975,
-              "width_min": 116.5,
-              "width_max": 142.7,
+              "frames": 54,
+              "first_frame": 750,
+              "last_frame": 803,
+              "conf_max": 0.976,
+              "width_min": 122.6,
+              "width_max": 140.9,
               "size_bins": [
                 "large"
               ],
@@ -1167,12 +1123,12 @@
                 "center",
                 "right"
               ],
-              "sample": "results/inference_samples/demo_04_00748_digit2_96.jpg"
+              "sample": "results/inference_samples/demo_04_00754_digit2_97.jpg"
             }
           ],
-          "conf_max": 0.9755,
-          "width_min": 116.5,
-          "width_max": 142.7,
+          "conf_max": 0.9763,
+          "width_min": 122.6,
+          "width_max": 140.9,
           "size_bins": [
             "large"
           ],
@@ -1182,60 +1138,58 @@
           ]
         },
         "3": {
-          "frames": 63,
+          "frames": 50,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 63,
-              "first_frame": 205,
-              "last_frame": 267,
-              "conf_max": 0.972,
-              "width_min": 93.7,
-              "width_max": 130.2,
-              "size_bins": [
-                "large",
-                "medium"
-              ],
-              "pos_bins": [
-                "center"
-              ],
-              "sample": "results/inference_samples/demo_04_00209_digit3_95.jpg"
-            }
-          ],
-          "conf_max": 0.9718,
-          "width_min": 93.7,
-          "width_max": 130.2,
-          "size_bins": [
-            "large",
-            "medium"
-          ],
-          "pos_bins": [
-            "center"
-          ]
-        },
-        "4": {
-          "frames": 52,
-          "tracks": 1,
-          "tracks_detail": [
-            {
-              "frames": 52,
-              "first_frame": 135,
-              "last_frame": 186,
-              "conf_max": 0.981,
-              "width_min": 144.6,
-              "width_max": 156.1,
+              "frames": 50,
+              "first_frame": 211,
+              "last_frame": 260,
+              "conf_max": 0.975,
+              "width_min": 96.6,
+              "width_max": 129.9,
               "size_bins": [
                 "large"
               ],
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_04_00139_digit4_97.jpg"
+              "sample": "results/inference_samples/demo_04_00215_digit3_96.jpg"
             }
           ],
-          "conf_max": 0.9806,
-          "width_min": 144.6,
-          "width_max": 156.1,
+          "conf_max": 0.9751,
+          "width_min": 96.6,
+          "width_max": 129.9,
+          "size_bins": [
+            "large"
+          ],
+          "pos_bins": [
+            "center"
+          ]
+        },
+        "4": {
+          "frames": 39,
+          "tracks": 1,
+          "tracks_detail": [
+            {
+              "frames": 39,
+              "first_frame": 140,
+              "last_frame": 178,
+              "conf_max": 0.979,
+              "width_min": 153.1,
+              "width_max": 159.4,
+              "size_bins": [
+                "large"
+              ],
+              "pos_bins": [
+                "center"
+              ],
+              "sample": "results/inference_samples/demo_04_00144_digit4_96.jpg"
+            }
+          ],
+          "conf_max": 0.9787,
+          "width_min": 153.1,
+          "width_max": 159.4,
           "size_bins": [
             "large"
           ],
@@ -1244,16 +1198,16 @@
           ]
         },
         "5": {
-          "frames": 51,
+          "frames": 40,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 51,
-              "first_frame": 510,
-              "last_frame": 560,
-              "conf_max": 0.973,
-              "width_min": 152.3,
-              "width_max": 186.2,
+              "frames": 40,
+              "first_frame": 515,
+              "last_frame": 554,
+              "conf_max": 0.981,
+              "width_min": 160.7,
+              "width_max": 187.6,
               "size_bins": [
                 "large"
               ],
@@ -1261,12 +1215,12 @@
                 "center",
                 "right"
               ],
-              "sample": "results/inference_samples/demo_04_00514_digit5_96.jpg"
+              "sample": "results/inference_samples/demo_04_00519_digit5_97.jpg"
             }
           ],
-          "conf_max": 0.9728,
-          "width_min": 152.3,
-          "width_max": 186.2,
+          "conf_max": 0.9809,
+          "width_min": 160.7,
+          "width_max": 187.6,
           "size_bins": [
             "large"
           ],
@@ -1276,16 +1230,16 @@
           ]
         },
         "6": {
-          "frames": 67,
+          "frames": 56,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 67,
-              "first_frame": 280,
-              "last_frame": 346,
-              "conf_max": 0.978,
-              "width_min": 88.5,
-              "width_max": 96.7,
+              "frames": 56,
+              "first_frame": 285,
+              "last_frame": 340,
+              "conf_max": 0.976,
+              "width_min": 90.1,
+              "width_max": 96.9,
               "size_bins": [
                 "large",
                 "medium"
@@ -1293,12 +1247,12 @@
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_04_00284_digit6_96.jpg"
+              "sample": "results/inference_samples/demo_04_00289_digit6_96.jpg"
             }
           ],
-          "conf_max": 0.9775,
-          "width_min": 88.5,
-          "width_max": 96.7,
+          "conf_max": 0.9761,
+          "width_min": 90.1,
+          "width_max": 96.9,
           "size_bins": [
             "large",
             "medium"
@@ -1308,28 +1262,28 @@
           ]
         },
         "7": {
-          "frames": 50,
+          "frames": 37,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 49,
-              "first_frame": 600,
-              "last_frame": 648,
-              "conf_max": 0.976,
-              "width_min": 119.8,
-              "width_max": 128.0,
+              "frames": 37,
+              "first_frame": 604,
+              "last_frame": 640,
+              "conf_max": 0.977,
+              "width_min": 126.5,
+              "width_max": 132.4,
               "size_bins": [
                 "large"
               ],
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_04_00604_digit7_95.jpg"
+              "sample": "results/inference_samples/demo_04_00608_digit7_96.jpg"
             }
           ],
-          "conf_max": 0.9763,
-          "width_min": 119.8,
-          "width_max": 178.9,
+          "conf_max": 0.9767,
+          "width_min": 126.5,
+          "width_max": 132.4,
           "size_bins": [
             "large"
           ],
@@ -1338,16 +1292,16 @@
           ]
         },
         "8": {
-          "frames": 53,
+          "frames": 42,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 53,
-              "first_frame": 434,
-              "last_frame": 486,
-              "conf_max": 0.973,
-              "width_min": 120.1,
-              "width_max": 163.2,
+              "frames": 42,
+              "first_frame": 440,
+              "last_frame": 481,
+              "conf_max": 0.978,
+              "width_min": 127.8,
+              "width_max": 166.4,
               "size_bins": [
                 "large"
               ],
@@ -1355,12 +1309,12 @@
                 "center",
                 "right"
               ],
-              "sample": "results/inference_samples/demo_04_00438_digit8_96.jpg"
+              "sample": "results/inference_samples/demo_04_00444_digit8_96.jpg"
             }
           ],
-          "conf_max": 0.9735,
-          "width_min": 120.1,
-          "width_max": 163.2,
+          "conf_max": 0.9779,
+          "width_min": 127.8,
+          "width_max": 166.4,
           "size_bins": [
             "large"
           ],
@@ -1370,31 +1324,30 @@
           ]
         },
         "9": {
-          "frames": 67,
+          "frames": 53,
           "tracks": 1,
           "tracks_detail": [
             {
-              "frames": 65,
-              "first_frame": 353,
-              "last_frame": 417,
-              "conf_max": 0.973,
-              "width_min": 98.2,
-              "width_max": 110.4,
+              "frames": 53,
+              "first_frame": 359,
+              "last_frame": 411,
+              "conf_max": 0.97,
+              "width_min": 101.0,
+              "width_max": 113.0,
               "size_bins": [
                 "large"
               ],
               "pos_bins": [
                 "center"
               ],
-              "sample": "results/inference_samples/demo_04_00357_digit9_96.jpg"
+              "sample": "results/inference_samples/demo_04_00363_digit9_96.jpg"
             }
           ],
-          "conf_max": 0.9732,
-          "width_min": 93.9,
-          "width_max": 110.4,
+          "conf_max": 0.9704,
+          "width_min": 101.0,
+          "width_max": 113.0,
           "size_bins": [
-            "large",
-            "medium"
+            "large"
           ],
           "pos_bins": [
             "center"
@@ -1409,17 +1362,17 @@
   ],
   "overall": {
     "frames": 3787,
-    "total_detections": 4851,
-    "multi_digit_frames": 1498,
+    "total_detections": 4326,
+    "multi_digit_frames": 1325,
     "per_digit": {
       "0": {
         "clips_present": 4,
         "distinct_tracks": 4,
-        "frames_detected": 584,
-        "conf_max": 0.9753,
+        "frames_detected": 538,
+        "conf_max": 0.9782,
         "width_range_px": [
-          35.7,
-          155.6
+          35.9,
+          154.2
         ],
         "size_bins": [
           "large",
@@ -1434,11 +1387,11 @@
       "1": {
         "clips_present": 4,
         "distinct_tracks": 5,
-        "frames_detected": 527,
-        "conf_max": 0.979,
+        "frames_detected": 484,
+        "conf_max": 0.9766,
         "width_range_px": [
-          29.8,
-          163.5
+          32.9,
+          160.3
         ],
         "size_bins": [
           "large",
@@ -1453,15 +1406,14 @@
       "2": {
         "clips_present": 4,
         "distinct_tracks": 4,
-        "frames_detected": 491,
-        "conf_max": 0.9755,
+        "frames_detected": 428,
+        "conf_max": 0.9763,
         "width_range_px": [
-          36.7,
-          243.8
+          40.1,
+          241.3
         ],
         "size_bins": [
           "large",
-          "medium",
           "small"
         ],
         "pos_bins": [
@@ -1473,11 +1425,11 @@
       "3": {
         "clips_present": 4,
         "distinct_tracks": 5,
-        "frames_detected": 438,
-        "conf_max": 0.9749,
+        "frames_detected": 385,
+        "conf_max": 0.979,
         "width_range_px": [
-          39.9,
-          173.6
+          40.9,
+          173.3
         ],
         "size_bins": [
           "large",
@@ -1485,19 +1437,18 @@
           "small"
         ],
         "pos_bins": [
-          "center",
-          "left"
+          "center"
         ],
         "ge3_distinct_appearances": true
       },
       "4": {
         "clips_present": 4,
         "distinct_tracks": 4,
-        "frames_detected": 534,
-        "conf_max": 0.9806,
+        "frames_detected": 471,
+        "conf_max": 0.9787,
         "width_range_px": [
-          36.7,
-          158.4
+          46.9,
+          159.4
         ],
         "size_bins": [
           "large",
@@ -1513,11 +1464,11 @@
       "5": {
         "clips_present": 4,
         "distinct_tracks": 4,
-        "frames_detected": 434,
-        "conf_max": 0.9748,
+        "frames_detected": 398,
+        "conf_max": 0.9809,
         "width_range_px": [
-          44.3,
-          186.2
+          46.2,
+          187.6
         ],
         "size_bins": [
           "large",
@@ -1534,11 +1485,11 @@
       "6": {
         "clips_present": 4,
         "distinct_tracks": 4,
-        "frames_detected": 395,
-        "conf_max": 0.9775,
+        "frames_detected": 332,
+        "conf_max": 0.9805,
         "width_range_px": [
-          45.7,
-          243.6
+          45.9,
+          243.8
         ],
         "size_bins": [
           "large",
@@ -1553,12 +1504,12 @@
       },
       "7": {
         "clips_present": 4,
-        "distinct_tracks": 5,
-        "frames_detected": 489,
-        "conf_max": 0.9763,
+        "distinct_tracks": 4,
+        "frames_detected": 442,
+        "conf_max": 0.9813,
         "width_range_px": [
-          38.5,
-          178.9
+          38.2,
+          165.7
         ],
         "size_bins": [
           "large",
@@ -1572,11 +1523,11 @@
       "8": {
         "clips_present": 4,
         "distinct_tracks": 4,
-        "frames_detected": 546,
-        "conf_max": 0.9778,
+        "frames_detected": 506,
+        "conf_max": 0.9779,
         "width_range_px": [
-          41.7,
-          163.2
+          44.0,
+          166.4
         ],
         "size_bins": [
           "large",
@@ -1591,13 +1542,13 @@
         "ge3_distinct_appearances": true
       },
       "9": {
-        "clips_present": 4,
-        "distinct_tracks": 4,
-        "frames_detected": 413,
-        "conf_max": 0.9808,
+        "clips_present": 3,
+        "distinct_tracks": 3,
+        "frames_detected": 342,
+        "conf_max": 0.971,
         "width_range_px": [
           41.4,
-          288.9
+          113.0
         ],
         "size_bins": [
           "large",
@@ -1605,13 +1556,14 @@
           "small"
         ],
         "pos_bins": [
-          "center",
-          "left"
+          "center"
         ],
         "ge3_distinct_appearances": true
       }
     },
     "all_digits_ge3_distinct_appearances": true,
-    "missing_digits_any_clip": []
+    "missing_digits_any_clip": [
+      "9"
+    ]
   }
 }

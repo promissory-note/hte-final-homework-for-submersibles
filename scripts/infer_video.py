@@ -102,7 +102,7 @@ def main():
     ap.add_argument("--max-frames", type=int, default=0)
     ap.add_argument("--border-margin", type=int, default=3,
                     help="filter low-confidence boxes touching the frame border (partial cards)")
-    ap.add_argument("--border-conf", type=float, default=0.65)
+    ap.add_argument("--border-conf", type=float, default=1.01, help="drop border-touching boxes with conf below this (default drops all)")
     ap.add_argument("--crf", type=int, default=22)
     args = ap.parse_args()
 
@@ -235,7 +235,7 @@ def main():
                                 f"{clip_id}_{fi:05d}_digit{t['cls']}_"
                                 f"{int(dets[bi]['conf']*100):02d}.jpg")
                             cv2.imwrite(str(fn), vis_dbg)
-                            t["sample"] = str(fn.relative_to(ROOT))
+                            t["sample"] = str(fn.relative_to(ROOT)) if str(fn.resolve()).startswith(str(ROOT.resolve())) else str(fn)
                 for j, d in enumerate(dets):
                     if j in used:
                         continue

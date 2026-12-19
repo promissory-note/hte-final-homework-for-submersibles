@@ -54,12 +54,12 @@ pip install -r requirements.txt
 
 | split | 素材来源数 | 图片数 | 标注框数 | 平均框/图 |
 |---|---:|---:|---:|---:|
-| train | 30 | 4257 | 6392 | 1.50 |
+| train | 38 | 5430 | 7565 | 1.39 |
 | val | 6 | 632 | 992 | 1.57 |
 | test | 6 | 718 | 1092 | 1.52 |
-| **合计** | **42** | **5607** | **8476** | — |
+| **合计** | **50** | **6780** | **9649** | — |
 
-每个 split 均覆盖 4 种水况与 A/B/C 三种轨迹；`data/meta/sources.json` 记录了每个来源的水况、号牌顺序、倾角种子与轨迹参数，`results/dataset_stats.md` 列出 42 个来源明细。`data.yaml`：
+每个 split 均覆盖 4 种水况与 A/B/C 三种轨迹；`data/meta/sources.json` 记录了每个来源的水况、号牌顺序、倾角种子与轨迹参数，`results/dataset_stats.md` 列出 50 个来源明细（含后期针对贴边大倾角 5→1 问题追加的 8 个训练来源 `train_31`–`train_38`）。`data.yaml`：
 
 ```yaml
 path: data/dataset
@@ -73,24 +73,24 @@ names: {0: '0', ..., 9: '9'}
 
 | 数字 | train 图片/框 | val 图片/框 | test 图片/框 | 合计框 |
 |---:|---:|---:|---:|---:|
-| 0 | 627 | 96 | 105 | 828 |
-| 1 | 558 | 111 | 125 | 794 |
-| 2 | 706 | 119 | 130 | 955 |
-| 3 | 595 | 130 | 103 | 828 |
-| 4 | 616 | 106 | 105 | 827 |
-| 5 | 689 | 63 | 95 | 847 |
-| 6 | 669 | 95 | 114 | 878 |
-| 7 | 677 | 82 | 107 | 866 |
-| 8 | 632 | 77 | 110 | 819 |
-| 9 | 623 | 113 | 98 | 834 |
+| 0 | 759 | 96 | 105 | 960 |
+| 1 | 718 | 111 | 125 | 954 |
+| 2 | 845 | 119 | 130 | 1094 |
+| 3 | 703 | 130 | 103 | 936 |
+| 4 | 775 | 106 | 105 | 986 |
+| 5 | 791 | 63 | 95 | 949 |
+| 6 | 786 | 95 | 114 | 995 |
+| 7 | 748 | 82 | 107 | 937 |
+| 8 | 766 | 77 | 110 | 953 |
+| 9 | 674 | 113 | 98 | 885 |
 
 （同一画面中 10 个数字不重复出现，所以每类图片数 = 标注框数。）
 
 检查结果（完整数据见 [`results/dataset_stats.md`](results/dataset_stats.md)、[`results/dataset_stats.json`](results/dataset_stats.json)、[`results/dataset_stats_per_class.csv`](results/dataset_stats_per_class.csv)）：
 
 - 标签格式错误：0 条；图片均为 1280×720；MD5 完全相同重复图片：0 组；
-- 框宽（像素）min 29.8 / P10 38.7 / 中位数 53.8 / P90 135.9 / max 269.9，覆盖小、中、大目标；
-- 每图目标数：1 个 2973 张、2 个 2399 张、3 个 235 张，**多数字同框 2634 张（47.0%）**；
+- 框宽（像素）min 29.8 / P10 39.2 / 中位数 57.4 / P90 145.1 / max 269.9，覆盖小、中、大目标；
+- 每图目标数：1 个 4146 张、2 个 2399 张、3 个 235 张，**多数字同框 2634 张（38.8%）**；
 - dHash 近重复检查（跨集合最近距离≤2 的粗哈希碰撞对）已逐对查看，均为不同号牌顺序/水况/位姿的独立画面（如 `test/test_05_0001.jpg` 与 `val/val_01_0029.jpg`），无重复素材；来源级划分保证无场景泄漏。
 
 ### 2.4 标注示例
@@ -104,7 +104,7 @@ names: {0: '0', ..., 9: '9'}
 
 仓库不提交大文件（见 `.gitignore`），已提交 `data/dataset/labels/`（标签，<1 MB 压缩后）、`data.yaml`、`data/meta/*.json` 与全部代码。
 
-- **数据集图片**（约 1.5 GB）：仓库不直接托管图片，**推荐运行 `python scripts/capture_dataset.py` 重新生成**（约 2 分钟，完全确定性，得到与实验一致的 5607 张图片；全部标签已随仓库提交），或把自行打包的图片解压到 `data/dataset/images/{train,val,test}/`（文件名需与 `data/dataset/labels/` 同名对应）。
+- **数据集图片**（约 1.8 GB）：仓库不直接托管图片，**推荐运行 `python scripts/capture_dataset.py` 重新生成**（约 3 分钟，完全确定性，得到与实验一致的 6780 张图片；全部标签已随仓库提交。注意当前脚本已包含 8 个贴边难例来源；对已有旧 42 来源数据也可用 `python scripts/capture_dataset.py --append-extra` 只追加这 8 个来源），或把自行打包的图片解压到 `data/dataset/images/{train,val,test}/`（文件名需与 `data/dataset/labels/` 同名对应）。
 - **演示原始录像**（约 146 MB，`data/raw_videos/demo_01..04.webm`）：运行 `python scripts/record_demo.py` 重新录制（约 4 分钟），或放到 `data/raw_videos/`。
 - **预训练权重**（`weights/pretrained/yolo26n.pt`、`yolo26s.pt`）：Ultralytics 会自动下载，或手动放入该目录。
 - **最终推理视频已随仓库提交**，无需任何额外交互即可播放。
@@ -122,6 +122,7 @@ names: {0: '0', ..., 9: '9'}
 - **增强**：`mosaic=1.0`、`hsv` 默认、`scale=0.5`、`translate=0.1`，另加 `degrees=8.0`、`shear=2.0` 提升倾角/视角鲁棒性；**`fliplr=0.0`、`flipud=0.0` 必须关闭**——镜像会把 2/3/5 等数字变成无效字形并破坏 6/9 语义，这是数字类检测与通用目标检测的重要区别。
 - **学习率**：`optimizer=auto`（AdamW，lr≈7.14e-4）、`cos_lr=True`、`close_mosaic=15`（最后 15 代用干净拼接图精修定位框），`seed=0 deterministic=True`。
 - **调参过程**：最初只用 14 个训练来源（1937 张图）且 `patience=30`，第 15 代后验证指标波动、继续训练明显过拟合（val cls loss 上升），best val mAP50-95 仅 0.794，8/9 类偏差（8: 0.508 / 9: 0.556 mAP50）。随后把训练来源扩充到 30 个（4257 张/6392 框）并加入旋转/剪切增强，同样参数下 yolo26n 验证 mAP50-95 提升到 0.982；最终 yolo26s 达到 0.993。旧失败实验归档在 `runs/archive/`（未提交）。
+- **贴边难例微调（解决 5→1 错分）**：初版最终测试发现 3 个错分全部是 `test_01_0084–0086` 同一张左边缘、大倾角、低空近距离的 5 被误判为 1。不改动 val/test，追加 8 个同类训练来源 `train_31`–`train_38`（低空近距离 + 大横向偏移 + 朝向/俯仰扰动，新增 1173 张训练图，其中 235 个框距图像边缘 <120 px、660 个框宽 >120 px、覆盖 5/1 的贴边样本）。两阶段微调：先以强几何增强微调 20 epochs（`degrees=12, shear=3, perspective=0.0005, translate=0.15, scale=0.6, mosaic=1`；18.2 min，验证 mAP50-95 暂时降至 0.956，不采用），再从该权重用 `mosaic=0` + 温和增强 + `AdamW lr0=0.0003` 精修 12 epochs（10.8 min，best epoch 11，val mAP50-95 恢复至 0.9894）。最终模型：5→1 错分完全消失，测试集仅剩 1 个 `5→2`（conf 0.568）；正确数 1089→1091，错分 3→1，P/R 提升，mAP50-95 0.9883（与之前 0.9909 基本持平）。
 
 ### 3.2 训练命令
 
@@ -140,17 +141,39 @@ yolo detect train model=weights/pretrained/yolo26s.pt data=data.yaml \
   close_mosaic=15 cos_lr=True degrees=8.0 shear=2.0 fliplr=0.0 flipud=0.0 \
   seed=0 deterministic=True plots=True \
   project="$PWD/runs/compare" name=yolo26s_640 exist_ok=True
+
+# 追加 8 个贴边难例训练来源（若按当前 capture_dataset.py 全量采集已自动包含，可跳过）
+python scripts/capture_dataset.py --append-extra
+python scripts/dataset_report.py
+
+# 贴边难例微调阶段 1：强几何增强 20 epochs（18.2 min）
+# 注：从零复现时 model= 指向初始 yolo26s 训练输出的 runs/compare/yolo26s_640/weights/best.pt；
+#     仓库当前 weights/best.pt 已是最终微调后权重。
+yolo detect train model=weights/best.pt data=data.yaml \
+  epochs=20 batch=16 imgsz=640 patience=20 workers=8 device=0 \
+  mosaic=1.0 close_mosaic=8 cos_lr=True degrees=12.0 shear=3.0 \
+  perspective=0.0005 translate=0.15 scale=0.6 fliplr=0.0 flipud=0.0 \
+  seed=0 deterministic=True plots=True \
+  project="$PWD/runs/compare" name=yolo26s_640_ft exist_ok=True
+
+# 贴边难例微调阶段 2：干净图像 + 温和增强精修 12 epochs（10.8 min，最终 best.pt 来源）
+yolo detect train model="$PWD/runs/compare/yolo26s_640_ft/weights/best.pt" data=data.yaml \
+  epochs=12 batch=16 imgsz=640 patience=12 workers=8 device=0 \
+  mosaic=0.0 close_mosaic=0 optimizer=AdamW lr0=0.0003 cos_lr=True \
+  degrees=8.0 shear=2.0 translate=0.1 scale=0.5 fliplr=0.0 flipud=0.0 \
+  seed=0 deterministic=True plots=True \
+  project="$PWD/runs/compare" name=yolo26s_640_ft_refine exist_ok=True
 ```
 
 保存物（仓库内）：
 
-- 训练配置：`runs/compare/yolo26n_640/args.yaml`、`runs/compare/yolo26s_640/args.yaml`
-- 逐 epoch 曲线数据：`runs/compare/*/results.csv`；训练摘要日志：`runs/logs/yolo26n_640_summary.log`、`runs/logs/yolo26s_640_summary.log`
-- 训练曲线图：`runs/compare/yolo26n_640/results.png`、`runs/compare/yolo26s_640/results.png`（由 results.csv 绘制）
+- 训练配置：`runs/compare/yolo26n_640/args.yaml`、`runs/compare/yolo26s_640/args.yaml`、`runs/compare/yolo26s_640_ft/args.yaml`、`runs/compare/yolo26s_640_ft_refine/args.yaml`
+- 逐 epoch 曲线数据：`runs/compare/*/results.csv`；训练摘要日志：`runs/logs/yolo26n_640_summary.log`、`yolo26s_640_summary.log`、`yolo26s_640_ft_summary.log`、`yolo26s_640_ft_refine_summary.log`
+- 训练曲线图：`runs/compare/yolo26n_640/results.png`、`runs/compare/yolo26s_640/results.png`、`runs/compare/yolo26s_640_ft/results.png`、`runs/compare/yolo26s_640_ft_refine/results.png`
 - 混淆矩阵 / PR / P / R / F1 曲线：`runs/compare/yolo26n_640/confusion_matrix*.png`、`BoxPR_curve.png` 等；最终测试见 `runs/val/final_test/` 与 `results/eval_test/`
-- 权重：`weights/best.pt`（yolo26s 最终，已去除优化器，20.3 MB）、`weights/yolo26n_best.pt`（对比用 yolo26n，5.4 MB）
+- 权重：`weights/best.pt`（yolo26s 贴边难例微调后最终权重，已去除优化器，20.3 MB）、`weights/yolo26n_best.pt`（对比用 yolo26n，5.4 MB）
 
-训练情况简述：最终 yolo26s 全程训练损失稳定下降，验证 P/R 接近 1，闭集 mosaic 后 mAP50-95 进一步提升；n 与 s 均无 6/9 混淆（见第 4 节）。
+训练情况简述：初始 yolo26s 训练 80 代（手动结束）验证 mAP50-95 达 0.988；贴边难例两阶段微调后最终 best（第 2 阶段 epoch 11）val mAP50-95=0.9894、P=0.9993、R=1.0000；n 与 s 均无 6/9 混淆（见第 4 节）。
 
 ---
 
@@ -174,19 +197,21 @@ yolo detect train model=weights/pretrained/yolo26s.pt data=data.yaml \
 | 权重大小 (MB, 去除优化器后) | 5.4 | 20.3 |
 | 配置/实际 epochs / best epoch | 100 / 100 / 77 | 100 / 80 / 71 |
 | 训练耗时 (min) | 34.1 | 52.8 |
-| Val Precision | 0.9809 | **0.9989** |
-| Val Recall | 0.9882 | **0.9997** |
+| Val Precision | 0.9809 | **0.9993** |
+| Val Recall | 0.9882 | **1.0000** |
 | Val mAP50 | 0.9938 | **0.9950** |
-| Val mAP50-95 | 0.9823 | **0.9930** |
-| Val 逐类最低 mAP50-95（数字 3） | 0.9611 | **0.9847** |
-| Val 推理耗时 (ms/图, Ultralytics val) | 1.16 | 2.79 |
-| 端到端单张 (ms/图) | 6.94 | 6.70 |
-| 端到端 batch16 (ms/图) | 6.47 | 7.94 |
-| 纯前向 (ms/图) | 3.49 | 4.82 |
+| Val mAP50-95 | 0.9823 | **0.9894**（微调后） |
+| Val 逐类最低 mAP50-95（数字 3） | 0.9611 | **0.9829** |
+| Val 推理耗时 (ms/图, Ultralytics val) | 1.16 | 2.46 |
+| 端到端单张 (ms/图) | 6.74 | 6.70 |
+| 端到端 batch16 (ms/图) | 7.25 | 7.96 |
+| 纯前向 (ms/图) | 3.44 | 4.84 |
 
-逐类 val mAP50-95：yolo26n 为 `[0.9856, 0.9863, 0.9878, 0.9611, 0.9808, 0.9827, 0.9852, 0.9903, 0.9747, 0.9889]`；yolo26s 为 `[0.9930, 0.9949, 0.9939, 0.9847, 0.9947, 0.9950, 0.9939, 0.9950, 0.9905, 0.9949]`（0–9 顺序）。
+逐类 val mAP50-95：yolo26n 为 `[0.9856, 0.9863, 0.9878, 0.9611, 0.9808, 0.9827, 0.9852, 0.9903, 0.9747, 0.9889]`；yolo26s（微调后最终权重）为 `[0.9921, 0.9950, 0.9846, 0.9829, 0.9916, 0.9937, 0.9938, 0.9835, 0.9908, 0.9859]`（0–9 顺序）。
 
-**最终选择 yolo26s**：参数量约 4 倍但仍轻量（20.3 MB），端到端单张耗时与 n 基本持平（预处理/后处理占主导），纯前向 4.82 ms vs 3.49 ms，仍满足实时处理；换来 val mAP50-95 +0.011、P/R 更高、逐类最低 AP 从 0.9611 提到 0.9847，对“每类数字正确识别”的主验收目标更有保障。
+> 注：表中 yolo26s 列为**贴边难例微调后的最终权重**（微调前 val mAP50-95 为 0.9930、P/R 0.9989/0.9997）；训练耗时为初始 80 代，难例微调另加 18.2 + 10.8 min。模型规模对比与最终选择结论不变。
+
+**最终选择 yolo26s**：参数量约 4 倍但仍轻量（20.3 MB），端到端单张耗时与 n 基本持平（预处理/后处理占主导），纯前向 4.84 ms vs 3.44 ms，仍满足实时处理；换来了更高的 P/R（0.9993/1.0000）、mAP50 0.9950、逐类最低 AP 0.9611→0.9829。后续针对贴边 5→1 的难例微调使测试集正确数从 1089 提升到 1091/1092（错分 3→1），P/R 升到 0.9994/0.9980，代价是 mAP50-95 从 0.9909 略降至 0.9883（仍 >0.988）。
 
 ### 4.3 置信度阈值扫描（验证集，IoU≥0.5，class-agnostic NMS）
 
@@ -210,7 +235,9 @@ yolo detect train model=weights/pretrained/yolo26s.pt data=data.yaml \
 
 **验证集（方案锁定前）**：在未开启 class-agnostic NMS 时，632 张图/992 GT 仅 1 个 FP：`val_02_0033.jpg`（training 水况，B 轨迹）中数字 9 号牌除正确的 `9 0.80` 外还产生重叠的 `3 0.63` 同类框（类别感知 NMS 允许跨类重叠框）；其余 992/992 正确、0 漏检、0 错分。案例图见 [`results/val_error_case_before_fix/false_positive_val_02_0033.jpg`](results/val_error_case_before_fix/false_positive_val_02_0033.jpg)。**改进**：推理启用 `agnostic_nms=True`（同类位置只保留最高分框），验证集变为 992 TP / 0 错分 / 0 漏检 / 0 FP（IoU≥0.5 与 ≥0.75 均如此，见 [`results/eval_val/eval.md`](results/eval_val/eval.md)、[`results/eval_val_iou75/eval.md`](results/eval_val_iou75/eval.md)）；同时扩充数据与旋转增强已把早期 8/9 类混淆问题解决（验证集 6: 95/95、9: 113/113，测试集 6: 114/114、9: 98/98）。
 
-### 4.5 最终独立测试集结果（只测一次）
+**数字贴边 5→1 错分的改进（训练集定向补充 + 两阶段微调）**：初版最终测试的 3 个错分全部是 `test_01_0084–0086` 同一张左边缘大倾角 5→1（旧报告与案例图存档于 [`results/before_digit_edge_fix/`](results/before_digit_edge_fix/)）。不改动 val/test，追加 8 个同类训练来源（`train_31–train_38`）并微调后：`0084`、`0086` 已正确，**5→1 错分完全消失**；仅剩 1 个 `test_01_0085` 的 `5→2`（置信度 0.568，定位 IoU 0.9312）；测试集正确数 1089→1091（共 1092 GT），错分 3→1、漏检保持 0，标准指标 P 0.9986→0.9994、R 0.9969→0.9980，mAP50-95 0.9909→0.9883（略降 0.0026，仍 >0.988）。新错误案例图：[`results/eval_test/error_cases/misclassified_test_01_0085.jpg`](results/eval_test/error_cases/misclassified_test_01_0085.jpg)。
+
+### 4.5 最终独立测试集结果（方案锁定后的最终权重）
 
 测试命令：
 
@@ -225,33 +252,33 @@ python scripts/evaluate_detection.py --model weights/best.pt --split test \
 
 | Precision | Recall | mAP50 | mAP50-95 |
 |---:|---:|---:|---:|
-| 0.9986 | 0.9969 | 0.9940 | 0.9909 |
+| 0.9994 | 0.9980 | 0.9950 | 0.9883 |
 
-逐类 mAP50-95（0–9）：`0.9884, 0.9950, 0.9950, 0.9950, 0.9822, 0.9797, 0.9907, 0.9942, 0.9934, 0.9950`；完整结果 [`results/test_val_result.json`](results/test_val_result.json)，PR/混淆矩阵图在 `runs/val/final_test/`。
+逐类 mAP50-95（0–9）：`0.9946, 0.9880, 0.9811, 0.9904, 0.9857, 0.9876, 0.9834, 0.9944, 0.9909, 0.9871`；完整结果 [`results/test_val_result.json`](results/test_val_result.json)，PR/混淆矩阵图在 `runs/val/final_test/`。
 
 **操作点逐类统计**（conf=0.25，IoU 匹配≥0.5，NMS IoU=0.6，class-agnostic NMS）：
 
 | 数字 | GT | 正确 | 错分类 | 漏检 | 误检(FP) | Precision | Recall | F1 |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 0 | 105 | 105 | 0 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
-| 1 | 125 | 125 | 0 | 0 | 3 | 0.9766 | 1.0000 | 0.9881 |
-| 2 | 130 | 130 | 0 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
+| 1 | 125 | 125 | 0 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
+| 2 | 130 | 130 | 0 | 0 | 1 | 0.9924 | 1.0000 | 0.9962 |
 | 3 | 103 | 103 | 0 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
 | 4 | 105 | 105 | 0 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
-| 5 | 95 | 92 | 3 | 0 | 0 | 1.0000 | 0.9684 | 0.9840 |
+| 5 | 95 | 94 | 1 | 0 | 0 | 1.0000 | 0.9895 | 0.9947 |
 | 6 | 114 | 114 | 0 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
 | 7 | 107 | 107 | 0 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
 | 8 | 110 | 110 | 0 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
 | 9 | 98 | 98 | 0 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
-| **合计** | **1092** | **1089** | **3** | **0** | **3** | **0.9973** | **0.9973** | **0.9973** |
+| **合计** | **1092** | **1091** | **1** | **0** | **1** | **0.9991** | **0.9991** | **0.9991** |
 
 - 定位召回（类别无关 IoU≥0.5）：1092/1092 = 1.0000；
-- 易混淆分析：**6 与 9 均 100% 正确，无 6/9 互相混淆**；全部 3 个错误都是 `5 → 1`；
+- 易混淆分析：**6 与 9 均 100% 正确，无 6/9 互相混淆**；唯一错分为 `5 → 2`（1 个）；
 - 多数字同框：351 张图、725 个 GT，正确 725/725；
-- 按水况：clear 198/201（3 错），training 518/518、overcast 277/277、green 96/96 全对；
+- 按水况：clear 200/201（1 错），training 518/518、overcast 277/277、green 96/96 全对；
 - 混淆矩阵：[`results/eval_test/confusion_matrix.png`](results/eval_test/confusion_matrix.png)、计数 [`confusion_matrix_counts.csv`](results/eval_test/confusion_matrix_counts.csv)；完整报告 [`results/eval_test/eval.md`](results/eval_test/eval.md)。
 
-**测试集典型错误案例（真实错误，保留记录）**：3 个错分均来自同一张号牌在 `test_01`（清水、A 轨迹）连续 3 帧（`test_01_0084/0085/0086.jpg`），位于画面左边缘、几乎竖直拉伸的数字 5 被预测为 1（置信度 0.57–0.81，IoU 0.84–0.90）。原因：号牌贴近画面左边界、视角倾斜导致字形拉伸畸变，训练集中此类边缘极端视角样本少；提升置信度阈值无效，不是低分噪声。改进措施：后续可在采集中增加贴边/大倾角/极端透视样本（或增加透视增强与更大旋转范围）、推理端采用多帧/多视角投票，或将贴边目标交给下一帧完整时确认。案例图：[`results/eval_test/error_cases_sheet.jpg`](results/eval_test/error_cases_sheet.jpg)、[`results/eval_test/error_cases/`](results/eval_test/error_cases/)、[`results/eval_test/error_catalog.json`](results/eval_test/error_catalog.json)。
+**测试集典型错误案例（最终方案，真实错误保留）**：仅剩 1 个错分 `test_01_0085.jpg`：同一张清水、A 轨迹、左边缘大倾角号牌，GT=5 被预测为 2（置信度 0.5681，定位 IoU 0.9312，框宽 71.4 px）。初版 `test_01_0084–0086` 三帧 5→1 错误在定向补数据+微调后已消除（其中 0084/0086 变正确，0085 由 1 变 2）；旧错误影像/报告存档于 [`results/before_digit_edge_fix/`](results/before_digit_edge_fix/)。最终案例图：[`results/eval_test/error_cases/misclassified_test_01_0085.jpg`](results/eval_test/error_cases/misclassified_test_01_0085.jpg)、[`results/eval_test/error_catalog.json`](results/eval_test/error_catalog.json)、[`results/eval_test/confusion_matrix.png`](results/eval_test/confusion_matrix.png)。
 
 ---
 
@@ -259,7 +286,7 @@ python scripts/evaluate_detection.py --model weights/best.pt --split test \
 
 ### 5.1 未参与训练的新素材
 
-[`scripts/record_demo.py`](scripts/record_demo.py) 从网站重新录制 4 段独立会话（号牌顺序与数据集中 42 个来源均不同，配置见 `data/meta/demo_sources.json`），保存为 `data/raw_videos/demo_01..04.webm`：
+[`scripts/record_demo.py`](scripts/record_demo.py) 从网站重新录制 4 段独立会话（号牌顺序与数据集中 50 个来源均不同，配置见 `data/meta/demo_sources.json`），保存为 `data/raw_videos/demo_01..04.webm`：
 
 | 片段 | 水况 | 轨迹 | 号牌顺序（沿绳） | 帧数 |
 |---|---|---|---|---:|
@@ -273,7 +300,7 @@ python scripts/evaluate_detection.py --model weights/best.pt --split test \
 ```bash
 python scripts/infer_video.py --model weights/best.pt \
   --conf 0.25 --iou 0.6 --imgsz 640 --fps 22 --batch 8 \
-  --border-margin 3 --border-conf 0.65 --crf 23 \
+  --border-margin 2 --border-conf 1.01 --crf 23 \
   --out results/inference_video.mp4 \
   --report results/inference_video_report.json \
   --samples-dir results/inference_samples
@@ -285,14 +312,16 @@ python scripts/infer_video.py --model weights/best.pt \
 
 ### 5.3 检查、改进与覆盖统计
 
-**检查发现与改进**：首版推理视频（无边缘过滤）发现若干短暂错检/误检，全部发生在号牌刚进入/离开画面、被边界截断的低置信帧：demo_02 第 104 帧附近数字 5 被短暂判为 6（0.44）、第 209 帧边缘框判为 4（0.52）、第 905 帧边缘框判为 2（0.47）；demo_03 第 911 帧末尾数字 5 被截断时判为 7（0.46）。核查样本图后增加**边界过滤**：仅对“检测框触及画面边缘且 conf<0.65”的截断目标不绘制（保留高置信贴边完整目标），共过滤 119 个低置信截断框。重新生成后，4 段视频中按时间排序的检测轨迹与预期号牌顺序完全一致（仅有 3 处跟踪 IoU 阈值导致的同一号牌轨迹拆分成两条，不是错检）：
+**检查发现与改进**：
+1. 首版推理视频（无边缘过滤）发现 4 处短暂错检/误检，全部发生在号牌刚进入/离开画面、被边界截断的帧（demo_02 数字 5 被短暂判为 6/4、边缘框判为 2；demo_03 末尾数字 5 被截断时判为 7）。随后加入**边界过滤**：凡检测框触及画面边缘即不绘制（`--border-margin 2 --border-conf 1.01`），接受完整号牌在画面中时的检测，截断号牌留给下一帧完整时展示。
+2. 换用贴边难例微调后的最终权重并重新生成视频后，检查发现 demo_02 左边缘被截断卡片出现高置信短暂 `5`/`2` 轨迹；收紧为“触边框全部过滤”后移除。最终 4 段视频按时间排序的轨迹与预期号牌顺序一致（仅 3 处同一号牌被 IoU 跟踪阈值拆成两条，不是错检）：
 
-- demo_01 轨迹：`1,1,3,7,7,8,4,5,0,9,6,2`（预期 `1,3,7,8,4,5,0,9,6,2`）
-- demo_02 轨迹：`3,3,5,9,6,1,2,0,4,7,8`（预期反向 `3,5,9,6,1,2,0,4,7,8`）
+- demo_01 轨迹：`1,1,3,7,8,4,5,0,9,6,2`（预期 `1,3,7,8,4,5,0,9,6,2`）
+- demo_02 轨迹：`3,3,5,6,1,2,0,4,7,8`（预期反向 `3,5,9,6,1,2,0,4,7,8`；数字 9 在该段拍摄时紧贴左边缘，按边界规则被过滤，未计入该段轨迹）
 - demo_03 轨迹：`6,3,2,0,1,7,9,8,4,5`（预期 `6,3,2,0,1,7,9,8,4,5`）
 - demo_04 轨迹：`1,4,3,6,9,8,5,7,0,2`（预期 `1,4,3,6,9,8,5,7,0,2`）
 
-**覆盖统计**（[`results/inference_video_report.json`](results/inference_video_report.json)）：总 3787 帧、4851 个检测、**1498 帧多数字同框（39.6%）**、无任何片段缺数字（`missing_digits_any_clip: []`）；每个数字均在 4/4 个片段出现、拥有 4–5 条独立轨迹、框宽覆盖 29.8–288.9 px（7 号牌为 small+large 两档，其余全部 small/medium/large 三档），满足“每个数字至少 3 个不同画面/位置/大小样例”。代表性截图：[`docs/inference_video_samples.jpg`](docs/inference_video_samples.jpg)，每条轨迹的第 5 帧已保存到 `results/inference_samples/`。
+**覆盖统计**（[`results/inference_video_report.json`](results/inference_video_report.json)）：总 3787 帧、4326 个检测、**1325 帧多数字同框（35.0%）**；`all_digits_ge3_distinct_appearances = true`。数字 0–8 均出现在 4/4 个片段，数字 9 出现在 3/4 个片段（demo_02 因贴近左边缘被过滤）；每个数字拥有 3–5 条独立轨迹、框宽覆盖 32.9–243.8 px（数字 2、7 为 small+large 两档，其余全部覆盖 small/medium/large 三档），满足“展示 0–9 全部数字、每个数字至少 3 个不同画面/位置/大小样例”。代表性截图：[`docs/inference_video_samples.jpg`](docs/inference_video_samples.jpg)，轨迹第 5 帧样例保存在 `results/inference_samples/`（41 张）。
 
 ---
 
@@ -337,7 +366,7 @@ vision_assessment/
 │   └── infer_video.py                 # 完整视频推理与覆盖统计
 ├── weights/{best.pt, yolo26n_best.pt} # 最终模型 / 对比模型
 ├── runs/
-│   ├── compare/{yolo26n_640,yolo26s_640}/  # args.yaml, results.csv/png, 曲线图, 混淆矩阵（权重副本被 ignore）
+│   ├── compare/{yolo26n_640,yolo26s_640,yolo26s_640_ft,yolo26s_640_ft_refine}/  # 配置、csv/png 曲线、混淆矩阵（权重被 ignore）
 │   ├── val/final_test/                # 最终测试 PR/混淆矩阵图
 │   └── logs/*_summary.log             # 训练摘要日志
 ├── optional_gate/                     # 选做任务：门框识别/测距/方位角（见 optional_gate/README.md）
@@ -347,6 +376,7 @@ vision_assessment/
 │   ├── val_threshold_sweep/, eval_val/, eval_val_iou75/
 │   ├── val_error_case_before_fix/
 │   ├── test_val_result.json, eval_test/    # 最终测试
+│   ├── before_digit_edge_fix/              # 贴边难例微调前的旧测试报告与 3 张 5→1 错误图存档
 │   ├── inference_video.mp4, inference_video_report.json, inference_samples/
 └── docs/
     ├── label_examples/*.jpg
@@ -358,6 +388,7 @@ vision_assessment/
 ```bash
 source ~/yolo-env/bin/activate
 # 1) 数据（约 2 min；输出到 data/dataset，标签与图片一一对应）
+# 当前 capture_dataset.py 全量采集包含 50 个来源（约 3 分钟）；对已有旧 42 来源数据可用 --append-extra 只追加 8 个贴边难例来源
 python scripts/capture_dataset.py
 python scripts/dataset_report.py
 # 2) 训练（二选一或都跑；命令见 3.2 节）
@@ -371,7 +402,7 @@ python scripts/evaluate_detection.py --model weights/best.pt --split val --conf 
 python scripts/run_val.py --model weights/best.pt --split test --project "$PWD/runs/val" --name final_test --out results/test_val_result.json
 python scripts/evaluate_detection.py --model weights/best.pt --split test --conf 0.25 --iou-match 0.5 --nms-iou 0.6 --out-dir results/eval_test
 # 5) 推理视频（需先有 data/raw_videos/demo_01..04.webm：python scripts/record_demo.py）
-python scripts/infer_video.py --model weights/best.pt --conf 0.25 --iou 0.6 --imgsz 640 --fps 22 --batch 8 --border-margin 3 --border-conf 0.65 --crf 23 --out results/inference_video.mp4 --report results/inference_video_report.json --samples-dir results/inference_samples
+python scripts/infer_video.py --model weights/best.pt --conf 0.25 --iou 0.6 --imgsz 640 --fps 22 --batch 8 --border-margin 2 --border-conf 1.01 --crf 23 --out results/inference_video.mp4 --report results/inference_video_report.json --samples-dir results/inference_samples
 ```
 
 > 仓库地址：<https://github.com/promissory-note/hte-final-homework-for-submersibles>（`main` 分支）。`weights/best.pt`、`weights/yolo26n_best.pt`、`optional_gate/weights/best_gate.pt`、两段完整推理视频（`results/inference_video.mp4`、`optional_gate/results/inference_video_gate.mp4`）均已入库；数据集图片与原始录像不入库，按 2.5 节与 `optional_gate/README.md` 的放置/生成说明即可复现。

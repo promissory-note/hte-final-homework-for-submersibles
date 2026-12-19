@@ -1,37 +1,14 @@
 {
   "misclassified": [
     {
-      "image": "data/dataset/images/test/test_01_0084.jpg",
-      "source": "test_01",
-      "water": "clear",
-      "style": "A",
-      "gt_cls": 5,
-      "pred_cls": 1,
-      "conf": 0.7072,
-      "iou": 0.8432,
-      "gt_xyxy": [
-        2.3,
-        147.9,
-        64.9,
-        364.7
-      ],
-      "pred_xyxy": [
-        0.8,
-        145.7,
-        72.8,
-        369.6
-      ],
-      "gt_w": 62.6
-    },
-    {
       "image": "data/dataset/images/test/test_01_0085.jpg",
       "source": "test_01",
       "water": "clear",
       "style": "A",
       "gt_cls": 5,
-      "pred_cls": 1,
-      "conf": 0.8093,
-      "iou": 0.8952,
+      "pred_cls": 2,
+      "conf": 0.5681,
+      "iou": 0.9312,
       "gt_xyxy": [
         47.5,
         270.1,
@@ -39,35 +16,12 @@
         479.2
       ],
       "pred_xyxy": [
-        45.1,
-        267.9,
-        123.8,
-        478.6
+        46.4,
+        268.7,
+        122.1,
+        478.2
       ],
       "gt_w": 71.4
-    },
-    {
-      "image": "data/dataset/images/test/test_01_0086.jpg",
-      "source": "test_01",
-      "water": "clear",
-      "style": "A",
-      "gt_cls": 5,
-      "pred_cls": 1,
-      "conf": 0.572,
-      "iou": 0.8932,
-      "gt_xyxy": [
-        78.3,
-        351.0,
-        155.7,
-        562.4
-      ],
-      "pred_xyxy": [
-        75.5,
-        351.8,
-        161.5,
-        563.3
-      ],
-      "gt_w": 77.4
     }
   ],
   "missed": [],
