@@ -1,4 +1,15 @@
 {
   "missed": [],
-  "false_positive": []
+  "false_positive": [
+    {
+      "image": "data/gate_dataset_enhanced/images/test/test_02_0049.jpg",
+      "conf": 0.9654,
+      "xyxy": [
+        0.8,
+        169.3,
+        231.8,
+        525.7
+      ]
+    }
+  ]
 }

@@ -94,7 +94,7 @@ def main():
         pr = []
         for q in pr_all:
             bx1, by1, bx2, by2 = q["xyxy"]
-            if bx1 <= 1 or by1 <= 1 or bx2 >= W - 2 or by2 >= H - 2:
+            if bx1 <= 0.5 or by1 <= 0.5 or bx2 >= W - 1.5 or by2 >= H - 1.5:
                 partial_filtered += 1
                 continue
             pr.append(q)

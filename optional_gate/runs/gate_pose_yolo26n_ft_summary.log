@@ -1,0 +1,61 @@
+Ultralytics 8.4.157 🚀 Python-3.10.12 torch-2.11.0+cu128 CUDA:0 (NVIDIA GeForce RTX 5070 Laptop GPU, 7683MiB)
+0                  -1  1       464  ultralytics.nn.modules.conv.Conv             [3, 16, 3, 2]
+1                  -1  1      4672  ultralytics.nn.modules.conv.Conv             [16, 32, 3, 2]
+2                  -1  1      6640  ultralytics.nn.modules.block.C3k2            [32, 64, 1, False, 0.25]
+3                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]
+4                  -1  1     26080  ultralytics.nn.modules.block.C3k2            [64, 128, 1, False, 0.25]
+5                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]
+6                  -1  1     87040  ultralytics.nn.modules.block.C3k2            [128, 128, 1, True]
+7                  -1  1    295424  ultralytics.nn.modules.conv.Conv             [128, 256, 3, 2]
+8                  -1  1    346112  ultralytics.nn.modules.block.C3k2            [256, 256, 1, True]
+9                  -1  1    164608  ultralytics.nn.modules.block.SPPF            [256, 256, 5, 3, True]
+10                  -1  1    249728  ultralytics.nn.modules.block.C2PSA           [256, 256, 1]
+11                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']
+12             [-1, 6]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+13                  -1  1    119808  ultralytics.nn.modules.block.C3k2            [384, 128, 1, True]
+14                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']
+15             [-1, 4]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+16                  -1  1     34304  ultralytics.nn.modules.block.C3k2            [256, 64, 1, True]
+17                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]
+18            [-1, 13]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+19                  -1  1     95232  ultralytics.nn.modules.block.C3k2            [192, 128, 1, True]
+20                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]
+21            [-1, 10]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+22                  -1  1    463104  ultralytics.nn.modules.block.C3k2            [384, 256, 1, True, 0.5, True]
+23        [16, 19, 22]  1    481230  ultralytics.nn.modules.head.Pose26           [1, [4, 3], 1, True, [64, 128, 256]]
+YOLO26n-pose summary: 363 layers, 2,743,854 parameters, 2,743,854 gradients, 6.5 GFLOPs
+Transferred 879/879 items from pretrained weights
+AMP: running Automatic Mixed Precision (AMP) checks...
+AMP: checks passed ✅
+optimizer: 'optimizer=auto' found, ignoring 'lr0=0.01' and 'momentum=0.937' and determining best 'optimizer', 'lr0' and 'momentum' automatically...
+optimizer: AdamW(lr=0.002, momentum=0.9) with parameter groups 126 weight(decay=0.0), 186 weight(decay=0.0005), 186 bias(decay=0.0)
+Using 2920 train, 223 val images for fraction=1.0 at imgsz=640
+Using 8 dataloader workers
+Starting training for 20 epochs...
+all        223        488      0.996      0.988      0.995      0.954      0.996      0.988      0.995      0.991
+all        223        488      0.996      0.998      0.995       0.89      0.996      0.998      0.995      0.993
+all        223        488      0.996      0.998      0.995      0.885      0.996      0.998      0.995      0.994
+all        223        488      0.996      0.982      0.985      0.927      0.996      0.982      0.994      0.985
+all        223        488       0.99      0.996      0.994      0.882       0.99      0.996      0.994      0.993
+all        223        488      0.996          1      0.995      0.947      0.996          1      0.995      0.993
+all        223        488      0.995      0.998      0.994      0.911      0.995      0.998      0.994      0.993
+all        223        488      0.994      0.998      0.995      0.885      0.994      0.998      0.995      0.993
+all        223        488      0.995      0.998      0.995      0.921      0.995      0.998      0.995      0.994
+all        223        488      0.996      0.996      0.995      0.961      0.996      0.996      0.995      0.995
+all        223        488      0.998      0.998      0.995      0.884      0.998      0.998      0.995      0.993
+all        223        488      0.996      0.996      0.995      0.968      0.996      0.996      0.995      0.993
+all        223        488      0.998          1      0.995      0.963      0.998          1      0.995      0.994
+all        223        488      0.998          1      0.995      0.969      0.998          1      0.995      0.993
+all        223        488      0.998          1      0.995       0.97      0.998          1      0.995      0.993
+all        223        488      0.996          1      0.995      0.973      0.996          1      0.995      0.993
+all        223        488      0.996          1      0.995      0.974      0.996          1      0.995      0.994
+all        223        488      0.996          1      0.995      0.972      0.996          1      0.995      0.993
+all        223        488      0.996          1      0.995      0.974      0.996          1      0.995      0.993
+all        223        488      0.996          1      0.995      0.974      0.996          1      0.995      0.993
+20 epochs completed in 0.106 hours.
+Validating /home/promissory/vision_assessment/optional_gate/runs/gate_pose_yolo26n_ft/weights/best.pt...
+Ultralytics 8.4.157 🚀 Python-3.10.12 torch-2.11.0+cu128 CUDA:0 (NVIDIA GeForce RTX 5070 Laptop GPU, 7683MiB)
+YOLO26n-pose summary (fused): 129 layers, 2,467,347 parameters, 0 gradients, 5.6 GFLOPs
+all        223        488      0.996          1      0.995      0.974      0.996          1      0.995      0.994
+Speed: 0.6ms preprocess, 11.0ms inference, 0.0ms loss, 0.6ms postprocess per image
+Results saved to /home/promissory/vision_assessment/optional_gate/runs/gate_pose_yolo26n_ft

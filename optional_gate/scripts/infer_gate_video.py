@@ -40,21 +40,25 @@ def iou(a, b):
     return inter / ua if ua > 0 else 0.0
 
 
-def pnp_from_kpts(kpts):
+def pnp_from_kpts(kpts, max_reproj=15.0):
     if kpts is None or len(kpts) != 4:
         return None
     pts = np.asarray(kpts, dtype=np.float64)
     try:
         ok, rvec, tvec = cv2.solvePnP(OBJ_PTS, pts, K, None, flags=cv2.SOLVEPNP_IPPE)
+        if not ok:
+            return None
+        z = float(tvec[2, 0])
+        if not np.isfinite(z) or z <= 0.05:
+            return None
+        proj, _ = cv2.projectPoints(OBJ_PTS, rvec, tvec, K, None)
+        reproj = float(np.sqrt(np.mean(np.sum((proj.reshape(-1, 2) - pts) ** 2, axis=1))))
     except cv2.error:
         return None
-    if not ok:
-        return None
-    z = float(tvec[2, 0])
-    if not np.isfinite(z) or z <= 0.05:
+    if not np.isfinite(reproj) or reproj > max_reproj:
         return None
     return {"z": z, "theta": math.degrees(math.atan2(float(tvec[0, 0]), z)),
-            "x": float(tvec[0, 0]), "y": float(tvec[1, 0])}
+            "x": float(tvec[0, 0]), "y": float(tvec[1, 0]), "reproj": reproj}
 
 
 def draw_gate(frame, dets, title):
@@ -88,14 +92,19 @@ def main():
     ap.add_argument("--model", default=str(ROOT / "optional_gate/weights/best_gate_pose.pt"))
     ap.add_argument("--inputs", nargs="*", default=[])
     ap.add_argument("--out", default=str(ROOT / "optional_gate/results/inference_video_gate.mp4"))
-    ap.add_argument("--conf", type=float, default=0.6)
+    ap.add_argument("--conf", type=float, default=0.8, help="high-confidence immediate threshold")
+    ap.add_argument("--low-conf", type=float, default=0.10, help="candidate threshold fed to tracker")
+    ap.add_argument("--confirm-frames", type=int, default=8)
+    ap.add_argument("--track-mean-conf", type=float, default=0.5)
+    ap.add_argument("--track-iou", type=float, default=0.3)
+    ap.add_argument("--smooth-window", type=int, default=5)
     ap.add_argument("--iou", type=float, default=0.6)
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--device", default="0")
     ap.add_argument("--fps", type=int, default=22)
     ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--crf", type=int, default=23)
-    ap.add_argument("--border-margin", type=int, default=1)
+    ap.add_argument("--border-margin", type=float, default=0.5)
     ap.add_argument("--report", default=str(ROOT / "optional_gate/results/inference_video_gate_report.json"))
     ap.add_argument("--samples-dir", default=str(ROOT / "optional_gate/results/inference_samples"))
     args = ap.parse_args()
@@ -125,7 +134,11 @@ def main():
         "model": str(args.model), "out_video": str(out_path.relative_to(ROOT)),
         "preprocessing": "CLAHE on LAB L channel, clipLimit=2.0, tile 8x8",
         "measurement": "4-corner solvePnP (SOLVEPNP_IPPE), gate 1.5m x 1.2m",
-        "conf_threshold": args.conf, "nms_iou": args.iou, "agnostic_nms": True,
+        "conf_threshold": args.conf, "low_conf_threshold": args.low_conf,
+        "tracker": {"confirm_frames": args.confirm_frames, "track_mean_conf": args.track_mean_conf,
+                    "track_iou": args.track_iou, "smooth_window": args.smooth_window},
+        "tracker_recovered_tracks": 0, "low_conf_candidates": 0,
+        "nms_iou": args.iou, "agnostic_nms": True,
         "imgsz": args.imgsz, "fps": args.fps, "border_margin_px": args.border_margin,
         "cameras": {"fx": FX, "fy": FY, "cx": CX, "cy": CY, "width": 1280, "height": 720},
         "clips": [], "border_filtered_detections": 0, "pnp_failures": 0,
@@ -143,12 +156,13 @@ def main():
                 "tracks": 0, "conf_median": 0.0, "z_range_m": None, "theta_range_deg": None,
                 "tracks_detail": [], "samples": [], "pnp_ok": 0, "pnp_fail": 0}
         confs, zs, ths, tracks, closed = [], [], [], [], []
+        clip["tracker_recovered_tracks"] = 0
         fidx = 0
 
         def process_batch(frames, start_idx):
             nonlocal total_frames, total_dets, total_multi, total_tracks
             enh = [enhance_underwater(f) for f in frames]
-            res = model.predict(enh, imgsz=args.imgsz, conf=args.conf, iou=args.iou,
+            res = model.predict(enh, imgsz=args.imgsz, conf=args.low_conf, iou=args.iou,
                                 device=args.device, verbose=False, batch=len(enh),
                                 agnostic_nms=True, max_det=100)
             for k, r in enumerate(res):
@@ -187,18 +201,9 @@ def main():
                         dets.append({"xyxy": [x1, y1, x2, y2], "conf": float(cf[j]),
                                      "kpts": kpts, "z": pnp["z"], "theta": pnp["theta"],
                                      "cx_px": (x1 + x2) / 2, "cy_px": (y1 + y2) / 2})
-                total_frames += 1
-                clip["frames"] += 1
-                clip["detections"] += len(dets)
-                total_dets += len(dets)
-                if len(dets) >= 2:
-                    clip["multi_gate_frames"] += 1
-                    total_multi += 1
-                clip["max_simultaneous"] = max(clip["max_simultaneous"], len(dets))
-                for d in dets:
-                    confs.append(d["conf"])
-                    zs.append(d["z"])
-                    ths.append(d["theta"])
+                # ---------------- tracker-level recovery (Plan 2) ----------------
+                n_low = sum(1 for d in dets if d["conf"] < args.conf)
+                report["low_conf_candidates"] += n_low
                 used = set()
                 for t in tracks:
                     best, bi = 0.0, None
@@ -208,7 +213,7 @@ def main():
                         v = iou(t["box"], dd["xyxy"])
                         if v > best:
                             best, bi = v, j
-                    if bi is not None and best >= 0.3:
+                    if bi is not None and best >= args.track_iou:
                         used.add(bi)
                         t["box"] = dets[bi]["xyxy"]
                         t["last"] = fi
@@ -216,27 +221,80 @@ def main():
                         t["z"].append(dets[bi]["z"])
                         t["th"].append(dets[bi]["theta"])
                         t["conf"].append(dets[bi]["conf"])
-                        if t["count"] == 5 and not t["saved"]:
-                            t["saved"] = True
-                            vis = draw_gate(frame, dets,
-                                            f"{clip_id} | water={cfg.get('water')} | frame {fi}")
-                            fn = samples_dir / f"{clip_id}_{fi:05d}_gate_pnp.jpg"
-                            cv2.imwrite(str(fn), vis)
-                            t["sample"] = str(fn.relative_to(ROOT))
-                            clip["samples"].append(t["sample"])
+                        dets[bi]["track"] = t
                 for j, dd in enumerate(dets):
                     if j in used:
                         continue
-                    tracks.append({"box": dd["xyxy"], "first": fi, "last": fi, "count": 1,
-                                   "z": [dd["z"]], "th": [dd["theta"]], "conf": [dd["conf"]],
-                                   "saved": False})
+                    tr = {"box": dd["xyxy"], "first": fi, "last": fi, "count": 1,
+                          "z": [dd["z"]], "th": [dd["theta"]], "conf": [dd["conf"]],
+                          "confirmed": False, "recovered": False, "saved": False}
+                    tracks.append(tr)
+                    dd["track"] = tr
+                for tr in tracks:
+                    if tr.get("confirmed"):
+                        # demote tracks whose recent confidence collapses (suppress
+                        # long low-confidence false-positive tails)
+                        if tr["count"] >= 10:
+                            last = tr["conf"][-10:]
+                            if float(np.mean(last)) < 0.40 and max(last) < args.conf:
+                                tr["confirmed"] = False
+                        continue
+                    high = (tr["count"] >= 3 and max(tr["conf"]) >= args.conf and
+                            float(np.mean(tr["conf"])) >= 0.5)
+                    # Conservative low-confidence track confirmation: needs many
+                    # matches, high mean confidence and at least one moderately
+                    # confident frame, so background noise never gets confirmed.
+                    low_ok = (tr["count"] >= args.confirm_frames and
+                              float(np.mean(tr["conf"])) >= args.track_mean_conf and
+                              float(np.median(tr["conf"])) >= 0.45 and
+                              max(tr["conf"]) >= 0.55)
+                    if high or low_ok:
+                        tr["confirmed"] = True
+                        if not high and not tr.get("recovered"):
+                            tr["recovered"] = True
+                            clip["tracker_recovered_tracks"] += 1
+                            report["tracker_recovered_tracks"] += 1
+                # keep only detections belonging to confirmed tracks
+                dets = [d for d in dets if d.get("track", {}).get("confirmed", False)]
+                # temporal median smoothing of Z/theta for display
+                for d in dets:
+                    tr = d["track"]
+                    if len(tr["z"]) >= 2:
+                        win = args.smooth_window
+                        d["z_raw"] = d["z"]
+                        d["theta_raw"] = d["theta"]
+                        d["z"] = float(np.median(tr["z"][-win:]))
+                        d["theta"] = float(np.median(tr["th"][-win:]))
                 still = []
-                for t in tracks:
-                    if fi - t["last"] > 12:
-                        closed.append(t)
+                for tr in tracks:
+                    if fi - tr["last"] > 12:
+                        closed.append(tr)
                     else:
-                        still.append(t)
+                        still.append(tr)
                 tracks[:] = still
+                total_frames += 1
+                clip["frames"] += 1
+                clip["detections"] += len(dets)
+                total_dets += len(dets)
+                if len(dets) >= 2:
+                    clip["multi_gate_frames"] += 1
+                    total_multi += 1
+                clip["max_simultaneous"] = max(clip["max_simultaneous"], len(dets))
+                # sample snapshot when a confirmed track reaches 5 frames
+                for d in dets:
+                    tr = d["track"]
+                    if tr["count"] >= 5 and not tr["saved"]:
+                        tr["saved"] = True
+                        vis_s = draw_gate(frame, dets,
+                                          f"{clip_id} | water={cfg.get('water')} | frame {fi}")
+                        fn = samples_dir / f"{clip_id}_{fi:05d}_gate_pnp.jpg"
+                        cv2.imwrite(str(fn), vis_s)
+                        tr["sample"] = str(fn.relative_to(ROOT))
+                        clip["samples"].append(tr["sample"])
+                for d in dets:
+                    confs.append(d["conf"])
+                    zs.append(d["z"])
+                    ths.append(d["theta"])
                 title = (f"{clip_id} | water={cfg.get('water')} | frame {fi + 1} | det={len(dets)} "
                          f"| PnP")
                 vis = draw_gate(frame, dets, title)
@@ -261,7 +319,7 @@ def main():
         closed.extend(tracks)
         tracks.clear()
         for t in closed:
-            if t["count"] < 5:
+            if t["count"] < 5 or not t.get("confirmed", False):
                 continue
             clip["tracks"] += 1
             total_tracks += 1
@@ -271,6 +329,7 @@ def main():
                 "z_median_m": round(float(np.median(t["z"])), 2),
                 "z_min_m": round(float(np.min(t["z"])), 2), "z_max_m": round(float(np.max(t["z"])), 2),
                 "theta_median_deg": round(float(np.median(t["th"])), 2),
+                "recovered_by_tracker": bool(t.get("recovered", False)),
                 "sample": t.get("sample"),
             })
         clip["tracks_detail"].sort(key=lambda x: x["first_frame"])
@@ -291,6 +350,8 @@ def main():
         "distinct_tracks": total_tracks,
         "border_filtered_detections": report["border_filtered_detections"],
         "pnp_failures": report["pnp_failures"],
+        "tracker_recovered_tracks": report["tracker_recovered_tracks"],
+        "low_conf_candidates": report["low_conf_candidates"],
         "video_size_mb": round(out_path.stat().st_size / 1e6, 2),
         "video_duration_s": round(total_frames / args.fps, 1),
     }

@@ -1,56 +1,54 @@
 {
-  "missed": [
-    {
-      "image": "data/gate_pose_dataset/images/test/test_04_0001.jpg",
-      "gate": 2,
-      "frontal_deg": 38.645,
-      "xyxy": [
-        511.88,
-        245.58,
-        697.61,
-        447.93
-      ]
-    }
-  ],
+  "missed": [],
   "false_positive": [
     {
+      "image": "data/gate_pose_dataset/images/test/test_02_0047.jpg",
+      "conf": 0.8981,
+      "xyxy": [
+        0.7,
+        182.3,
+        243.9,
+        529.2
+      ]
+    },
+    {
+      "image": "data/gate_pose_dataset/images/test/test_02_0048.jpg",
+      "conf": 0.8766,
+      "xyxy": [
+        0.8,
+        174.4,
+        237.5,
+        527.2
+      ]
+    },
+    {
+      "image": "data/gate_pose_dataset/images/test/test_02_0049.jpg",
+      "conf": 0.8962,
+      "xyxy": [
+        0.5,
+        169.4,
+        233.4,
+        525.4
+      ]
+    },
+    {
       "image": "data/gate_pose_dataset/images/test/test_03_0005.jpg",
-      "conf": 0.9179,
+      "conf": 0.8948,
       "xyxy": [
-        13.2,
-        162.6,
-        365.8,
-        485.1
+        9.5,
+        164.2,
+        365.4,
+        484.2
       ]
     },
     {
-      "image": "data/gate_pose_dataset/images/test/test_03_0032.jpg",
-      "conf": 0.6382,
+      "image": "data/gate_pose_dataset/images/test/test_03_0033.jpg",
+      "conf": 0.8966,
       "xyxy": [
-        997.5,
-        278.4,
-        1277.3,
-        492.1
-      ]
-    },
-    {
-      "image": "data/gate_pose_dataset/images/test/test_04_0016.jpg",
-      "conf": 0.6144,
-      "xyxy": [
-        845.5,
-        304.5,
-        992.6,
-        414.1
-      ]
-    },
-    {
-      "image": "data/gate_pose_dataset/images/test/test_04_0018.jpg",
-      "conf": 0.6707,
-      "xyxy": [
-        846.3,
-        310.4,
-        999.7,
-        427.5
+        1007.4,
+        275.6,
+        1277.0,
+        493.8
       ]
     }
   ]

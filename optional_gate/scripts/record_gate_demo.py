@@ -47,6 +47,15 @@ DEMOS = [
       y_amp=0.10, y_f=1.2, y_p=0.0,
       h_amp=0.04, h_f=1.0, h_p=0.0,
       p_base=0.0, p_amp=0.02, p_f=1.0, p_p=0.0),
+    # Hard green oblique orbit around gate 1 (same failure geometry as val_04):
+    # gate 0 is close/oblique/partially clipped and gate 2 is far behind in fog.
+    # Used to showcase the tracker-level low-confidence recovery in the video.
+    P(id="demo_gate_05", style="C", gate=1, water="green", duration=26.0,
+      d=4.0, d_amp=0.55, d_f=1.2, d_p=1.7,
+      az_base=-0.58, az_amp=0.21, az_f=1.35, az_p=0.9,
+      y_amp=0.09, y_f=1.5, y_p=0.7,
+      h_amp=0.03, h_f=1.1, h_p=2.0,
+      p_base=0.0, p_amp=0.035, p_f=0.9, p_p=0.4),
 ]
 
 

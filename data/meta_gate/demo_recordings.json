@@ -2,8 +2,8 @@
   {
     "id": "demo_gate_01",
     "file": "data/raw_videos_gate/demo_gate_01.webm",
-    "frames": 540,
-    "size_mb": 21.2,
+    "frames": 527,
+    "size_mb": 21.0,
     "cfg": {
       "id": "demo_gate_01",
       "style": "A",
@@ -32,8 +32,8 @@
   {
     "id": "demo_gate_02",
     "file": "data/raw_videos_gate/demo_gate_02.webm",
-    "frames": 539,
-    "size_mb": 21.11,
+    "frames": 534,
+    "size_mb": 20.95,
     "cfg": {
       "id": "demo_gate_02",
       "style": "A",
@@ -62,8 +62,8 @@
   {
     "id": "demo_gate_03",
     "file": "data/raw_videos_gate/demo_gate_03.webm",
-    "frames": 584,
-    "size_mb": 22.72,
+    "frames": 601,
+    "size_mb": 22.82,
     "cfg": {
       "id": "demo_gate_03",
       "style": "B",
@@ -98,8 +98,8 @@
   {
     "id": "demo_gate_04",
     "file": "data/raw_videos_gate/demo_gate_04.webm",
-    "frames": 461,
-    "size_mb": 18.0,
+    "frames": 471,
+    "size_mb": 18.2,
     "cfg": {
       "id": "demo_gate_04",
       "style": "C",
@@ -124,6 +124,38 @@
       "p_amp": 0.02,
       "p_f": 1.0,
       "p_p": 0.0,
+      "tilt_seed": 1
+    }
+  },
+  {
+    "id": "demo_gate_05",
+    "file": "data/raw_videos_gate/demo_gate_05.webm",
+    "frames": 603,
+    "size_mb": 23.15,
+    "cfg": {
+      "id": "demo_gate_05",
+      "style": "C",
+      "gate": 1,
+      "water": "green",
+      "duration": 26.0,
+      "d": 4.0,
+      "d_amp": 0.55,
+      "d_f": 1.2,
+      "d_p": 1.7,
+      "az_base": -0.58,
+      "az_amp": 0.21,
+      "az_f": 1.35,
+      "az_p": 0.9,
+      "y_amp": 0.09,
+      "y_f": 1.5,
+      "y_p": 0.7,
+      "h_amp": 0.03,
+      "h_f": 1.1,
+      "h_p": 2.0,
+      "p_base": 0.0,
+      "p_amp": 0.035,
+      "p_f": 0.9,
+      "p_p": 0.4,
       "tilt_seed": 1
     }
   }

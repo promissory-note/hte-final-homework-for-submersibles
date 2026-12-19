@@ -125,6 +125,24 @@ def build_sources():
             cfg["d"] = rng.uniform(2.8, 4.3)
         cfg["target_frames"] = PLAN["train"]["frames"]
         out.append(cfg)
+    # Extra stage-2 hard training sources: replicate the val_04 failure pattern
+    # (green water, orbit around gate 1 with gate 0 close/oblique and gate 2 far
+    # behind/occluded) plus symmetric gate 0/2 orbits.
+    hard_gates = [1, 1, 1, 1, 1, 1, 0, 0, 2, 2]
+    for j, gi in enumerate(hard_gates, start=31):
+        cfg = make_cfg("train", j, "C", gi, "green", rng)
+        if gi == 1:
+            cfg["d"] = rng.uniform(3.7, 4.4)
+            cfg["az_base"] = -rng.uniform(0.50, 0.68)
+        else:
+            cfg["d"] = rng.uniform(3.2, 4.2)
+            sign = 1 if (j % 2 == 0) else -1
+            cfg["az_base"] = sign * rng.uniform(0.48, 0.65)
+        cfg["az_amp"] = rng.uniform(0.15, 0.25)
+        cfg["d_amp"] = rng.uniform(0.30, 0.60)
+        cfg["duration"] = rng.uniform(24, 32)
+        cfg["target_frames"] = PLAN["train"]["frames"]
+        out.append(cfg)
     return out
 
 
