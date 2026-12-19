@@ -30,3 +30,11 @@ data/raw_videos_gate/
 optional_gate/runs/**/weights/
 optional_gate/runs/*.log
 !optional_gate/runs/*_summary.log
+
+# Secrets / credentials (never commit)
+.env
+.env.*
+*.pem
+*.key
+*.token
+secrets/
