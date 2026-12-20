@@ -2,8 +2,10 @@
 """Evaluate enhanced-image YOLO-Pose gate model: detection + 4-corner PnP depth/angle.
 
 Pipeline: CLAHE-enhanced image -> YOLO pose (bbox + 4 corners TL,TR,BR,BL) ->
-cv2.solvePnP with known 1.5x1.2 m gate and camera intrinsics -> optical-axis
-depth Z (m) and horizontal angle theta (deg, right positive).
+cv2.solvePnP (SOLVEPNP_IPPE + solvePnPRefineLM) with known 1.5x1.2 m gate and
+camera intrinsics -> optical-axis depth Z (m) and horizontal angle theta (deg,
+right positive). Z uses a global scale factor fitted on the val split after LM
+refinement to remove the pose model's systematic corner-spread bias.
 Works for arbitrary oblique views (no fronto-parallel assumption).
 """
 import argparse
@@ -23,6 +25,7 @@ CX, CY = 640.0, 360.0
 K = np.array([[FX, 0, CX], [0, FY, CY], [0, 0, 1]], dtype=np.float64)
 OBJ_PTS = np.array([[-0.75, -0.6, 0], [0.75, -0.6, 0], [0.75, 0.6, 0], [-0.75, 0.6, 0]],
                    dtype=np.float64)
+PNP_Z_SCALE_VAL_FIT = 1.004701
 
 
 def iou(a, b):
@@ -90,11 +93,20 @@ def pnp_from_kpts(kpts):
         return None
     if not ok:
         return None
-    z = float(tvec[2, 0])
-    if not np.isfinite(z) or z <= 0.05:
+    try:
+        rvec_lm, tvec_lm = cv2.solvePnPRefineLM(OBJ_PTS, pts, K, None, rvec, tvec)
+        if (np.isfinite(rvec_lm).all() and np.isfinite(tvec_lm).all()
+                and float(tvec_lm[2, 0]) > 0.05):
+            rvec, tvec = rvec_lm, tvec_lm
+    except cv2.error:
+        pass
+    scale = PNP_Z_SCALE_VAL_FIT
+    z_raw = float(tvec[2, 0])
+    if not np.isfinite(z_raw) or z_raw <= 0.05:
         return None
-    x = float(tvec[0, 0])
-    y = float(tvec[1, 0])
+    x = float(tvec[0, 0]) * scale
+    y = float(tvec[1, 0]) * scale
+    z = z_raw * scale
     theta = math.degrees(math.atan2(x, z))
     return {"z": z, "theta": theta, "x": x, "y": y}
 
@@ -263,6 +275,9 @@ def main():
         "model": args.model, "split": args.split, "conf_threshold": args.conf,
         "iou_match_threshold": args.iou_match, "nms_iou": args.nms_iou,
         "agnostic_nms": True, "imgsz": args.imgsz,
+        "pnp_solver": "SOLVEPNP_IPPE + solvePnPRefineLM",
+        "pnp_depth_scale_calibration": PNP_Z_SCALE_VAL_FIT,
+        "pnp_depth_scale_calibration_source": "least-squares fit on val split after LM refinement",
         "cameras": {"fx": FX, "fy": FY, "cx": CX, "cy": CY},
         "images": len(image_paths), "gt_boxes": n_gt, "predictions": tp + fp,
         "tp": tp, "fp": fp, "missed": missed,
@@ -280,6 +295,7 @@ def main():
           f"- 模型：`{args.model}`（输入为 CLAHE 增强图像）",
           f"- 置信度阈值：{args.conf}；IoU 匹配阈值：{args.iou_match}；NMS IoU：{args.nms_iou}（class-agnostic NMS）",
           f"- 贴边截断门框预测过滤：{partial_filtered}",
+          f"- PnP：`SOLVEPNP_IPPE` + `cv2.solvePnPRefineLM` 精修；深度比例标定 ×{PNP_Z_SCALE_VAL_FIT:.6f}（在 val 上拟合，抑制角点系统性外扩偏差）",
           f"- 相机内参：fx={FX:.2f}, fy={FY:.2f}, cx={CX}, cy={CY}",
           f"- 图片数：{len(image_paths)}，GT：{n_gt}，预测：{tp+fp}", "",
           "## 检测结果", "", "| TP | FP | 漏检 | Precision | Recall |", "|---:|---:|---:|---:|---:|",

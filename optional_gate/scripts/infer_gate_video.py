@@ -4,8 +4,10 @@
 For every frame:
   1) CLAHE contrast enhancement (same transform as training)
   2) YOLO-Pose predicts gate bbox + 4 corners (TL,TR,BR,BL) + confidence
-  3) cv2.solvePnP with known gate size (1.5 x 1.2 m) and intrinsics gives
-     optical-axis depth Z and horizontal angle theta for ANY oblique view.
+  3) cv2.solvePnP (SOLVEPNP_IPPE + solvePnPRefineLM) with known gate size
+     (1.5 x 1.2 m) and intrinsics gives optical-axis depth Z and horizontal
+     angle theta for ANY oblique view. Z uses a global scale factor fitted on
+     the val split after LM refinement.
 Overlay: box, 4 corner keypoints, centre point, confidence, Z (m), theta (deg).
 """
 import argparse
@@ -28,6 +30,7 @@ CX, CY = 640.0, 360.0
 K = np.array([[FX, 0, CX], [0, FY, CY], [0, 0, 1]], dtype=np.float64)
 OBJ_PTS = np.array([[-0.75, -0.6, 0], [0.75, -0.6, 0], [0.75, 0.6, 0], [-0.75, 0.6, 0]],
                    dtype=np.float64)
+PNP_Z_SCALE_VAL_FIT = 1.004701
 
 
 def iou(a, b):
@@ -48,17 +51,28 @@ def pnp_from_kpts(kpts, max_reproj=15.0):
         ok, rvec, tvec = cv2.solvePnP(OBJ_PTS, pts, K, None, flags=cv2.SOLVEPNP_IPPE)
         if not ok:
             return None
-        z = float(tvec[2, 0])
-        if not np.isfinite(z) or z <= 0.05:
+        try:
+            rvec_lm, tvec_lm = cv2.solvePnPRefineLM(OBJ_PTS, pts, K, None, rvec, tvec)
+            if (np.isfinite(rvec_lm).all() and np.isfinite(tvec_lm).all()
+                    and float(tvec_lm[2, 0]) > 0.05):
+                rvec, tvec = rvec_lm, tvec_lm
+        except cv2.error:
+            pass
+        scale = PNP_Z_SCALE_VAL_FIT
+        z_raw = float(tvec[2, 0])
+        if not np.isfinite(z_raw) or z_raw <= 0.05:
             return None
         proj, _ = cv2.projectPoints(OBJ_PTS, rvec, tvec, K, None)
         reproj = float(np.sqrt(np.mean(np.sum((proj.reshape(-1, 2) - pts) ** 2, axis=1))))
+        x = float(tvec[0, 0]) * scale
+        y = float(tvec[1, 0]) * scale
+        z = z_raw * scale
     except cv2.error:
         return None
     if not np.isfinite(reproj) or reproj > max_reproj:
         return None
-    return {"z": z, "theta": math.degrees(math.atan2(float(tvec[0, 0]), z)),
-            "x": float(tvec[0, 0]), "y": float(tvec[1, 0]), "reproj": reproj}
+    return {"z": z, "theta": math.degrees(math.atan2(x, z)),
+            "x": x, "y": y, "reproj": reproj}
 
 
 def draw_gate(frame, dets, title):
@@ -133,7 +147,10 @@ def main():
     report = {
         "model": str(args.model), "out_video": str(out_path.relative_to(ROOT)),
         "preprocessing": "CLAHE on LAB L channel, clipLimit=2.0, tile 8x8",
-        "measurement": "4-corner solvePnP (SOLVEPNP_IPPE), gate 1.5m x 1.2m",
+        "measurement": f"4-corner solvePnP (SOLVEPNP_IPPE + solvePnPRefineLM, Z scale {PNP_Z_SCALE_VAL_FIT:.6f}), gate 1.5m x 1.2m",
+        "pnp_solver": "SOLVEPNP_IPPE + solvePnPRefineLM",
+        "pnp_depth_scale_calibration": PNP_Z_SCALE_VAL_FIT,
+        "pnp_depth_scale_calibration_source": "least-squares fit on val split after LM refinement",
         "conf_threshold": args.conf, "low_conf_threshold": args.low_conf,
         "tracker": {"confirm_frames": args.confirm_frames, "track_mean_conf": args.track_mean_conf,
                     "track_iou": args.track_iou, "smooth_window": args.smooth_window},
