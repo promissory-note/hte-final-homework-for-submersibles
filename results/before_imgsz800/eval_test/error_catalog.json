@@ -1,0 +1,29 @@
+{
+  "misclassified": [
+    {
+      "image": "data/dataset/images/test/test_01_0085.jpg",
+      "source": "test_01",
+      "water": "clear",
+      "style": "A",
+      "gt_cls": 5,
+      "pred_cls": 2,
+      "conf": 0.5681,
+      "iou": 0.9312,
+      "gt_xyxy": [
+        47.5,
+        270.1,
+        118.9,
+        479.2
+      ],
+      "pred_xyxy": [
+        46.4,
+        268.7,
+        122.1,
+        478.2
+      ],
+      "gt_w": 71.4
+    }
+  ],
+  "missed": [],
+  "false_positive": []
+}

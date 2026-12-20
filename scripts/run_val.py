@@ -17,6 +17,7 @@ def main():
     ap.add_argument("--conf", type=float, default=0.001)
     ap.add_argument("--iou", type=float, default=0.7, help="NMS IoU used by Ultralytics val")
     ap.add_argument("--batch", type=int, default=16)
+    ap.add_argument("--half", action="store_true", help="FP16 validation on CUDA")
     ap.add_argument("--device", default="0")
     ap.add_argument("--project", required=True)
     ap.add_argument("--name", required=True)
@@ -25,7 +26,7 @@ def main():
 
     model = YOLO(args.model)
     metrics = model.val(data=args.data, split=args.split, imgsz=args.imgsz, conf=args.conf,
-                        iou=args.iou, batch=args.batch, device=args.device,
+                        iou=args.iou, batch=args.batch, device=args.device, half=args.half,
                         project=args.project, name=args.name, plots=True, verbose=True,
                         workers=8, save_json=False, exist_ok=True)
     names = metrics.names
@@ -57,7 +58,7 @@ def main():
             per_class[str(cls_idx)]["map50_95"] = float(box.maps[i])
     out = {
         "model": args.model, "split": args.split, "imgsz": args.imgsz,
-        "val_conf": args.conf, "val_nms_iou": args.iou,
+        "val_conf": args.conf, "val_nms_iou": args.iou, "half": bool(args.half),
         "results_dict": {k: float(v) for k, v in metrics.results_dict.items()},
         "speed_ms_per_image": {k: float(v) for k, v in metrics.speed.items()},
         "per_class": per_class,

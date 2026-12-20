@@ -92,7 +92,9 @@ def main():
     ap.add_argument("--out", default=str(ROOT / "results/inference_video.mp4"))
     ap.add_argument("--conf", type=float, default=0.25)
     ap.add_argument("--iou", type=float, default=0.6)
-    ap.add_argument("--imgsz", type=int, default=640)
+    ap.add_argument("--imgsz", type=int, default=800)
+    ap.add_argument("--half", action=argparse.BooleanOptionalAction, default=True,
+                    help="FP16 inference on CUDA (default: on)")
     ap.add_argument("--device", default="0")
     ap.add_argument("--fps", type=int, default=22)
     ap.add_argument("--batch", type=int, default=8)
@@ -140,6 +142,7 @@ def main():
     report = {
         "model": str(args.model), "out_video": str(args.out), "fps": args.fps,
         "conf_threshold": args.conf, "nms_iou": args.iou, "agnostic_nms": True, "imgsz": args.imgsz,
+        "half": bool(args.half), "batch": args.batch,
         "border_margin_px": args.border_margin, "border_conf": args.border_conf,
         "border_filtered_detections": 0,
         "clips": [], "overall": {},
@@ -177,7 +180,7 @@ def main():
             nonlocal total_frames, total_multi, total_dets
             results = model.predict(frames, imgsz=args.imgsz, conf=args.conf, iou=args.iou,
                                     device=args.device, verbose=False, batch=len(frames),
-                                    agnostic_nms=True)
+                                    agnostic_nms=True, half=args.half)
             for k, r in enumerate(results):
                 fi = start_idx + k
                 frame = frames[k]

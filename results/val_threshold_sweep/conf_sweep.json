@@ -2,7 +2,7 @@
   "split": "val",
   "iou_match": 0.5,
   "nms_iou": 0.6,
-  "imgsz": 640,
+  "imgsz": 800,
   "rows": [
     {
       "conf": 0.05,

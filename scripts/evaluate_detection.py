@@ -78,13 +78,13 @@ def load_gt(label_path):
     return out
 
 
-def get_preds(model, paths, imgsz, conf, nms_iou, device, chunk=64):
+def get_preds(model, paths, imgsz, conf, nms_iou, device, chunk=64, half=False):
     out = {}
     for start in range(0, len(paths), chunk):
         part = paths[start:start + chunk]
         res = model.predict(source=part, imgsz=imgsz, conf=conf, iou=nms_iou,
                             device=device, verbose=False, batch=8, max_det=100,
-                            agnostic_nms=True)
+                            agnostic_nms=True, half=half)
         for p, r in zip(part, res):
             boxes = r.boxes
             if boxes is None or len(boxes) == 0:
@@ -117,7 +117,7 @@ def annotate_error(img, gts, match, preds, err_type, highlight_gt=None, highligh
 
 
 def evaluate(model_path, split, conf, iou_thr, nms_iou, imgsz, device, out_dir,
-             save_errors=True, max_sheet=12, sweep=None, limit=0):
+             save_errors=True, max_sheet=12, sweep=None, limit=0, half=False):
     from ultralytics import YOLO
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -143,7 +143,7 @@ def evaluate(model_path, split, conf, iou_thr, nms_iou, imgsz, device, out_dir,
         gt_by_path[p] = load_gt(lp)
 
     model = YOLO(str(model_path))
-    preds_by_path = get_preds(model, image_paths, imgsz, conf, nms_iou, device)
+    preds_by_path = get_preds(model, image_paths, imgsz, conf, nms_iou, device, half=half)
 
     # ---- sweep mode ----
     if sweep is not None:
@@ -300,7 +300,7 @@ def evaluate(model_path, split, conf, iou_thr, nms_iou, imgsz, device, out_dir,
     summary = {
         "model": str(model_path), "split": split,
         "conf_threshold": conf, "iou_match_threshold": iou_thr,
-        "nms_iou": nms_iou, "agnostic_nms": True, "imgsz": imgsz,
+        "nms_iou": nms_iou, "agnostic_nms": True, "imgsz": imgsz, "half": bool(half),
         "images": len(image_paths), "gt_boxes": total_gt,
         "predictions": n_pred_total,
         "tp_correct": total_tp, "misclassified": total_mis, "missed": total_miss,
@@ -374,7 +374,7 @@ def evaluate(model_path, split, conf, iou_thr, nms_iou, imgsz, device, out_dir,
           f"- 置信度阈值：{conf}",
           f"- IoU 匹配阈值：{iou_thr}",
           f"- NMS IoU：{nms_iou}（class-agnostic NMS）",
-          f"- 输入尺寸：{imgsz}",
+          f"- 输入尺寸：{imgsz}" + ("（FP16）" if half else ""),
           f"- 图片数：{len(image_paths)}，GT 框：{total_gt}，预测框：{n_pred_total}", "",
           "## 总体指标（按上述操作阈值统计）", "",
           "| 指标 | 值 |", "|---|---:|",
@@ -445,10 +445,11 @@ def main():
     ap.add_argument("--conf", type=float, default=0.25, help="prediction conf; for --sweep use low base")
     ap.add_argument("--iou-match", type=float, default=0.5)
     ap.add_argument("--nms-iou", type=float, default=0.6)
-    ap.add_argument("--imgsz", type=int, default=640)
+    ap.add_argument("--imgsz", type=int, default=800)
     ap.add_argument("--device", default="0")
     ap.add_argument("--out-dir", default="")
     ap.add_argument("--no-errors", action="store_true")
+    ap.add_argument("--half", action="store_true", help="FP16 inference on CUDA")
     ap.add_argument("--sweep", default="", help="comma separated confidence thresholds")
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()
@@ -456,7 +457,7 @@ def main():
     sweep = [float(x) for x in args.sweep.split(",")] if args.sweep else None
     res = evaluate(args.model, args.split, args.conf, args.iou_match, args.nms_iou, args.imgsz,
                    args.device, out_dir, save_errors=not args.no_errors, sweep=sweep,
-                   limit=args.limit)
+                   limit=args.limit, half=args.half)
     if sweep:
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
