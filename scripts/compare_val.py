@@ -92,7 +92,8 @@ def main():
             v = pc.get("ap50_95", pc.get("ap", None))
             vals.append(f"{v:.4f}" if isinstance(v, (int, float)) else "?")
         lines.append(f"| {c} | " + " | ".join(vals) + " |")
-    lines += ["", "注：Ultralytics 验证使用 conf=0.001、NMS IoU=0.7 计算 mAP；操作阈值下的逐类 P/R 与混淆矩阵另见最终测试评估。"]
+    lines += ["", "注：Ultralytics 验证使用 conf=0.001、NMS IoU=0.7 计算 mAP；操作阈值下的逐类 P/R 与混淆矩阵另见最终测试评估。",
+              "注：表中 yolo26s_640 为贴边难例微调前的权重（与 yolo26n 使用同一 30 来源训练集、相同输入尺寸/batch/轮次/随机种子/增强，用于严格单变量对比）；最终微调后部署权重（追加 8 个难例训练来源 + 两阶段微调）的 val 指标见 README 4.2 节。"]
     out = ROOT / args.out
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")

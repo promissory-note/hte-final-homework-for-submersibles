@@ -43,7 +43,7 @@ pip install -r requirements.txt
 
 - 每个“素材来源”（一次独立录制会话）固定一种水况、一组随机号牌顺序/倾角（`setDigits` 随机倾角 4.6°–40°）和一条确定性 ROV 轨迹（三种：A 全程低→高扫过、B 高空多数字、C 低空大特写），并沿绳覆盖全部 10 块号牌；
 - 逐帧直接从网页 canvas 取图（JPEG 质量 94），同时在页面内用 `THREE.Vector3.project(eye)` 将号牌三维四角点投影到像素坐标，得到**精确、可复现**的 YOLO 边界框（完整号牌，含 6/9 下划线）；
-- 自动过滤出画/截断帧（`partial_card`，1942 帧）、无有效数字帧（`no_card`，824 帧）和标注重叠帧（0 帧），保证标注框完整、无漏标；
+- 自动过滤出画/截断帧（`partial_card`，2556 帧）、无有效数字帧（`no_card`，1344 帧）和标注重叠帧（0 帧），保证标注框完整、无漏标；
 - 全部随机种子与配置固定在 `data/meta/sources.json`，重新运行脚本可复现同一数据集。
 
 > 说明：这是基于仿真器 3D 真值的自动标注，不是人工手画；已通过叠加预览人工抽查（见 2.4 节示例图）以及训练后的模型-标签一致性检查：最终模型在验证集 992/992、测试集 1092/1092 个 GT 上定位召回均为 1.0000，验证集 0 误检、测试集 0 背景误检，未发现漏标或错标。
@@ -121,8 +121,10 @@ names: {0: '0', ..., 9: '9'}
 - **imgsz=640**：号牌中位宽约 54 px，640 输入下数字笔画仍清晰，兼顾精度与速度。
 - **增强**：`mosaic=1.0`、`hsv` 默认、`scale=0.5`、`translate=0.1`，另加 `degrees=8.0`、`shear=2.0` 提升倾角/视角鲁棒性；**`fliplr=0.0`、`flipud=0.0` 必须关闭**——镜像会把 2/3/5 等数字变成无效字形并破坏 6/9 语义，这是数字类检测与通用目标检测的重要区别。
 - **学习率**：`optimizer=auto`（AdamW，lr≈7.14e-4）、`cos_lr=True`、`close_mosaic=15`（最后 15 代用干净拼接图精修定位框），`seed=0 deterministic=True`。
-- **调参过程**：最初只用 14 个训练来源（1937 张图）且 `patience=30`，第 15 代后验证指标波动、继续训练明显过拟合（val cls loss 上升），best val mAP50-95 仅 0.794，8/9 类偏差（8: 0.508 / 9: 0.556 mAP50）。随后把训练来源扩充到 30 个（4257 张/6392 框）并加入旋转/剪切增强，同样参数下 yolo26n 验证 mAP50-95 提升到 0.982；最终 yolo26s 达到 0.993。旧失败实验归档在 `runs/archive/`（未提交）。
+- **调参过程**：最初只用 14 个训练来源（1937 张图）且 `patience=30`，第 15 代后验证指标波动、继续训练明显过拟合（val cls loss 上升），best val mAP50-95 仅 0.794，8/9 类偏差（8: 0.508 / 9: 0.556 mAP50）。随后把训练来源扩充到 30 个（4257 张/6392 框）并加入旋转/剪切增强，同样参数下 yolo26n 验证 mAP50-95 提升到 0.982；yolo26s 微调前（同数据同轮次）达到 0.993（表 4.2，FP32 独立验证；训练期 FP16 曲线为 0.988）。旧失败实验归档在 `runs/archive/`（未提交）。
 - **贴边难例微调（解决 5→1 错分）**：初版最终测试发现 3 个错分全部是 `test_01_0084–0086` 同一张左边缘、大倾角、低空近距离的 5 被误判为 1。不改动 val/test，追加 8 个同类训练来源 `train_31`–`train_38`（低空近距离 + 大横向偏移 + 朝向/俯仰扰动，新增 1173 张训练图，其中 235 个框距图像边缘 <120 px、660 个框宽 >120 px、覆盖 5/1 的贴边样本）。两阶段微调：先以强几何增强微调 20 epochs（`degrees=12, shear=3, perspective=0.0005, translate=0.15, scale=0.6, mosaic=1`；18.2 min，验证 mAP50-95 暂时降至 0.956，不采用），再从该权重用 `mosaic=0` + 温和增强 + `AdamW lr0=0.0003` 精修 12 epochs（10.8 min，best epoch 11，val mAP50-95 恢复至 0.9894）。最终模型：5→1 错分完全消失，测试集仅剩 1 个 `5→2`（conf 0.568）；正确数 1089→1091，错分 3→1，P/R 提升，mAP50-95 0.9883（与之前 0.9909 基本持平）。
+
+> **评估口径说明（重要）**：该微调使用了初版最终测试暴露的 3 个 5→1 错例的形态信息（只追加同类训练来源，不使用测试图片/标签），因此最终权重在同一测试集上的结果是**迭代再评估**，不再是严格的一次性独立测试。未受测试信息影响的独立基线是改进前权重：标准指标 **P 0.9986 / R 0.9969 / mAP50 0.9940 / mAP50-95 0.9909**，操作点 **TP 1089 / 错分 3 / 漏检 0 / FP 3**（全部为 5→1，存档于 `results/before_digit_edge_fix/`）。两种结果均完整保留、对照报告如下。
 
 ### 3.2 训练命令
 
@@ -146,10 +148,10 @@ yolo detect train model=weights/pretrained/yolo26s.pt data=data.yaml \
 python scripts/capture_dataset.py --append-extra
 python scripts/dataset_report.py
 
-# 贴边难例微调阶段 1：强几何增强 20 epochs（18.2 min）
-# 注：从零复现时 model= 指向初始 yolo26s 训练输出的 runs/compare/yolo26s_640/weights/best.pt；
-#     仓库当前 weights/best.pt 已是最终微调后权重。
-yolo detect train model=weights/best.pt data=data.yaml \
+# 贴边难例微调阶段 1：从初始 yolo26s 权重开始，强几何增强 20 epochs（18.2 min）
+# 注意：必须用第 2 步初始训练输出 runs/compare/yolo26s_640/weights/best.pt；
+#       不要用仓库中已是最终微调权重的 weights/best.pt。
+yolo detect train model="$PWD/runs/compare/yolo26s_640/weights/best.pt" data=data.yaml \
   epochs=20 batch=16 imgsz=640 patience=20 workers=8 device=0 \
   mosaic=1.0 close_mosaic=8 cos_lr=True degrees=12.0 shear=3.0 \
   perspective=0.0005 translate=0.15 scale=0.6 fliplr=0.0 flipud=0.0 \
@@ -157,6 +159,7 @@ yolo detect train model=weights/best.pt data=data.yaml \
   project="$PWD/runs/compare" name=yolo26s_640_ft exist_ok=True
 
 # 贴边难例微调阶段 2：干净图像 + 温和增强精修 12 epochs（10.8 min，最终 best.pt 来源）
+# 注：当时 args.yaml 记录的 model=weights/best_ft_candidate.pt 是复制到该临时路径的同一阶段 1 权重。
 yolo detect train model="$PWD/runs/compare/yolo26s_640_ft/weights/best.pt" data=data.yaml \
   epochs=12 batch=16 imgsz=640 patience=12 workers=8 device=0 \
   mosaic=0.0 close_mosaic=0 optimizer=AdamW lr0=0.0003 cos_lr=True \
@@ -173,7 +176,7 @@ yolo detect train model="$PWD/runs/compare/yolo26s_640_ft/weights/best.pt" data=
 - 混淆矩阵 / PR / P / R / F1 曲线：`runs/compare/yolo26n_640/confusion_matrix*.png`、`BoxPR_curve.png` 等；最终测试见 `runs/val/final_test/` 与 `results/eval_test/`
 - 权重：`weights/best.pt`（yolo26s 贴边难例微调后最终权重，已去除优化器，20.3 MB）、`weights/yolo26n_best.pt`（对比用 yolo26n，5.4 MB）
 
-训练情况简述：初始 yolo26s 训练 80 代（手动结束）验证 mAP50-95 达 0.988；贴边难例两阶段微调后最终 best（第 2 阶段 epoch 11）val mAP50-95=0.9894、P=0.9993、R=1.0000；n 与 s 均无 6/9 混淆（见第 4 节）。
+训练情况简述：初始 yolo26s 训练 80 代（手动结束），训练期 FP16 曲线 mAP50-95 达 0.988（FP32 独立验证 0.9930，见表 4.2）；贴边难例两阶段微调后最终 best（第 2 阶段 epoch 11）val mAP50-95=0.9894、P=0.9993、R=1.0000（FP32 独立评估）；n 与 s 均无 6/9 混淆（见第 4 节）。
 
 ---
 
@@ -186,32 +189,34 @@ yolo detect train model="$PWD/runs/compare/yolo26s_640_ft/weights/best.pt" data=
    - GT = 正确识别 + 错分类（定位匹配但类别错误）+ 漏检（未匹配任何预测）；
    - FP = 背景误检（无对应 GT/重复框）+ 他类误检（错误类别框，按预测类别计）；
    - 定位召回 = 类别无关 IoU 匹配到的 GT / 全部 GT。
+3. **曲线与表格口径差异**：`runs/compare/*/results.csv` 与 `results.png` 是训练期内置验证（`half=True`，FP16）的逐 epoch 曲线；4.2/4.5 节表格由 `scripts/run_val.py` 以 FP32 对 `best.pt` 单独评估。两者 mAP50/P/R 基本一致，mAP50-95 存在约 0.005–0.007 的精度差异（如最终 refine 模型曲线峰值 0.9823 vs 独立评估 0.9894；已用同一权重 `half=True/False` 对照复核：0.9822 vs 0.9894），因此指标以表格中的独立 FP32 评估为准。
 
 ### 4.2 验证集单变量对比：模型规模（n vs s）
 
-控制变量：同一数据集与划分、相同输入尺寸 640、相同 epochs/batch、相同随机种子与增强，仅改变模型规模。完整表见 [`results/comparison_val.md`](results/comparison_val.md)、延时测量见 [`results/benchmark.json`](results/benchmark.json)。
+**严格单变量对比**（前两列）：同一 30 来源训练集与划分、相同输入尺寸 640、相同 epochs/batch、相同随机种子与增强，仅改变模型规模（yolo26n vs yolo26s 微调前）。第三列为**最终部署权重**（额外追加 8 个难例训练来源 + 两阶段微调），仅作对照、不用于单变量归因。完整表见 [`results/comparison_val.md`](results/comparison_val.md)、延时测量见 [`results/benchmark.json`](results/benchmark.json)。
 
-| 指标 | yolo26n_640 | yolo26s_640（最终） |
-|---|---:|---:|
-| 参数量 (M) | 2.51 | 9.96 |
-| 权重大小 (MB, 去除优化器后) | 5.4 | 20.3 |
-| 配置/实际 epochs / best epoch | 100 / 100 / 77 | 100 / 80 / 71 |
-| 训练耗时 (min) | 34.1 | 52.8 |
-| Val Precision | 0.9809 | **0.9993** |
-| Val Recall | 0.9882 | **1.0000** |
-| Val mAP50 | 0.9938 | **0.9950** |
-| Val mAP50-95 | 0.9823 | **0.9894**（微调后） |
-| Val 逐类最低 mAP50-95（数字 3） | 0.9611 | **0.9829** |
-| Val 推理耗时 (ms/图, Ultralytics val) | 1.16 | 2.46 |
-| 端到端单张 (ms/图) | 6.74 | 6.70 |
-| 端到端 batch16 (ms/图) | 7.25 | 7.96 |
-| 纯前向 (ms/图) | 3.44 | 4.84 |
+| 指标 | yolo26n_640 | yolo26s_640（微调前，单变量对比） | yolo26s_640（最终微调，部署） |
+|---|---:|---:|---:|
+| 参数量 (M) | 2.51 | 9.96 | 9.96 |
+| 权重大小 (MB, 去除优化器后) | 5.4 | 20.3 | 20.3 |
+| 训练数据来源数 | 30 | 30 | 38（+8 难例） |
+| 配置/实际 epochs / best epoch | 100 / 100 / 77 | 100 / 80 / 71 | 100+20+12 / 80+20+12 / 71+19+11 |
+| 训练耗时 (min) | 34.1 | 52.8 | 52.8 + 18.2 + 10.8 = 81.8 |
+| Val Precision | 0.9809 | 0.9989 | **0.9993** |
+| Val Recall | 0.9882 | 0.9997 | **1.0000** |
+| Val mAP50 | 0.9938 | 0.9950 | **0.9950** |
+| Val mAP50-95 | 0.9823 | **0.9930** | 0.9894 |
+| Val 逐类最低 mAP50-95（数字 3） | 0.9611 | **0.9847** | 0.9829 |
+| Val 推理耗时 (ms/图, Ultralytics val) | 1.16 | 2.79 | 2.46 |
+| 端到端单张 (ms/图) | 6.74 | 6.70 | 6.70 |
+| 端到端 batch16 (ms/图) | 7.25 | 7.96 | 7.96 |
+| 纯前向 (ms/图) | 3.44 | 4.84 | 4.84 |
 
-逐类 val mAP50-95：yolo26n 为 `[0.9856, 0.9863, 0.9878, 0.9611, 0.9808, 0.9827, 0.9852, 0.9903, 0.9747, 0.9889]`；yolo26s（微调后最终权重）为 `[0.9921, 0.9950, 0.9846, 0.9829, 0.9916, 0.9937, 0.9938, 0.9835, 0.9908, 0.9859]`（0–9 顺序）。
+逐类 val mAP50-95（0–9 顺序）：yolo26n 为 `[0.9856, 0.9863, 0.9878, 0.9611, 0.9808, 0.9827, 0.9852, 0.9903, 0.9747, 0.9889]`；yolo26s 微调前为 `[0.9930, 0.9949, 0.9939, 0.9847, 0.9947, 0.9950, 0.9939, 0.9950, 0.9905, 0.9949]`（来源 [`results/comparison_val.md`](results/comparison_val.md)、预训练 val JSON 存档 [`results/before_digit_edge_fix/yolo26s_val_result.json`](results/before_digit_edge_fix/yolo26s_val_result.json)）；yolo26s 最终微调后为 `[0.9921, 0.9950, 0.9846, 0.9829, 0.9916, 0.9937, 0.9938, 0.9835, 0.9908, 0.9859]`（来源 `runs/compare/yolo26s_640_ft_refine/val_result.json`）。
 
-> 注：表中 yolo26s 列为**贴边难例微调后的最终权重**（微调前 val mAP50-95 为 0.9930、P/R 0.9989/0.9997）；训练耗时为初始 80 代，难例微调另加 18.2 + 10.8 min。模型规模对比与最终选择结论不变。
+> 注：端到端延时为同一 yolo26s 架构（最终权重）的 benchmark 测量；预训练权重与最终权重的 Val 推理耗时分别取自各自 `run_val.py` 记录（2.79 / 2.46 ms/图）。难例微调阶段 1 的 FP32 val mAP50-95 为 0.9557（未采用），曲线 FP16 为 0.9494。
 
-**最终选择 yolo26s**：参数量约 4 倍但仍轻量（20.3 MB），端到端单张耗时与 n 基本持平（预处理/后处理占主导），纯前向 4.84 ms vs 3.44 ms，仍满足实时处理；换来了更高的 P/R（0.9993/1.0000）、mAP50 0.9950、逐类最低 AP 0.9611→0.9829。后续针对贴边 5→1 的难例微调使测试集正确数从 1089 提升到 1091/1092（错分 3→1），P/R 升到 0.9994/0.9980，代价是 mAP50-95 从 0.9909 略降至 0.9883（仍 >0.988）。
+**最终选择 yolo26s**：严格单变量对比中，yolo26s 微调前相比 yolo26n：P/R 0.9989/0.9997 vs 0.9809/0.9882、mAP50-95 0.9930 vs 0.9823、逐类最低 AP 0.9847 vs 0.9611。参数量约 4 倍但仍轻量（20.3 MB），端到端单张耗时与 n 基本持平（预处理/后处理占主导），纯前向 4.84 ms vs 3.44 ms，仍满足实时处理。之后针对贴边 5→1 的难例微调使测试集正确数从 1089 提升到 1091/1092（错分 3→1），P/R 升到 0.9994/0.9980，代价是 mAP50-95 从 0.9909 略降至 0.9883（仍 >0.988）；注：该测试结果属于使用测试错例信息后的迭代再评估，详见 3.1 评估口径说明与 4.4/4.5。
 
 ### 4.3 置信度阈值扫描（验证集，IoU≥0.5，class-agnostic NMS）
 
@@ -231,13 +236,17 @@ yolo detect train model="$PWD/runs/compare/yolo26s_640_ft/weights/best.pt" data=
 
 扫描显示 0.05–0.50 区间稳定完美，取中低值 **conf=0.25** 作为操作阈值，对未知场景的低置信目标更宽容。
 
-### 4.4 典型错误案例与改进（先验证集，后最终测试）
+### 4.4 典型错误案例与改进（验证集改进 + 测试集暴露问题后的迭代修正）
+
+> **评估口径与局限**：验证集阶段（agnostic NMS、数据扩充与增强）完成后进行了初版最终测试，得到未受测试信息影响的**独立基线**（存档 [`results/before_digit_edge_fix/`](results/before_digit_edge_fix/)）：标准指标 **P 0.9986 / R 0.9969 / mAP50 0.9940 / mAP50-95 0.9909**，操作点 **TP 1089 / 错分 3 / 漏检 0 / FP 3**（3 个错分均为 5→1）。随后根据该测试暴露的 5→1 错例形态，追加 8 个同类训练来源并做两阶段微调，再在同一测试集复评（见 4.5 节）。因此 4.5 节结果属于**使用测试集错误信息后的迭代结果**，严格性低于初版独立基线；两者均完整保留。引用独立测试效果时建议以初版基线为准，改进后结果作为工程迭代效果说明。
 
 **验证集（方案锁定前）**：在未开启 class-agnostic NMS 时，632 张图/992 GT 仅 1 个 FP：`val_02_0033.jpg`（training 水况，B 轨迹）中数字 9 号牌除正确的 `9 0.80` 外还产生重叠的 `3 0.63` 同类框（类别感知 NMS 允许跨类重叠框）；其余 992/992 正确、0 漏检、0 错分。案例图见 [`results/val_error_case_before_fix/false_positive_val_02_0033.jpg`](results/val_error_case_before_fix/false_positive_val_02_0033.jpg)。**改进**：推理启用 `agnostic_nms=True`（同类位置只保留最高分框），验证集变为 992 TP / 0 错分 / 0 漏检 / 0 FP（IoU≥0.5 与 ≥0.75 均如此，见 [`results/eval_val/eval.md`](results/eval_val/eval.md)、[`results/eval_val_iou75/eval.md`](results/eval_val_iou75/eval.md)）；同时扩充数据与旋转增强已把早期 8/9 类混淆问题解决（验证集 6: 95/95、9: 113/113，测试集 6: 114/114、9: 98/98）。
 
 **数字贴边 5→1 错分的改进（训练集定向补充 + 两阶段微调）**：初版最终测试的 3 个错分全部是 `test_01_0084–0086` 同一张左边缘大倾角 5→1（旧报告与案例图存档于 [`results/before_digit_edge_fix/`](results/before_digit_edge_fix/)）。不改动 val/test，追加 8 个同类训练来源（`train_31–train_38`）并微调后：`0084`、`0086` 已正确，**5→1 错分完全消失**；仅剩 1 个 `test_01_0085` 的 `5→2`（置信度 0.568，定位 IoU 0.9312）；测试集正确数 1089→1091（共 1092 GT），错分 3→1、漏检保持 0，标准指标 P 0.9986→0.9994、R 0.9969→0.9980，mAP50-95 0.9909→0.9883（略降 0.0026，仍 >0.988）。新错误案例图：[`results/eval_test/error_cases/misclassified_test_01_0085.jpg`](results/eval_test/error_cases/misclassified_test_01_0085.jpg)。
 
-### 4.5 最终独立测试集结果（方案锁定后的最终权重）
+### 4.5 最终测试集结果（最终部署权重，迭代改进后；独立基线见 4.4）
+
+> 注意：本节是使用初版测试错例信息做定向难例微调后的**迭代再评估**；严格的一次性独立测试基线为 4.4 节给出的改进前结果（P 0.9986 / R 0.9969 / mAP50 0.9940 / mAP50-95 0.9909；操作点 1089/1092、3 个 5→1 错分、3 FP，存档 `results/before_digit_edge_fix/`）。两种结果均真实保留。
 
 测试命令：
 
@@ -394,11 +403,13 @@ python scripts/dataset_report.py
 # 2) 训练（二选一或都跑；命令见 3.2 节）
 # 3) 验证对比与阈值扫描
 python scripts/run_val.py --model weights/yolo26n_best.pt --split val --project "$PWD/runs/val" --name yolo26n_val --out runs/compare/yolo26n_640/val_result.json
-python scripts/run_val.py --model weights/best.pt        --split val --project "$PWD/runs/val" --name yolo26s_val --out runs/compare/yolo26s_640/val_result.json
+# 单变量对比用初始（微调前）yolo26s 权重（第 2 步训练输出）；最终微调权重单独评估
+python scripts/run_val.py --model runs/compare/yolo26s_640/weights/best.pt --split val --project "$PWD/runs/val" --name yolo26s_pre_ft_val --out runs/compare/yolo26s_640/val_result.json
+python scripts/run_val.py --model weights/best.pt --split val --project "$PWD/runs/val" --name yolo26s_val --out runs/compare/yolo26s_640_ft_refine/val_result.json
 python scripts/benchmark_models.py --models yolo26n_640=weights/yolo26n_best.pt yolo26s_640=weights/best.pt --out results/benchmark.json
 python scripts/compare_val.py --runs yolo26n_640=runs/compare/yolo26n_640 yolo26s_640=runs/compare/yolo26s_640 --out results/comparison_val.md
 python scripts/evaluate_detection.py --model weights/best.pt --split val --conf 0.05 --sweep 0.05,0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.5 --iou-match 0.5 --out-dir results/val_threshold_sweep --no-errors
-# 4) 最终测试（只跑一次）
+# 4) 最终测试复评（当前为迭代改进后的最终权重；初版独立基线存档在 results/before_digit_edge_fix/）
 python scripts/run_val.py --model weights/best.pt --split test --project "$PWD/runs/val" --name final_test --out results/test_val_result.json
 python scripts/evaluate_detection.py --model weights/best.pt --split test --conf 0.25 --iou-match 0.5 --nms-iou 0.6 --out-dir results/eval_test
 # 5) 推理视频（需先有 data/raw_videos/demo_01..04.webm：python scripts/record_demo.py）
